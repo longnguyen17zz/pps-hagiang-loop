@@ -1,0 +1,375 @@
+{
+ "seed": "INSERT INTO account(\"id\",\"display_name\",\"email\",\"language\",\"status\",\"failed_logins\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000001','emma','emma@x','vi','active',0,now());INSERT INTO account(\"id\",\"display_name\",\"email\",\"language\",\"status\",\"failed_logins\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000002','tuan','tuan@x','vi','active',0,now());INSERT INTO account(\"id\",\"display_name\",\"email\",\"language\",\"status\",\"failed_logins\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000003','office','office@x','vi','active',0,now());INSERT INTO account(\"id\",\"display_name\",\"email\",\"language\",\"status\",\"failed_logins\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000004','owner','owner@x','vi','active',0,now());INSERT INTO account(\"id\",\"display_name\",\"email\",\"language\",\"status\",\"failed_logins\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000005','office2','office2@x','vi','active',0,now());INSERT INTO province(\"id\",\"code\",\"name\",\"status\") VALUES ('00000000-0000-0000-0000-000000000010','HG','Ha Giang','trial');INSERT INTO province(\"id\",\"code\",\"name\",\"status\") VALUES ('00000000-0000-0000-0000-000000000011','CB','Cao Bang','coming');INSERT INTO staff(\"id\",\"account_id\",\"full_name\",\"work_phone\",\"status\") VALUES ('00000000-0000-0000-0000-000000000023','00000000-0000-0000-0000-000000000003','a','1','working');INSERT INTO staff(\"id\",\"account_id\",\"full_name\",\"work_phone\",\"status\") VALUES ('00000000-0000-0000-0000-000000000025','00000000-0000-0000-0000-000000000005','a','1','working');INSERT INTO customer(\"id\",\"account_id\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000030','00000000-0000-0000-0000-000000000001',now());INSERT INTO partner(\"id\",\"province_id\",\"type\",\"display_name\",\"legal_name\",\"contact_phone\",\"status\",\"payment_mode\",\"instant_accept\",\"committed_at\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000040','00000000-0000-0000-0000-000000000010','rider','p','p','1','active','transfer_deposit',false,now(),now());INSERT INTO partner(\"id\",\"province_id\",\"type\",\"display_name\",\"legal_name\",\"contact_phone\",\"status\",\"payment_mode\",\"instant_accept\",\"committed_at\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000041','00000000-0000-0000-0000-000000000010','lodging','p','p','1','active','transfer_deposit',false,now(),now());INSERT INTO partner_member VALUES('00000000-0000-0000-0000-000000000040','00000000-0000-0000-0000-000000000002','owner',now());INSERT INTO partner_member VALUES('00000000-0000-0000-0000-000000000041','00000000-0000-0000-0000-000000000002','owner',now());INSERT INTO rider(\"id\",\"partner_id\") VALUES ('00000000-0000-0000-0000-000000000050','00000000-0000-0000-0000-000000000040');INSERT INTO lodging(\"id\",\"partner_id\",\"kind\",\"address\",\"location\",\"checkin_from\",\"checkout_until\",\"late_arrival\",\"night_contact_name\",\"night_contact_phone\") VALUES ('00000000-0000-0000-0000-000000000051','00000000-0000-0000-0000-000000000041','homestay','a','SRID=4326;POINT(104.98 22.82)','14:00','11:00',true,'a','1');INSERT INTO room_type(\"id\",\"lodging_id\",\"name\",\"max_people\",\"bed\",\"private_bathroom\",\"unit\",\"total_units\",\"is_active\") VALUES ('00000000-0000-0000-0000-000000000052','00000000-0000-0000-0000-000000000051','doi',2,'doi',true,'room',2,true);INSERT INTO room_day VALUES('00000000-0000-0000-0000-000000000052','2027-01-11',1,1,now());INSERT INTO price_list(\"id\",\"rider_id\",\"kind\",\"amount\",\"valid_from\",\"confirmed_at\",\"created_by\") VALUES ('00000000-0000-0000-0000-000000000060','00000000-0000-0000-0000-000000000050','normal',700000,'2027-01-01',now(),'00000000-0000-0000-0000-000000000002');INSERT INTO price_list(\"id\",\"room_type_id\",\"kind\",\"amount\",\"valid_from\",\"confirmed_at\",\"created_by\") VALUES ('00000000-0000-0000-0000-000000000061','00000000-0000-0000-0000-000000000052','normal',450000,'2027-01-01',now(),'00000000-0000-0000-0000-000000000002');INSERT INTO policy_version(\"id\",\"kind\",\"version\",\"language\",\"content\",\"effective_at\") VALUES ('00000000-0000-0000-0000-000000000070','cancellation','1','vi','c',now());INSERT INTO trip(\"id\",\"customer_id\",\"name\",\"days\",\"people\",\"source\",\"status\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000080','00000000-0000-0000-0000-000000000030','t',3,1,'own','planning',now());INSERT INTO trip_card(\"id\",\"code\",\"trip_id\",\"rider_id\",\"start_date\",\"days\",\"pickup\",\"dropoff\",\"route_snapshot\",\"price_id\",\"surcharge\",\"payment_mode\",\"policy_id\",\"agreed_at\",\"status\",\"instant\",\"reply_due_at\",\"request_key\") VALUES ('00000000-0000-0000-0000-000000000090','TC90','00000000-0000-0000-0000-000000000080','00000000-0000-0000-0000-000000000050','2027-01-10',3,'a','a','{}','00000000-0000-0000-0000-000000000060',0,'transfer_deposit','00000000-0000-0000-0000-000000000070',now(),'pending',false,now(),'k90');INSERT INTO trip_card(\"id\",\"code\",\"trip_id\",\"rider_id\",\"start_date\",\"days\",\"pickup\",\"dropoff\",\"route_snapshot\",\"price_id\",\"surcharge\",\"payment_mode\",\"policy_id\",\"agreed_at\",\"status\",\"instant\",\"reply_due_at\",\"request_key\") VALUES ('00000000-0000-0000-0000-000000000091','TC91','00000000-0000-0000-0000-000000000080','00000000-0000-0000-0000-000000000050','2027-01-10',3,'a','a','{}','00000000-0000-0000-0000-000000000060',0,'transfer_deposit','00000000-0000-0000-0000-000000000070',now(),'pending',false,now(),'k91');INSERT INTO room_hold(\"id\",\"code\",\"trip_id\",\"room_type_id\",\"checkin\",\"nights\",\"units\",\"guests\",\"price_id\",\"payment_mode\",\"policy_id\",\"agreed_at\",\"status\",\"instant\",\"reply_due_at\",\"request_key\") VALUES ('00000000-0000-0000-0000-000000000095','PG1','00000000-0000-0000-0000-000000000080','00000000-0000-0000-0000-000000000052','2027-01-11',1,1,1,'00000000-0000-0000-0000-000000000061','transfer_deposit','00000000-0000-0000-0000-000000000070',now(),'held',false,now(),'h1');INSERT INTO payout_account(\"id\",\"partner_id\",\"kind\",\"holder\",\"bank\",\"holder_name\",\"number_encrypted\",\"number_last4\",\"status\") VALUES ('00000000-0000-0000-0000-000000000100','00000000-0000-0000-0000-000000000040','bank','self','b','t','x','6789','verified');INSERT INTO calendar_day(\"id\",\"day\",\"rider_id\",\"kind\",\"card_id\") VALUES ('00000000-0000-0000-0000-000000000110','2027-01-10','00000000-0000-0000-0000-000000000050','booked','00000000-0000-0000-0000-000000000090');INSERT INTO deposit(\"id\",\"method\",\"amount\",\"transfer_note\",\"payout_id\",\"status\",\"due_at\",\"card_id\") VALUES ('00000000-0000-0000-0000-000000000120','transfer',630000,'COC','00000000-0000-0000-0000-000000000100','waiting',now(),'00000000-0000-0000-0000-000000000090');INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000130','KN130','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000140','00000000-0000-0000-0000-000000000130',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO audit_log(\"id\",\"action\",\"entity\",\"at\") VALUES (1,'x','y',now());",
+ "mustFail": [
+  {
+   "name": "Hai thẻ cùng ngày của một xế",
+   "sql": "INSERT INTO calendar_day(\"id\",\"day\",\"rider_id\",\"kind\",\"card_id\") VALUES ('00000000-0000-0000-0000-000000000111','2027-01-10','00000000-0000-0000-0000-000000000050','booked','00000000-0000-0000-0000-000000000091');"
+  },
+  {
+   "name": "Gửi yêu cầu vào ngày đang giữ tạm",
+   "sql": "DELETE FROM calendar_day;INSERT INTO calendar_day(\"id\",\"day\",\"rider_id\",\"kind\",\"card_id\") VALUES ('00000000-0000-0000-0000-000000000112','2027-01-10','00000000-0000-0000-0000-000000000050','held','00000000-0000-0000-0000-000000000090');INSERT INTO calendar_day(\"id\",\"day\",\"rider_id\",\"kind\",\"card_id\") VALUES ('00000000-0000-0000-0000-000000000113','2027-01-10','00000000-0000-0000-0000-000000000050','held','00000000-0000-0000-0000-000000000091');"
+  },
+  {
+   "name": "Từ chối giấy khám không ghi lý do",
+   "sql": "INSERT INTO absence_report(\"id\",\"card_id\",\"kind\",\"proof_due_at\",\"status\",\"decided_by\",\"decided_at\") VALUES ('00000000-0000-0000-0000-000000000310','00000000-0000-0000-0000-000000000090','sick',now(),'rejected','00000000-0000-0000-0000-000000000005',now());"
+  },
+  {
+   "name": "Chấp nhận mà không ghi ai duyệt",
+   "sql": "INSERT INTO absence_report(\"id\",\"card_id\",\"kind\",\"proof_due_at\",\"status\") VALUES ('00000000-0000-0000-0000-000000000311','00000000-0000-0000-0000-000000000090','sick',now(),'accepted');"
+  },
+  {
+   "name": "Đăng ký báo trống không chọn xế hay phòng",
+   "sql": "INSERT INTO availability_alert(\"id\",\"customer_id\",\"start_date\",\"days\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000300','00000000-0000-0000-0000-000000000030','2027-01-10',1,now());"
+  },
+  {
+   "name": "Giữ quá số phòng mở",
+   "sql": "UPDATE room_day SET held_units=2"
+  },
+  {
+   "name": "Cọc gắn cả thẻ lẫn phiếu",
+   "sql": "INSERT INTO deposit(\"id\",\"method\",\"amount\",\"transfer_note\",\"payout_id\",\"status\",\"due_at\",\"card_id\",\"hold_id\") VALUES ('00000000-0000-0000-0000-000000000121','transfer',630000,'COC','00000000-0000-0000-0000-000000000100','waiting',now(),'00000000-0000-0000-0000-000000000091','00000000-0000-0000-0000-000000000095');"
+  },
+  {
+   "name": "Cọc không gắn đâu cả",
+   "sql": "INSERT INTO deposit(\"id\",\"method\",\"amount\",\"transfer_note\",\"payout_id\",\"status\",\"due_at\") VALUES ('00000000-0000-0000-0000-000000000122','transfer',630000,'COC','00000000-0000-0000-0000-000000000100','waiting',now());"
+  },
+  {
+   "name": "Hai khoản cọc cho một thẻ",
+   "sql": "INSERT INTO deposit(\"id\",\"method\",\"amount\",\"transfer_note\",\"payout_id\",\"status\",\"due_at\",\"card_id\") VALUES ('00000000-0000-0000-0000-000000000123','transfer',630000,'COC','00000000-0000-0000-0000-000000000100','waiting',now(),'00000000-0000-0000-0000-000000000090');"
+  },
+  {
+   "name": "Sửa giá của dòng giá đã lưu",
+   "sql": "UPDATE price_list SET amount=1"
+  },
+  {
+   "name": "Sửa số tài khoản nhận cọc đã lưu",
+   "sql": "UPDATE payout_account SET number_encrypted='z'"
+  },
+  {
+   "name": "Thẻ có phụ phí âm",
+   "sql": "INSERT INTO trip_card(\"id\",\"code\",\"trip_id\",\"rider_id\",\"start_date\",\"days\",\"pickup\",\"dropoff\",\"route_snapshot\",\"price_id\",\"surcharge\",\"payment_mode\",\"policy_id\",\"agreed_at\",\"status\",\"instant\",\"reply_due_at\",\"request_key\") VALUES ('00000000-0000-0000-0000-000000000092','TC92','00000000-0000-0000-0000-000000000080','00000000-0000-0000-0000-000000000050','2027-01-10',3,'a','a','{}','00000000-0000-0000-0000-000000000060',-1,'transfer_deposit','00000000-0000-0000-0000-000000000070',now(),'pending',false,now(),'k92');"
+  },
+  {
+   "name": "Bấm gửi hai lần",
+   "sql": "INSERT INTO trip_card(\"id\",\"code\",\"trip_id\",\"rider_id\",\"start_date\",\"days\",\"pickup\",\"dropoff\",\"route_snapshot\",\"price_id\",\"surcharge\",\"payment_mode\",\"policy_id\",\"agreed_at\",\"status\",\"instant\",\"reply_due_at\",\"request_key\") VALUES ('00000000-0000-0000-0000-000000000093','TC93','00000000-0000-0000-0000-000000000080','00000000-0000-0000-0000-000000000050','2027-01-10',3,'a','a','{}','00000000-0000-0000-0000-000000000060',0,'transfer_deposit','00000000-0000-0000-0000-000000000070',now(),'pending',false,now(),'k90');"
+  },
+  {
+   "name": "Tự duyệt khoản mình đề xuất",
+   "sql": "UPDATE advance SET status='approved',approved_by='00000000-0000-0000-0000-000000000003'"
+  },
+  {
+   "name": "Chuyển tiền khi chưa duyệt",
+   "sql": "UPDATE advance SET status='transferred'"
+  },
+  {
+   "name": "Ứng quá 500.000đ",
+   "sql": "INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000131','KN131','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000141','00000000-0000-0000-0000-000000000131',700000,600000,'proposed','00000000-0000-0000-0000-000000000003',0,now());"
+  },
+  {
+   "name": "Người đã kết luận xem lại hồ sơ của mình",
+   "sql": "UPDATE complaint SET reviewer_id='00000000-0000-0000-0000-000000000023'"
+  },
+  {
+   "name": "Sửa nhật ký thao tác",
+   "sql": "UPDATE audit_log SET action='z'"
+  },
+  {
+   "name": "Xóa nhật ký thao tác",
+   "sql": "DELETE FROM audit_log"
+  },
+  {
+   "name": "Nhân viên văn phòng không gắn tỉnh",
+   "sql": "INSERT INTO role VALUES('office','VP','province');INSERT INTO account_role(\"id\",\"account_id\",\"role_code\",\"granted_at\") VALUES ('00000000-0000-0000-0000-000000000150','00000000-0000-0000-0000-000000000003','office',now());"
+  },
+  {
+   "name": "Mở đối tác khi chưa ký cam kết",
+   "sql": "UPDATE partner SET committed_at=NULL WHERE id='00000000-0000-0000-0000-000000000040'"
+  },
+  {
+   "name": "Tạm ẩn không ghi lý do",
+   "sql": "UPDATE partner SET status='hidden'"
+  },
+  {
+   "name": "Hai tài khoản nhận cọc cùng dùng",
+   "sql": "INSERT INTO payout_account(\"id\",\"partner_id\",\"kind\",\"holder\",\"bank\",\"holder_name\",\"number_encrypted\",\"number_last4\",\"status\") VALUES ('00000000-0000-0000-0000-000000000101','00000000-0000-0000-0000-000000000040','bank','self','b','t','y','1111','verified');"
+  },
+  {
+   "name": "Cảnh báo không có nguồn",
+   "sql": "INSERT INTO road_alert(\"id\",\"province_id\",\"level\",\"road\",\"area\",\"body_vi\",\"starts_at\",\"expires_at\",\"status\",\"posted_by\") VALUES ('00000000-0000-0000-0000-000000000160','00000000-0000-0000-0000-000000000010','info','4C','SRID=4326;LINESTRING(104.98 22.82,105.10 23.00)','x',now(),now()+interval '1h','draft','00000000-0000-0000-0000-000000000023');"
+  },
+  {
+   "name": "Cảnh báo Dừng chưa đọc lại bản dịch",
+   "sql": "INSERT INTO road_alert(\"id\",\"province_id\",\"level\",\"road\",\"area\",\"body_vi\",\"source\",\"starts_at\",\"expires_at\",\"status\",\"posted_by\") VALUES ('00000000-0000-0000-0000-000000000161','00000000-0000-0000-0000-000000000010','stop','4C','SRID=4326;LINESTRING(104.98 22.82,105.10 23.00)','x','x',now(),now()+interval '1h','active','00000000-0000-0000-0000-000000000023');"
+  },
+  {
+   "name": "Gỡ đánh giá không ghi lý do",
+   "sql": "INSERT INTO review(\"id\",\"card_id\",\"status\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000170','00000000-0000-0000-0000-000000000090','removed',now());"
+  },
+  {
+   "name": "Xe máy chở 2 khách",
+   "sql": "INSERT INTO vehicle(\"id\",\"partner_id\",\"type\",\"model\",\"plate\",\"seats\",\"status\") VALUES ('00000000-0000-0000-0000-000000000180','00000000-0000-0000-0000-000000000040','motorbike','XR','23',2,'active');"
+  },
+  {
+   "name": "Thẻ Nhận ngay mà vẫn chờ trả lời",
+   "sql": "INSERT INTO trip_card(\"id\",\"code\",\"trip_id\",\"rider_id\",\"start_date\",\"days\",\"pickup\",\"dropoff\",\"route_snapshot\",\"price_id\",\"surcharge\",\"payment_mode\",\"policy_id\",\"agreed_at\",\"status\",\"instant\",\"reply_due_at\",\"request_key\") VALUES ('00000000-0000-0000-0000-000000000192','TC192','00000000-0000-0000-0000-000000000080','00000000-0000-0000-0000-000000000050','2027-01-10',3,'a','a','{}','00000000-0000-0000-0000-000000000060',0,'transfer_deposit','00000000-0000-0000-0000-000000000070',now(),'pending',true,now(),'in2');"
+  },
+  {
+   "name": "Tên hiển thị dài 81 ký tự",
+   "sql": "UPDATE account SET display_name=repeat('ế',81) WHERE id='00000000-0000-0000-0000-000000000005'"
+  },
+  {
+   "name": "Vô hiệu hóa không ghi lý do",
+   "sql": "UPDATE account SET status='disabled',disabled_at=now(),disabled_by='00000000-0000-0000-0000-000000000004' WHERE id='00000000-0000-0000-0000-000000000005'"
+  },
+  {
+   "name": "Xóa mềm không có giờ yêu cầu",
+   "sql": "UPDATE account SET status='soft_deleted' WHERE id='00000000-0000-0000-0000-000000000005'"
+  },
+  {
+   "name": "Xóa thẳng loại phòng đang có phiếu",
+   "sql": "DELETE FROM room_type"
+  },
+  {
+   "name": "Cọc chuyển khoản không có tài khoản nhận",
+   "sql": "INSERT INTO deposit(\"id\",\"method\",\"amount\",\"transfer_note\",\"payout_id\",\"status\",\"due_at\",\"card_id\") VALUES ('00000000-0000-0000-0000-000000000124','transfer',630000,'COC',NULL,'waiting',now(),'00000000-0000-0000-0000-000000000091');"
+  },
+  {
+   "name": "Cọc tiền mặt ghi đã nhận khi hai số khác nhau",
+   "sql": "INSERT INTO deposit(\"id\",\"method\",\"amount\",\"transfer_note\",\"payout_id\",\"status\",\"due_at\",\"card_id\",\"partner_amount\",\"guest_amount\") VALUES ('00000000-0000-0000-0000-000000000125','cash',630000,'COC',NULL,'received',now(),'00000000-0000-0000-0000-000000000091',500000,630000);"
+  },
+  {
+   "name": "Cọc tiền mặt ghi đã nhận khi khách chưa bấm",
+   "sql": "INSERT INTO deposit(\"id\",\"method\",\"amount\",\"transfer_note\",\"payout_id\",\"status\",\"due_at\",\"card_id\",\"partner_amount\") VALUES ('00000000-0000-0000-0000-000000000127','cash',630000,'COC',NULL,'received',now(),'00000000-0000-0000-0000-000000000091',630000);"
+  },
+  {
+   "name": "Tài khoản người nhà không có ủy quyền",
+   "sql": "INSERT INTO payout_account(\"id\",\"partner_id\",\"kind\",\"holder\",\"bank\",\"holder_name\",\"number_encrypted\",\"number_last4\",\"status\") VALUES ('00000000-0000-0000-0000-000000000102','00000000-0000-0000-0000-000000000041','mobile_money','family','b','t','y','1111','pending');"
+  },
+  {
+   "name": "Tổng ứng vượt 10 triệu",
+   "sql": "INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000200','KN200','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000300','00000000-0000-0000-0000-000000000200',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000201','KN201','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000301','00000000-0000-0000-0000-000000000201',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000202','KN202','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000302','00000000-0000-0000-0000-000000000202',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000203','KN203','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000303','00000000-0000-0000-0000-000000000203',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000204','KN204','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000304','00000000-0000-0000-0000-000000000204',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000205','KN205','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000305','00000000-0000-0000-0000-000000000205',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000206','KN206','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000306','00000000-0000-0000-0000-000000000206',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000207','KN207','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000307','00000000-0000-0000-0000-000000000207',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000208','KN208','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000308','00000000-0000-0000-0000-000000000208',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000209','KN209','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000309','00000000-0000-0000-0000-000000000209',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000210','KN210','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000310','00000000-0000-0000-0000-000000000210',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000211','KN211','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000311','00000000-0000-0000-0000-000000000211',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000212','KN212','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000312','00000000-0000-0000-0000-000000000212',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000213','KN213','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000313','00000000-0000-0000-0000-000000000213',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000214','KN214','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000314','00000000-0000-0000-0000-000000000214',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000215','KN215','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000315','00000000-0000-0000-0000-000000000215',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000216','KN216','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000316','00000000-0000-0000-0000-000000000216',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000217','KN217','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000317','00000000-0000-0000-0000-000000000217',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000218','KN218','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000318','00000000-0000-0000-0000-000000000218',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000219','KN219','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000319','00000000-0000-0000-0000-000000000219',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());"
+  },
+  {
+   "name": "Giấy tờ ghi cả đối tác lẫn xe",
+   "sql": "INSERT INTO media(\"id\",\"uploaded_by\",\"kind\",\"storage_key\",\"sensitivity\",\"checksum\") VALUES ('00000000-0000-0000-0000-000000000320','00000000-0000-0000-0000-000000000002','image','k','sensitive','c');INSERT INTO partner_document(\"id\",\"type\",\"media_id\",\"result\",\"partner_id\",\"vehicle_id\") VALUES ('00000000-0000-0000-0000-000000000321','insurance','00000000-0000-0000-0000-000000000320','pending','00000000-0000-0000-0000-000000000040','00000000-0000-0000-0000-000000000180');"
+  },
+  {
+   "name": "Khiếu nại quán không ghi quán nào",
+   "sql": "INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\",\"trip_id\") VALUES ('00000000-0000-0000-0000-000000000330','KN330','broke_appointment','00000000-0000-0000-0000-000000000001',NULL,'concluded',now(),'00000000-0000-0000-0000-000000000023','00000000-0000-0000-0000-000000000080');"
+  },
+  {
+   "name": "Vi phạm ghi cả đối tác lẫn vụ",
+   "sql": "INSERT INTO violation(\"id\",\"partner_id\",\"complaint_id\",\"kind\",\"occurrence\",\"action\",\"decided_by\",\"decided_at\") VALUES ('00000000-0000-0000-0000-000000000331','00000000-0000-0000-0000-000000000040','00000000-0000-0000-0000-000000000130','no_show',1,'warn','00000000-0000-0000-0000-000000000023',now());"
+  },
+  {
+   "name": "Ghi trùng một ngôn ngữ",
+   "sql": "INSERT INTO partner_language VALUES('00000000-0000-0000-0000-000000000040','vi');INSERT INTO partner_language VALUES('00000000-0000-0000-0000-000000000040','vi');"
+  },
+  {
+   "name": "Thành phần dị ứng gõ sai chữ",
+   "sql": "INSERT INTO dish_allergen VALUES('00000000-0000-0000-0000-000000000001','penut')"
+  },
+  {
+   "name": "Chấm 6 điểm trên 5",
+   "sql": "INSERT INTO review(\"id\",\"card_id\",\"status\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000172','00000000-0000-0000-0000-000000000090','visible',now());INSERT INTO review_score VALUES('00000000-0000-0000-0000-000000000172','attitude',6)"
+  },
+  {
+   "name": "Chép email vào bảng cách đăng nhập",
+   "sql": "INSERT INTO login_identity(\"id\",\"account_id\",\"provider\",\"subject\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000340','00000000-0000-0000-0000-000000000001','email','emma@x',now());"
+  },
+  {
+   "name": "Banner kết thúc trước ngày bắt đầu",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','bn1','public','x');INSERT INTO banner(id,province_id,page,media_id,link_to,starts_on,ends_on,is_active,sort,updated_by,updated_at) VALUES ('00000000-0000-0000-0000-000000000701','00000000-0000-0000-0000-000000000010','home','00000000-0000-0000-0000-000000000700','plan','2027-10-01','2027-09-01',true,1,'00000000-0000-0000-0000-000000000003',now());"
+  },
+  {
+   "name": "Banner có hai câu tiếng Việt",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','bn1','public','x');INSERT INTO banner(id,province_id,page,media_id,link_to,starts_on,ends_on,is_active,sort,updated_by,updated_at) VALUES ('00000000-0000-0000-0000-000000000701','00000000-0000-0000-0000-000000000010','home','00000000-0000-0000-0000-000000000700','plan','2027-09-01',NULL,true,1,'00000000-0000-0000-0000-000000000003',now());INSERT INTO banner_text VALUES ('00000000-0000-0000-0000-000000000701','vi','a');INSERT INTO banner_text VALUES ('00000000-0000-0000-0000-000000000701','vi','b');"
+  },
+  {
+   "name": "Câu trên banner dài 61 ký tự",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','bn1','public','x');INSERT INTO banner(id,province_id,page,media_id,link_to,starts_on,ends_on,is_active,sort,updated_by,updated_at) VALUES ('00000000-0000-0000-0000-000000000701','00000000-0000-0000-0000-000000000010','home','00000000-0000-0000-0000-000000000700','plan','2027-09-01',NULL,true,1,'00000000-0000-0000-0000-000000000003',now());INSERT INTO banner_text VALUES ('00000000-0000-0000-0000-000000000701','vi','aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');"
+  },
+  {
+   "name": "Thông tin đối tác thiếu ngày sinh",
+   "sql": "INSERT INTO partner_person(account_id,full_name,gender,birth_date,home_address_encrypted,updated_at) VALUES ('00000000-0000-0000-0000-000000000002','Tuấn','male',NULL,'x',now());"
+  },
+  {
+   "name": "Một người có hai bản thông tin cá nhân",
+   "sql": "INSERT INTO partner_person(account_id,full_name,gender,birth_date,home_address_encrypted,updated_at) VALUES ('00000000-0000-0000-0000-000000000002','Tuấn','male','1990-01-01','x',now());INSERT INTO partner_person(account_id,full_name,gender,birth_date,home_address_encrypted,updated_at) VALUES ('00000000-0000-0000-0000-000000000002','Tuấn','male','1991-01-01','x',now());"
+  },
+  {
+   "name": "Mở thông tin cá nhân với lý do tự nghĩ",
+   "sql": "INSERT INTO access_log(id,account_id,resource,record_id,reason,at) VALUES (9001,'00000000-0000-0000-0000-000000000004','partner_person','00000000-0000-0000-0000-000000000002','to_mo',now());"
+  },
+  {
+   "name": "Bài đã đăng mà không có lúc đăng",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','ar1','public','x');INSERT INTO article(id,province_id,cover_media_id,status,published_at,updated_by,updated_at) VALUES ('00000000-0000-0000-0000-000000000710','00000000-0000-0000-0000-000000000010','00000000-0000-0000-0000-000000000700','published',NULL,'00000000-0000-0000-0000-000000000003',now());"
+  },
+  {
+   "name": "Một bài có hai bản tiếng Việt",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','ar1','public','x');INSERT INTO article(id,province_id,cover_media_id,status,published_at,updated_by,updated_at) VALUES ('00000000-0000-0000-0000-000000000710','00000000-0000-0000-0000-000000000010','00000000-0000-0000-0000-000000000700','draft',NULL,'00000000-0000-0000-0000-000000000003',now());INSERT INTO article_text VALUES ('00000000-0000-0000-0000-000000000710','vi','a','Nội dung');INSERT INTO article_text VALUES ('00000000-0000-0000-0000-000000000710','vi','b','Nội dung');"
+  },
+  {
+   "name": "Tiêu đề bài dài 121 ký tự",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','ar1','public','x');INSERT INTO article(id,province_id,cover_media_id,status,published_at,updated_by,updated_at) VALUES ('00000000-0000-0000-0000-000000000710','00000000-0000-0000-0000-000000000010','00000000-0000-0000-0000-000000000700','draft',NULL,'00000000-0000-0000-0000-000000000003',now());INSERT INTO article_text VALUES ('00000000-0000-0000-0000-000000000710','vi','aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','Nội dung');"
+  },
+  {
+   "name": "Ảnh ghi được phép dùng mà không ai xác nhận",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','ar1','public','x');INSERT INTO media_credit(media_id,creator,basis,confirmed_by,confirmed_at) VALUES ('00000000-0000-0000-0000-000000000700','Minh','permitted',NULL,NULL);"
+  },
+  {
+   "name": "Giờ xuất phát ghi ở điểm thứ hai trong ngày",
+   "sql": "INSERT INTO trip_stop(id,trip_id,day_no,seq,custom_name,stay_minutes,depart_time) VALUES ('00000000-0000-0000-0000-000000000710','00000000-0000-0000-0000-000000000080',1,2,'Cho Dong Van',30,'08:00');"
+  },
+  {
+   "name": "Điểm dừng dài hơn 12 giờ",
+   "sql": "INSERT INTO trip_stop(id,trip_id,day_no,seq,custom_name,stay_minutes,depart_time) VALUES ('00000000-0000-0000-0000-000000000711','00000000-0000-0000-0000-000000000080',1,2,'Cho Dong Van',900,NULL);"
+  }
+ ],
+ "mustPass": [
+  {
+   "name": "Giữ tạm rồi từ chối, khách sau giữ được",
+   "sql": "DELETE FROM calendar_day;INSERT INTO calendar_day(\"id\",\"day\",\"rider_id\",\"kind\",\"card_id\") VALUES ('00000000-0000-0000-0000-000000000112','2027-01-10','00000000-0000-0000-0000-000000000050','held','00000000-0000-0000-0000-000000000090');DELETE FROM calendar_day;INSERT INTO calendar_day(\"id\",\"day\",\"rider_id\",\"kind\",\"card_id\") VALUES ('00000000-0000-0000-0000-000000000113','2027-01-10','00000000-0000-0000-0000-000000000050','held','00000000-0000-0000-0000-000000000091');"
+  },
+  {
+   "name": "Báo ốm, chờ giấy khám",
+   "sql": "INSERT INTO absence_report(\"id\",\"card_id\",\"kind\",\"proof_due_at\",\"status\") VALUES ('00000000-0000-0000-0000-000000000312','00000000-0000-0000-0000-000000000090','sick',now(),'waiting');"
+  },
+  {
+   "name": "Đăng ký báo khi trống lại",
+   "sql": "INSERT INTO availability_alert(\"id\",\"customer_id\",\"rider_id\",\"start_date\",\"days\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000301','00000000-0000-0000-0000-000000000030','00000000-0000-0000-0000-000000000050','2027-01-10',3,now());"
+  },
+  {
+   "name": "Nhận ngay xác nhận liền",
+   "sql": "INSERT INTO trip_card(\"id\",\"code\",\"trip_id\",\"rider_id\",\"start_date\",\"days\",\"pickup\",\"dropoff\",\"route_snapshot\",\"price_id\",\"surcharge\",\"payment_mode\",\"policy_id\",\"agreed_at\",\"status\",\"instant\",\"reply_due_at\",\"request_key\") VALUES ('00000000-0000-0000-0000-000000000193','TC193','00000000-0000-0000-0000-000000000080','00000000-0000-0000-0000-000000000050','2027-01-10',3,'a','a','{}','00000000-0000-0000-0000-000000000060',0,'transfer_deposit','00000000-0000-0000-0000-000000000070',now(),'confirmed',true,now(),'in1');"
+  },
+  {
+   "name": "Tên 80 ký tự có dấu",
+   "sql": "UPDATE account SET display_name=repeat('ế',80) WHERE id='00000000-0000-0000-0000-000000000005'"
+  },
+  {
+   "name": "Vô hiệu hóa đủ thông tin rồi mở lại",
+   "sql": "UPDATE account SET status='disabled',disabled_at=now(),disabled_by='00000000-0000-0000-0000-000000000004',disabled_reason='nghi viec' WHERE id='00000000-0000-0000-0000-000000000005';UPDATE account SET status='active' WHERE id='00000000-0000-0000-0000-000000000005'"
+  },
+  {
+   "name": "Xóa mềm rồi khôi phục",
+   "sql": "UPDATE account SET status='soft_deleted',delete_requested_at=now(),purge_after=current_date+7 WHERE id='00000000-0000-0000-0000-000000000001';UPDATE account SET status='active',delete_requested_at=NULL,purge_after=NULL WHERE id='00000000-0000-0000-0000-000000000001'"
+  },
+  {
+   "name": "Ngừng dùng loại phòng, phiếu cũ còn",
+   "sql": "UPDATE room_type SET is_active=false;SELECT 1/count(*) FROM room_hold JOIN room_type t ON t.id=room_type_id"
+  },
+  {
+   "name": "Cọc tiền mặt khớp số",
+   "sql": "INSERT INTO deposit(\"id\",\"method\",\"amount\",\"transfer_note\",\"payout_id\",\"status\",\"due_at\",\"card_id\",\"partner_amount\",\"guest_amount\") VALUES ('00000000-0000-0000-0000-000000000126','cash',630000,NULL,NULL,'received',now(),'00000000-0000-0000-0000-000000000091',630000,630000);"
+  },
+  {
+   "name": "Ứng đủ 10 triệu",
+   "sql": "INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000200','KN200','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000300','00000000-0000-0000-0000-000000000200',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000201','KN201','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000301','00000000-0000-0000-0000-000000000201',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000202','KN202','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000302','00000000-0000-0000-0000-000000000202',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000203','KN203','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000303','00000000-0000-0000-0000-000000000203',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000204','KN204','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000304','00000000-0000-0000-0000-000000000204',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000205','KN205','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000305','00000000-0000-0000-0000-000000000205',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000206','KN206','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000306','00000000-0000-0000-0000-000000000206',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000207','KN207','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000307','00000000-0000-0000-0000-000000000207',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000208','KN208','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000308','00000000-0000-0000-0000-000000000208',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000209','KN209','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000309','00000000-0000-0000-0000-000000000209',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000210','KN210','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000310','00000000-0000-0000-0000-000000000210',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000211','KN211','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000311','00000000-0000-0000-0000-000000000211',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000212','KN212','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000312','00000000-0000-0000-0000-000000000212',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000213','KN213','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000313','00000000-0000-0000-0000-000000000213',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000214','KN214','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000314','00000000-0000-0000-0000-000000000214',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000215','KN215','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000315','00000000-0000-0000-0000-000000000215',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000216','KN216','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000316','00000000-0000-0000-0000-000000000216',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000217','KN217','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000317','00000000-0000-0000-0000-000000000217',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\") VALUES ('00000000-0000-0000-0000-000000000218','KN218','broke_appointment','00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000090','concluded',now(),'00000000-0000-0000-0000-000000000023');INSERT INTO advance(\"id\",\"complaint_id\",\"debt\",\"amount\",\"status\",\"proposed_by\",\"recovered_amount\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000318','00000000-0000-0000-0000-000000000218',700000,500000,'proposed','00000000-0000-0000-0000-000000000003',0,now());"
+  },
+  {
+   "name": "Duyệt bởi người khác",
+   "sql": "UPDATE advance SET status='approved',approved_by='00000000-0000-0000-0000-000000000004'"
+  },
+  {
+   "name": "Người khác xem lại",
+   "sql": "UPDATE complaint SET reviewer_id='00000000-0000-0000-0000-000000000025'"
+  },
+  {
+   "name": "Một người hai vai trò xế và chủ nhà",
+   "sql": "SELECT 1/(count(*)-1) FROM partner_member GROUP BY account_id"
+  },
+  {
+   "name": "Khách xóa tài khoản, đánh giá còn",
+   "sql": "INSERT INTO review(\"id\",\"card_id\",\"status\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000171','00000000-0000-0000-0000-000000000090','visible',now());UPDATE account SET email=NULL,display_name='x',status='deleted' WHERE id='00000000-0000-0000-0000-000000000001'"
+  },
+  {
+   "name": "Khung xem tính đúng tổng tiền thẻ, 3 ngày x 700.000đ",
+   "sql": "SELECT 1/(CASE WHEN (SELECT total FROM trip_card_view WHERE id='00000000-0000-0000-0000-000000000090')=2100000 THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Khung xem tính đúng tiền phòng",
+   "sql": "SELECT 1/(CASE WHEN (SELECT total FROM room_hold_view WHERE id='00000000-0000-0000-0000-000000000095')=450000 THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Từ khiếu nại ra đúng đối tác",
+   "sql": "SELECT 1/(CASE WHEN (SELECT partner_id FROM complaint_view WHERE id='00000000-0000-0000-0000-000000000130')='00000000-0000-0000-0000-000000000040' THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Từ khiếu nại ra đúng tỉnh",
+   "sql": "SELECT 1/(CASE WHEN (SELECT province_id FROM complaint_view WHERE id='00000000-0000-0000-0000-000000000130')='00000000-0000-0000-0000-000000000010' THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Vi phạm qua vụ vẫn đếm được theo đối tác",
+   "sql": "INSERT INTO violation(\"id\",\"complaint_id\",\"kind\",\"occurrence\",\"action\",\"decided_by\",\"decided_at\") VALUES ('00000000-0000-0000-0000-000000000332','00000000-0000-0000-0000-000000000130','no_show',1,'warn','00000000-0000-0000-0000-000000000023',now());SELECT 1/(CASE WHEN (SELECT count(*) FROM violation_view WHERE partner_id='00000000-0000-0000-0000-000000000040')=1 THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Kết thúc giá cũ, thêm giá mới, thẻ cũ giữ giá",
+   "sql": "UPDATE price_list SET valid_to='2027-02-01' WHERE id='00000000-0000-0000-0000-000000000060';INSERT INTO price_list(\"id\",\"rider_id\",\"kind\",\"amount\",\"valid_from\",\"confirmed_at\",\"created_by\") VALUES ('00000000-0000-0000-0000-000000000062','00000000-0000-0000-0000-000000000050','normal',900000,'2027-02-02',now(),'00000000-0000-0000-0000-000000000002');SELECT 1/(CASE WHEN (SELECT total FROM trip_card_view WHERE id='00000000-0000-0000-0000-000000000090')=2100000 THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Khiếu nại quán ăn đủ chuyến và quán",
+   "sql": "INSERT INTO partner(\"id\",\"province_id\",\"type\",\"display_name\",\"legal_name\",\"contact_phone\",\"status\",\"payment_mode\",\"instant_accept\",\"committed_at\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000042','00000000-0000-0000-0000-000000000010','eatery','p','p','1','active','transfer_deposit',false,now(),now());INSERT INTO eatery(\"id\",\"partner_id\",\"location\") VALUES ('00000000-0000-0000-0000-000000000053','00000000-0000-0000-0000-000000000042','SRID=4326;POINT(104.98 22.82)');INSERT INTO complaint(\"id\",\"code\",\"type\",\"opened_by\",\"card_id\",\"status\",\"due_at\",\"handler_id\",\"trip_id\",\"eatery_id\") VALUES ('00000000-0000-0000-0000-000000000333','KN333','broke_appointment','00000000-0000-0000-0000-000000000001',NULL,'concluded',now(),'00000000-0000-0000-0000-000000000023','00000000-0000-0000-0000-000000000080','00000000-0000-0000-0000-000000000053');SELECT 1/(CASE WHEN (SELECT partner_id FROM complaint_view WHERE id='00000000-0000-0000-0000-000000000333')='00000000-0000-0000-0000-000000000042' THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Hồ sơ xế: đủ ngôn ngữ, cung quen, giá, điểm trung bình 4,5",
+   "sql": "ALTER TABLE price_list DISABLE TRIGGER USER;UPDATE price_list SET valid_from='2026-01-01';INSERT INTO review(\"id\",\"card_id\",\"status\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000400','00000000-0000-0000-0000-000000000090','visible',now());INSERT INTO review_score VALUES('00000000-0000-0000-0000-000000000400','safe_riding',5);INSERT INTO review_score VALUES('00000000-0000-0000-0000-000000000400','punctual',4);INSERT INTO review_score VALUES('00000000-0000-0000-0000-000000000400','attitude',5);INSERT INTO review_score VALUES('00000000-0000-0000-0000-000000000400','vehicle_as_described',4);INSERT INTO partner_language VALUES('00000000-0000-0000-0000-000000000040','vi'),('00000000-0000-0000-0000-000000000040','en');INSERT INTO rider_route VALUES('00000000-0000-0000-0000-000000000050','Đồng Văn – Mèo Vạc');SELECT 1/(CASE WHEN (SELECT languages=ARRAY['en','vi']::varchar[] AND array_length(routes,1)=1 AND day_price=700000 AND score=4.5 AND reviews=1 FROM rider_profile_view WHERE rider_id='00000000-0000-0000-0000-000000000050')=true THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Hồ sơ chỗ ở: gom đủ tiện nghi",
+   "sql": "INSERT INTO lodging_amenity VALUES('00000000-0000-0000-0000-000000000051','wifi'),('00000000-0000-0000-0000-000000000051','hot_water');SELECT 1/(CASE WHEN (SELECT array_length(amenities,1) FROM lodging_profile_view WHERE lodging_id='00000000-0000-0000-0000-000000000051')=2 THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Món ăn: gom đủ chất dị ứng",
+   "sql": "INSERT INTO partner(\"id\",\"province_id\",\"type\",\"display_name\",\"legal_name\",\"contact_phone\",\"status\",\"payment_mode\",\"instant_accept\",\"committed_at\",\"created_at\") VALUES ('00000000-0000-0000-0000-000000000042','00000000-0000-0000-0000-000000000010','eatery','p','p','1','active','transfer_deposit',false,now(),now());INSERT INTO eatery(\"id\",\"partner_id\",\"location\") VALUES ('00000000-0000-0000-0000-000000000053','00000000-0000-0000-0000-000000000042','SRID=4326;POINT(104.98 22.82)');INSERT INTO dish(\"id\",\"eatery_id\",\"name\",\"price\",\"confirmed_at\",\"is_active\") VALUES ('00000000-0000-0000-0000-000000000054','00000000-0000-0000-0000-000000000053','pho',45000,now(),true);INSERT INTO dish_allergen VALUES('00000000-0000-0000-0000-000000000054','peanut'),('00000000-0000-0000-0000-000000000054','soy');SELECT 1/(CASE WHEN (SELECT array_length(allergens,1) FROM dish_view)=2 THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Tìm xế rảnh: ngày không vướng thì thấy",
+   "sql": "ALTER TABLE price_list DISABLE TRIGGER USER;UPDATE price_list SET valid_from='2026-01-01';SELECT 1/(CASE WHEN (SELECT count(*) FROM free_riders('00000000-0000-0000-0000-000000000010',DATE '2027-01-11',3))=1 THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Tìm xế rảnh: vướng 1 ngày giữa chuyến thì không thấy",
+   "sql": "ALTER TABLE price_list DISABLE TRIGGER USER;UPDATE price_list SET valid_from='2026-01-01';SELECT 1/(CASE WHEN (SELECT count(*) FROM free_riders('00000000-0000-0000-0000-000000000010',DATE '2027-01-08',3))=0 THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Tìm xế rảnh: chuyến kết thúc trước ngày bận thì vẫn thấy",
+   "sql": "ALTER TABLE price_list DISABLE TRIGGER USER;UPDATE price_list SET valid_from='2026-01-01';SELECT 1/(CASE WHEN (SELECT count(*) FROM free_riders('00000000-0000-0000-0000-000000000010',DATE '2027-01-08',2))=1 THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Tìm xế rảnh: xế tạm ẩn thì không thấy",
+   "sql": "ALTER TABLE price_list DISABLE TRIGGER USER;UPDATE price_list SET valid_from='2026-01-01';UPDATE partner SET status='hidden',hidden_reason='x' WHERE id='00000000-0000-0000-0000-000000000040';SELECT 1/(CASE WHEN (SELECT count(*) FROM free_riders('00000000-0000-0000-0000-000000000010',DATE '2027-01-11',3))=0 THEN 1 ELSE 0 END)"
+  },
+  {
+   "name": "Banner không hạn, có câu tiếng Việt",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','bn1','public','x');INSERT INTO banner(id,province_id,page,media_id,link_to,starts_on,ends_on,is_active,sort,updated_by,updated_at) VALUES ('00000000-0000-0000-0000-000000000701','00000000-0000-0000-0000-000000000010','home','00000000-0000-0000-0000-000000000700','plan','2027-09-01',NULL,true,1,'00000000-0000-0000-0000-000000000003',now());INSERT INTO banner_text VALUES ('00000000-0000-0000-0000-000000000701','vi','Đi Hà Giang cùng xế bản địa');"
+  },
+  {
+   "name": "Lưu thông tin cá nhân của đối tác",
+   "sql": "INSERT INTO partner_person(account_id,full_name,gender,birth_date,home_address_encrypted,updated_at) VALUES ('00000000-0000-0000-0000-000000000002','Tuấn','male','1990-01-01','x',now());"
+  },
+  {
+   "name": "Chủ dự án kiểm tra hồ sơ định kỳ, có ghi nhật ký",
+   "sql": "INSERT INTO access_log(id,account_id,resource,record_id,reason,at) VALUES (9002,'00000000-0000-0000-0000-000000000004','partner_person','00000000-0000-0000-0000-000000000002','periodic_check',now());"
+  },
+  {
+   "name": "Bài nháp mới có tiếng Việt",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','ar1','public','x');INSERT INTO article(id,province_id,cover_media_id,status,published_at,updated_by,updated_at) VALUES ('00000000-0000-0000-0000-000000000710','00000000-0000-0000-0000-000000000010','00000000-0000-0000-0000-000000000700','draft',NULL,'00000000-0000-0000-0000-000000000003',now());INSERT INTO article_text VALUES ('00000000-0000-0000-0000-000000000710','vi','Đi Hà Giang tháng 10','Nội dung');"
+  },
+  {
+   "name": "Đăng bài, có lúc đăng",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','ar1','public','x');INSERT INTO article(id,province_id,cover_media_id,status,published_at,updated_by,updated_at) VALUES ('00000000-0000-0000-0000-000000000710','00000000-0000-0000-0000-000000000010','00000000-0000-0000-0000-000000000700','published',now(),'00000000-0000-0000-0000-000000000003',now());INSERT INTO article_text VALUES ('00000000-0000-0000-0000-000000000710','vi','Đường đèo','Nội dung');"
+  },
+  {
+   "name": "Lưu ảnh chưa rõ quyền, chưa cho khách xem",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','ar1','public','x');INSERT INTO media_credit(media_id,creator,basis,confirmed_by,confirmed_at) VALUES ('00000000-0000-0000-0000-000000000700','Minh','unknown',NULL,NULL);"
+  },
+  {
+   "name": "Ảnh tự chụp, có người xác nhận",
+   "sql": "INSERT INTO media(id,uploaded_by,kind,storage_key,sensitivity,checksum) VALUES ('00000000-0000-0000-0000-000000000700','00000000-0000-0000-0000-000000000003','image','ar1','public','x');INSERT INTO media_credit(media_id,creator,basis,confirmed_by,confirmed_at) VALUES ('00000000-0000-0000-0000-000000000700','Minh','own','00000000-0000-0000-0000-000000000003',now());"
+  },
+  {
+   "name": "Mỗi ngày một giờ xuất phát, các điểm sau có thời gian dừng",
+   "sql": "INSERT INTO trip_stop(id,trip_id,day_no,seq,custom_name,stay_minutes,depart_time) VALUES ('00000000-0000-0000-0000-000000000712','00000000-0000-0000-0000-000000000080',1,1,'Cho Dong Van',0,'08:00');INSERT INTO trip_stop(id,trip_id,day_no,seq,custom_name,stay_minutes,depart_time) VALUES ('00000000-0000-0000-0000-000000000713','00000000-0000-0000-0000-000000000080',1,2,'Cho Dong Van',90,NULL);"
+  }
+ ]
+}

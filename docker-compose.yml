@@ -1,0 +1,30 @@
+# PostgreSQL và Redis cho máy dev. Mật khẩu ở đây chỉ dùng trên máy, không dùng cho máy chủ thật.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: rider
+      POSTGRES_PASSWORD: rider_dev
+      POSTGRES_DB: rider_trip
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rider -d rider_trip"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+volumes:
+  db:
+  redis:
