@@ -47,10 +47,10 @@ Không cần tạo `.env` nếu dùng cổng có sẵn. Khi cần đổi, chép 
 | `pnpm dev` | Mở PostgreSQL, Redis, rồi mở các app nếu có |
 | `pnpm lint` | Tìm lỗi trong code |
 | `pnpm typecheck` | Kiểm tra kiểu dữ liệu |
-| `pnpm test` | Chạy mọi kiểm thử, gồm cả 92 tình huống dữ liệu. Cần Docker đang mở. Dùng cơ sở dữ liệu riêng `rider_trip_test`, không đụng dữ liệu dev |
+| `pnpm test` | Chạy mọi kiểm thử, gồm cả 99 tình huống dữ liệu. Cần Docker đang mở. Dùng cơ sở dữ liệu riêng `rider_trip_test`, không đụng dữ liệu dev |
 | `pnpm build` | Dựng bản chạy thật của API |
 | `pnpm api:openapi` | Ghi lại `packages/contracts/openapi.json`. Chạy mỗi khi sửa hợp đồng API |
-| `pnpm db:test` | Chỉ chạy 92 tình huống dữ liệu, không cần Docker |
+| `pnpm db:test` | Chỉ chạy 99 tình huống dữ liệu, không cần Docker |
 | `pnpm db:reset` | **Xóa sạch** dữ liệu dev trên máy này, tạo lại bảng rồi nạp dữ liệu giả ở `db/seed/`. Lịch chỉ có 180 ngày kể từ hôm nạp. Có hỏi lại; `pnpm db:reset --yes` thì xóa luôn |
 | `pnpm db:types` | Sinh lại kiểu dữ liệu cho code. Chạy sau `pnpm db:reset` mỗi khi thêm migration |
 | `docker compose ps` | Xem PostgreSQL và Redis có chạy không |

@@ -78,6 +78,30 @@
    "sql": "DELETE FROM audit_log"
   },
   {
+   "name": "Xóa sạch nhật ký thao tác bằng TRUNCATE",
+   "sql": "TRUNCATE audit_log"
+  },
+  {
+   "name": "Xóa sạch nhật ký mở dữ liệu bằng TRUNCATE",
+   "sql": "TRUNCATE access_log"
+  },
+  {
+   "name": "Xóa sạch lịch sử đổi trạng thái bằng TRUNCATE",
+   "sql": "TRUNCATE status_history"
+  },
+  {
+   "name": "Xóa sạch phần giá đã gồm bằng TRUNCATE",
+   "sql": "TRUNCATE price_include"
+  },
+  {
+   "name": "Xóa sạch việc đã làm trong sự cố bằng TRUNCATE",
+   "sql": "TRUNCATE incident_step"
+  },
+  {
+   "name": "Xóa sạch tài khoản kéo theo nhật ký",
+   "sql": "TRUNCATE account CASCADE"
+  },
+  {
    "name": "Nhân viên văn phòng không gắn tỉnh",
    "sql": "INSERT INTO account_role(\"id\",\"account_id\",\"role_code\",\"granted_at\") VALUES ('00000000-0000-0000-0000-000000000150','00000000-0000-0000-0000-000000000003','office',now());"
   },
@@ -370,6 +394,10 @@
   {
    "name": "Mỗi ngày một giờ xuất phát, các điểm sau có thời gian dừng",
    "sql": "INSERT INTO trip_stop(id,trip_id,day_no,seq,custom_name,stay_minutes,depart_time) VALUES ('00000000-0000-0000-0000-000000000712','00000000-0000-0000-0000-000000000080',1,1,'Cho Dong Van',0,'08:00');INSERT INTO trip_stop(id,trip_id,day_no,seq,custom_name,stay_minutes,depart_time) VALUES ('00000000-0000-0000-0000-000000000713','00000000-0000-0000-0000-000000000080',1,2,'Cho Dong Van',90,NULL);"
+  },
+  {
+   "name": "Dọn sạch bảng vị trí khi hết hạn lưu",
+   "sql": "TRUNCATE location_point"
   }
  ]
 }

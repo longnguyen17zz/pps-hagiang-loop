@@ -58,3 +58,8 @@ Agent ghi ở đây: ngày, mã việc, câu hỏi, cách đang tạm làm.
 | 31/12/2026 | 4.3 | Khách có được xem giá trần của tỉnh không? BA mục 19 ghi "Công khai", mục 10.3 ghi khách không xem | Khách không xem được | 31/12/2026: tạm thời không |
 | 31/12/2026 | 7.2 | Ai được xem báo vắng, ghi chú về khách và việc của văn phòng (`absence_report`, `guest_note`, `task`)? Bảng quyền mục 10.3 không có dòng nào | Cho văn phòng và quản trị xem báo vắng, ghi chú về khách. `task` chưa cho ai | 31/12/2026: báo vắng, ghi chú về khách thì văn phòng và quản trị xem. Còn `task` chưa trả lời |
 | 31/12/2026 | 8.5 | Tài khoản quản trị và chủ dự án đầu tiên trên máy chủ thật tạo bằng cách nào? | Tạo khi dựng máy chủ. Mật khẩu ban đầu lấy từ kho bí mật, phải đổi ở lần đăng nhập đầu, không ghi vào kho code | 31/12/2026: tạo sẵn một tài khoản quản trị tên `adminhg` |
+| 31/12/2026 | 4.1 | `adminhg` đăng nhập bằng tên hay bằng email? Hệ thống chưa có chỗ lưu tên đăng nhập | Chưa làm | |
+| 31/12/2026 | 4.1 | Phiên đăng nhập trên web để trong cookie hay header? | Khung BE mới nhận header `Authorization` | |
+| 31/12/2026 | 4.2 | Người phụ giúp của đối tác có được xem giấy tờ của hồ sơ không? | Không, chỉ chủ hồ sơ | |
+| 31/12/2026 | 7.2 | Báo vắng: ai kết luận? Quản trị có được mở giấy khám không (BA mục 10.7 ghi chỉ văn phòng)? Chủ dự án có được xem không (BR-32 cần xem từ lần 3)? | Chưa ai kết luận được. Quản trị không mở giấy khám, chủ dự án chưa xem được | |
+| 31/12/2026 | 7.2 | Khiếu nại được chuyển tới chủ dự án thì ghi ở đâu? Bảng `complaint` chưa có cột cho biết | Chủ dự án chưa mở được giấy tờ theo khiếu nại, chỉ mở khi kiểm tra định kỳ | |

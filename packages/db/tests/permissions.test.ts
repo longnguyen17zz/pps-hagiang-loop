@@ -41,8 +41,25 @@ const MATRIX: Record<string, [string, string, string, string, string, string]> =
   metric: ['', 'view=own', 'view=province', 'view=all', 'view=all', ''],
 };
 
+// Ngoài ma trận 10.3. Sổ là docs/QUYET-DINH.md, thắng BA; giữ riêng ở đây để biết quyền nào từ đâu mà có.
+const BEYOND_MATRIX = [
+  { source: 'Sổ 31/12/2026', role: 'office', code: 'listing.hide', condition: 'province' },
+  { source: 'Sổ 31/12/2026', role: 'owner', code: 'listing.hide', condition: 'all' },
+  { source: 'Sổ 31/12/2026', role: 'office', code: 'absence_report.view', condition: 'province' },
+  { source: 'Sổ 31/12/2026', role: 'admin', code: 'absence_report.view', condition: 'all' },
+  { source: 'Sổ 31/12/2026', role: 'office', code: 'guest_note.view', condition: 'province' },
+  { source: 'Sổ 31/12/2026', role: 'admin', code: 'guest_note.view', condition: 'all' },
+  { source: 'BA: BR-31, màn X6, L6', role: 'partner', code: 'absence_report.create', condition: 'own' },
+  { source: 'BA: absence_view ở màn X6, L6', role: 'partner', code: 'absence_report.view', condition: 'own' },
+  { source: 'BA: mục 19, màn X8, L7', role: 'partner', code: 'guest_note.create', condition: 'own' },
+];
+const RESOURCES_BEYOND_MATRIX = ['Báo vắng', 'Ghi chú về khách'];
+
 const words = (text: string) => text.split(' ').filter(Boolean).sort();
-const granted = (role: string, resource: string) => grants.filter((grant) => grant.role === role && grant.resource === resource);
+const beyondMatrix = (grant: { role: string; code: string }) => BEYOND_MATRIX.some(({ role, code }) => role === grant.role && code === grant.code);
+/** Quyền lấy từ ma trận 10.3, không gồm phần thêm ở BEYOND_MATRIX. */
+const granted = (role: string, resource: string) =>
+  grants.filter((grant) => grant.role === role && grant.resource === resource && !beyondMatrix(grant));
 
 /** Quy tắc ghi trong db/migrations/0002_quyen.sql, phần mềm phải làm đúng như vậy. */
 const mustGiveReason = ({ condition, needsReason }: { condition: string; needsReason: boolean }) =>
@@ -69,14 +86,24 @@ it('từng ô của ma trận quyền đúng việc, đúng điều kiện', () 
   const actual = Object.fromEntries(Object.keys(MATRIX).map((resource) =>
     [resource, ROLES.map((role) => granted(role, resource).map(({ action, condition }) => `${action}=${condition}`).sort())]));
   expect(actual).toEqual(Object.fromEntries(Object.entries(MATRIX).map(([resource, cells]) => [resource, cells.map(words)])));
-  expect(grants).toHaveLength(Object.values(MATRIX).flat().flatMap(words).length);
+  expect(grants).toHaveLength(Object.values(MATRIX).flat().flatMap(words).length + BEYOND_MATRIX.length);
   for (const { code, resource, action } of grants) expect(code).toBe(`${resource}.${action}`);
+});
+
+it('quyền thêm ngoài ma trận 10.3 đúng như sổ quyết định; mở hay ẩn hồ sơ người khác đều phải có lý do', async () => {
+  const line = ({ role, code, condition }: { role: string; code: string; condition: string }) => `${role} ${code} ${condition}`;
+  const added = grants.filter(beyondMatrix);
+  expect(added.map(line).sort()).toEqual(BEYOND_MATRIX.map(line).sort());
+  expect(added.filter(({ condition }) => condition !== 'own').filter((grant) => !mustGiveReason(grant))).toEqual([]);
+  // Quản trị tìm tài khoản để vô hiệu hóa bằng quyền account.hide, không được mở cả tài khoản. Bảng task chưa có câu trả lời.
+  expect(grants.filter(({ role, resource }) => role === 'admin' && resource === 'account').map(({ code }) => code)).toEqual(['account.hide']);
+  expect(await memory.db.selectFrom('data_resource').select('code').where('code', '=', 'task').execute()).toEqual([]);
 });
 
 it('khớp file BA: đủ dòng, ô "Không" thì không có quyền, ô có dấu * thì luôn phải chọn lý do', async () => {
   const names = new Map((await memory.db.selectFrom('data_resource').select(['name', 'code']).execute()).map(({ name, code }) => [name, code]));
   const rows = matrixInBa();
-  expect(rows.map(({ name }) => name).sort()).toEqual([...names.keys()].sort());
+  expect([...rows.map(({ name }) => name), ...RESOURCES_BEYOND_MATRIX].sort()).toEqual([...names.keys()].sort());
   const stricter: string[] = [];
   for (const { name, cells } of rows) {
     expect(cells, name).toHaveLength(ROLES.length);
@@ -102,8 +129,8 @@ it('mức nhạy cảm: chỉ nhóm công khai mới mở cho mọi khách', asy
   const resources = await memory.db.selectFrom('data_resource').select(['code', 'sensitivity']).execute();
   const byLevel = (level: string) => resources.filter(({ sensitivity }) => sensitivity === level).map(({ code }) => code).sort();
   expect(byLevel('public')).toEqual(['alert', 'content', 'listing', 'review']);
-  expect(byLevel('private')).toEqual(['account', 'card', 'chat', 'complaint', 'customer_profile', 'data_request', 'emergency_contact', 'itinerary']);
-  expect(byLevel('sensitive')).toEqual(['advance', 'deposit', 'document', 'incident', 'location', 'payout_account']);
+  expect(byLevel('private')).toEqual(['account', 'card', 'chat', 'complaint', 'customer_profile', 'data_request', 'emergency_contact', 'guest_note', 'itinerary']);
+  expect(byLevel('sensitive')).toEqual(['absence_report', 'advance', 'deposit', 'document', 'incident', 'location', 'payout_account']);
   expect(byLevel('internal')).toEqual(['log', 'metric', 'province_config', 'staff']);
   const openToAll = grants.filter(({ role, condition }) => ['customer', 'partner'].includes(role) && condition === 'all');
   expect([...new Set(openToAll.map(({ resource }) => resource))].sort()).toEqual(byLevel('public'));
