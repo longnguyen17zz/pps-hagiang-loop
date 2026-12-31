@@ -120,6 +120,16 @@ Mã việc giống cột "Số" trong sheet tiến độ. Làm xong việc nào 
 
 Giai đoạn 3 làm từng việc một. Từ giai đoạn 4 mới chạy song song.
 
+## Nhánh code
+
+| Nhánh | Để làm gì |
+|---|---|
+| `viec-...` | Mỗi việc một nhánh, tách từ `develop` |
+| `develop` | Gộp các việc đã xem xong. Sau này chạy bản thử (staging) |
+| `main` | Chỉ nhận code từ `develop`, khi anh quyết định. Sau này chạy bản thật (production) |
+
+Khi tạo pull request cho một việc, ô "base" phải là `develop`, không phải `main`.
+
 ## Ba điều dễ hỏng
 
 - **Không cho agent của Antigravity và Claude Code sửa cùng lúc.** Hai bên sẽ ghi đè nhau. Antigravity đọc `AGENTS.md` nên vẫn theo luật chung, nhưng 8 subagent trong `.claude/agents` là của Claude Code.

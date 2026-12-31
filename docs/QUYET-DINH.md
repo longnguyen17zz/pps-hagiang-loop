@@ -22,6 +22,7 @@ Mốc: BA bản 3.4, ngày 30/12/2026. Mỗi thay đổi sau mốc này ghi mộ
 | 31/12/2026 | Từ việc 3.2, code mỗi việc đẩy lên một nhánh riêng trong kho GitHub `pps-hagiang-loop`, chủ dự án xem rồi mới gộp. Không đẩy thẳng lên `main` | Chủ dự án chốt |
 | 31/12/2026 | Giá trần xế xe máy ở Hà Giang tạm đặt 750.000đ một ngày, mùa cao điểm 900.000đ. Để trong `price_cap`, không viết cứng trong code | Chủ dự án chốt tạm; chỉnh lại sau khảo sát thực tế |
 | 31/12/2026 | Ảnh và video trong bản mẫu được dùng để dựng và thử màn hình ở bản thử nội bộ, kể cả `hero.mp4` chưa rõ nguồn. Bản mở cho khách vẫn theo luật quyền ảnh trong `AGENTS.md` | Chủ dự án chốt; hiện chỉ chạy thử trên máy, chưa có khách xem |
+| 31/12/2026 | Hai nhánh chính: `develop` để sau này chạy bản thử (staging), `main` để chạy bản thật (production). Từ việc 3.3, nhánh của mỗi việc tách từ `develop` và gộp vào `develop`. Chỉ chủ dự án gộp `develop` vào `main` | Chủ dự án chốt; gộp thẳng vào `main` rủi ro |
 
 ## Cổng do chủ dự án mở
 

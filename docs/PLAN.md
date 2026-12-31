@@ -26,7 +26,7 @@ Làm lần lượt, chưa chạy song song.
 |---|---|---|---|---|---|---|
 | [x] | 3.1 | Kho code, pnpm, lint, typecheck, Docker chạy PostgreSQL + PostGIS và Redis, kiểm tra tự động khi đẩy code, file `.env.example` | ha-tang | 4/1–6/1 | – | Máy mới tải về, chạy theo README là lên |
 | [x] | 3.2 | Chạy migration trên Docker, sinh kiểu cho Kysely, dữ liệu giả: Hà Giang, 7 xế, 5 chỗ ở, 3 quán, các điểm đến kèm thời gian dừng, 3 banner, 3 bài cẩm nang | co-so-du-lieu | 6/1–8/1 | 3.1 | `cd db && npm test` vẫn 92/92; tạo lại được từ đầu bằng một lệnh |
-| [ ] | 3.3 | Khung NestJS: cấu hình, lỗi thống nhất, `Clock`, Redis và BullMQ, phân quyền theo vai trò và tỉnh, nhật ký, lưu file mã hóa. `packages/contracts`: đặt tên, phân trang, mã lỗi, xuất OpenAPI | be-nestjs | 8/1–13/1 | 3.2 | Kiểm thử mẫu cho quyền, nhật ký, tua giờ, tắt Redis giữa chừng; web gọi được API mẫu có kiểu đầy đủ |
+| [~] | 3.3 | Khung NestJS: cấu hình, lỗi thống nhất, `Clock`, Redis và BullMQ, phân quyền theo vai trò và tỉnh, nhật ký, lưu file mã hóa. `packages/contracts`: đặt tên, phân trang, mã lỗi, xuất OpenAPI | be-nestjs | 8/1–13/1 | 3.2 | Kiểm thử mẫu cho quyền, nhật ký, tua giờ, tắt Redis giữa chừng; web gọi được API mẫu có kiểu đầy đủ |
 | [ ] | 3.4 | `packages/ui`: màu, chữ, khoảng cách khai báo một chỗ trong `tokens` cho cả web và app; nút, thẻ lấy từ `prototype/web-khach/` và `brand/`; khung hai ngôn ngữ; kiểm tra chữ cấm | web-khach | 13/1–15/1 | 3.3 | Đổi một màu trong `tokens` thì đổi ở mọi nơi; gõ chữ "tour" thì kiểm tra báo lỗi |
 | [ ] | 3.soát | Soát cả phần nền | soat-loi | 15/1 | 3.4 | Không còn lỗi mức nặng |
 
