@@ -21,4 +21,23 @@ export default defineConfig(
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
     },
   },
+  {
+    // Giờ chỉ lấy từ Clock để kiểm thử tua được. Có kiểm thử cho luật này: apps/api/test/clock-lint.test.ts.
+    files: ['apps/api/**/*.ts'],
+    ignores: ['apps/api/src/clock.ts'],
+    rules: {
+      'no-restricted-syntax': ['error',
+        ...[
+          "NewExpression[callee.name='Date'][arguments.length=0]",
+          "CallExpression[callee.name='Date']",
+          "MemberExpression[object.name='Date'][property.name='now']",
+          "MemberExpression[object.name='Date'][property.value='now']",
+        ].map((selector) => ({ selector, message: 'Không hỏi giờ trực tiếp, dùng Clock tiêm vào: clock.now().' })),
+        {
+          selector: 'TaggedTemplateExpression[tag.name="sql"] TemplateElement[value.raw=/\\b(now\\s*\\(|current_(date|time|timestamp)\\b|localtime|clock_timestamp)/i], '
+            + 'TaggedTemplateExpression[tag.expression.name="sql"] TemplateElement[value.raw=/\\b(now\\s*\\(|current_(date|time|timestamp)\\b|localtime|clock_timestamp)/i]',
+          message: 'Giờ của PostgreSQL không đi theo Clock. Truyền vào: ${clock.now()}.',
+        }],
+    },
+  },
 );

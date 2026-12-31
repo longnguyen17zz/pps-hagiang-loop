@@ -2,8 +2,15 @@
   "name": "@rider-trip/db",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
+  "exports": {
+    ".": {
+      "@rider-trip/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "scripts": {
+    "build": "tsc -b tsconfig.build.json",
     "types": "node scripts/types.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"

@@ -37,7 +37,20 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
+      # Kiểm thử của apps/api cần PostgreSQL và Redis thật, tự mở bằng docker-compose.yml.
       - run: pnpm test
+        if: runner.os == 'Linux'
+      # Máy Windows, macOS của GitHub không chạy được container Linux nên bỏ riêng apps/api.
+      - name: pnpm test, trừ apps/api
+        if: runner.os != 'Linux'
+        run: pnpm exec vitest run && pnpm -r --filter '!@rider-trip/api' --if-present test
+      - run: pnpm build
+      - name: Bản đã build chạy được và trả lời
+        if: runner.os == 'Linux'
+        run: |
+          node --env-file=.env.example apps/api/dist/main.js &
+          curl --silent --show-error --fail --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:4000/health
+          kill $!
 
   migration:
     name: Migration trên PostGIS thật

@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "lib": ["ES2024"],
+    "types": ["node"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    // Đọc thẳng mã nguồn của packages/, không cần build trước khi kiểm kiểu.
+    "customConditions": ["@rider-trip/source"],
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "noEmit": true
+  },
+  "include": ["src", "test", "vitest.config.ts"]
+}

@@ -32,9 +32,9 @@ Các bước dưới đây giống nhau trên Windows và macOS.
    pnpm dev
    ```
 
-   `pnpm db:reset` hỏi lại trước khi xóa: gõ `xoa` rồi Enter. Lần đầu chờ vài phút để tải. Đạt khi `pnpm db:reset` báo `Xong: ... 110 bảng, ... có dữ liệu giả`, `pnpm test` báo `0 sai`, và `pnpm dev` báo `PostgreSQL và Redis đã chạy`.
+   `pnpm db:reset` hỏi lại trước khi xóa: gõ `xoa` rồi Enter. Lần đầu chờ vài phút để tải. Đạt khi `pnpm db:reset` báo `Xong: ... 110 bảng, ... có dữ liệu giả`, `pnpm test` không có dòng nào báo `failed`, và mở http://127.0.0.1:4000/health trong lúc `pnpm dev` đang chạy thì thấy `"status":"ok"`.
 
-Hiện chưa có web và app nên `pnpm dev` chỉ mở cơ sở dữ liệu rồi dừng.
+Hiện mới có API, chưa có web và app. `pnpm dev` chạy tới khi bấm Ctrl+C; sửa code trong `apps/api` hoặc `packages` thì API tự chạy lại. Thử một API thật: http://127.0.0.1:4000/v1/provinces/HG/places
 
 Không cần tạo `.env` nếu dùng cổng có sẵn. Khi cần đổi, chép `.env.example` thành `.env` rồi sửa trong `.env`.
 
@@ -47,7 +47,9 @@ Không cần tạo `.env` nếu dùng cổng có sẵn. Khi cần đổi, chép 
 | `pnpm dev` | Mở PostgreSQL, Redis, rồi mở các app nếu có |
 | `pnpm lint` | Tìm lỗi trong code |
 | `pnpm typecheck` | Kiểm tra kiểu dữ liệu |
-| `pnpm test` | Chạy mọi kiểm thử, gồm cả 92 tình huống dữ liệu |
+| `pnpm test` | Chạy mọi kiểm thử, gồm cả 92 tình huống dữ liệu. Cần Docker đang mở. Dùng cơ sở dữ liệu riêng `rider_trip_test`, không đụng dữ liệu dev |
+| `pnpm build` | Dựng bản chạy thật của API |
+| `pnpm api:openapi` | Ghi lại `packages/contracts/openapi.json`. Chạy mỗi khi sửa hợp đồng API |
 | `pnpm db:test` | Chỉ chạy 92 tình huống dữ liệu, không cần Docker |
 | `pnpm db:reset` | **Xóa sạch** dữ liệu dev trên máy này, tạo lại bảng rồi nạp dữ liệu giả ở `db/seed/`. Lịch chỉ có 180 ngày kể từ hôm nạp. Có hỏi lại; `pnpm db:reset --yes` thì xóa luôn |
 | `pnpm db:types` | Sinh lại kiểu dữ liệu cho code. Chạy sau `pnpm db:reset` mỗi khi thêm migration |
@@ -68,6 +70,13 @@ Sau đó chạy `docker compose ps`: hai dòng `db` và `redis` phải ghi `heal
 
 Mỗi lần đẩy code, GitHub tự chạy lại các bước này và chạy thử migration. Xem ở trang "Actions" của kho. Muốn thử thêm trên Windows và macOS thì vào đó, chọn "Kiểm tra", bấm "Run workflow". Nút này chỉ hiện sau khi code đã gộp vào `main`.
 
+## API
+
+- Mọi API khai trong `packages/contracts/src/api.ts` trước, web và app gọi qua `createClient` ở cùng gói đó.
+- Mỗi API phải ghi `@Public()` hoặc `@RequirePermission(...)`. Quên thì bị chặn. API cần quyền phải kiểm từng bản ghi bằng `access.withRecord(...)`, quên thì không đọc, không ghi được gì.
+- Mất Redis thì API vẫn chạy, `/health` báo `degraded`. Mất PostgreSQL thì `/health` báo lỗi 503.
+- Khóa mã hóa trong `.env.example` là khóa thử, ai cũng đọc được. Máy chủ staging và máy chủ thật đặt `NODE_ENV=production` và khóa riêng; API không chịu khởi động nếu còn khóa thử. **Mất khóa thật là mất luôn giấy tờ đã mã hóa**, phải cất một bản ở nơi khác.
+
 ## Hai bản chép trên cùng một máy
 
 Hai thư mục chép của dự án mặc định **dùng chung một cơ sở dữ liệu**: `pnpm db:reset` ở bản này xóa luôn dữ liệu của bản kia. Muốn tách riêng, ở bản thứ hai chép `.env.example` thành `.env` rồi sửa trong `.env`:
@@ -78,6 +87,7 @@ DB_PORT=5443
 REDIS_PORT=6390
 DATABASE_URL=postgres://rider:rider_dev@127.0.0.1:5443/rider_trip
 REDIS_URL=redis://127.0.0.1:6390
+API_PORT=4001
 ```
 
 Tên phải bắt đầu bằng `rider-trip-`.
@@ -88,6 +98,8 @@ Tên phải bắt đầu bằng `rider-trip-`.
 |---|---|
 | `Docker chưa chạy` | Mở Docker Desktop, đợi báo đang chạy, gõ lại lệnh |
 | `port is already allocated` hoặc `ports are not available` | Cổng 5442 hoặc 6389 đang có chương trình khác dùng. Không cần tắt chương trình đó. Chép `.env.example` thành `.env`, đổi số cổng trong `.env` ở cả `DB_PORT` hoặc `REDIS_PORT` và địa chỉ bên dưới, rồi chạy lại |
+| `Cấu hình sai, API không khởi động` | Dòng bên dưới ghi tên biến bị thiếu hoặc sai. Sửa trong `.env`, theo mẫu `.env.example` |
+| `EADDRINUSE` khi chạy `pnpm dev` | Cổng 4000 đang có chương trình khác dùng. Đặt `API_PORT` khác trong `.env` |
 | Máy đã có PostgreSQL ở cổng 5432 hoặc Redis ở 6379 | Không sao. Dự án cố ý dùng cổng 5442 và 6389 để khỏi trùng |
 | `Từ chối xóa` khi chạy `pnpm db:reset` | Đích không phải máy này. Lệnh dừng lại là đúng, đọc lý do ghi kèm |
 | `running scripts is disabled on this system` (Windows) | Trong PowerShell chạy `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, hoặc dùng Command Prompt |

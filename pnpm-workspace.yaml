@@ -3,3 +3,6 @@ packages:
   - apps/*
   - packages/*
   - tests
+# Gói không bắt buộc của bullmq, có bản dựng sẵn. Không cho chạy lệnh cài của nó.
+allowBuilds:
+  msgpackr-extract: false
