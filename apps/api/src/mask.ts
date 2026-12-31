@@ -7,7 +7,7 @@ export const HIDDEN = '[ẩn]';
 const SENSITIVE = [
   'password', 'secret', 'token', 'cookie', 'authorization', 'encrypted', 'hash', 'otp', 'apikey',
   'number', 'bank', 'holder', 'birthdate', 'fullname', 'legalname', 'email', 'phone', 'address', 'plate',
-  'location', 'latitude', 'longitude', 'coordinates',
+  'taikhoan', 'location', 'latitude', 'longitude', 'coordinates',
 ];
 const SENSITIVE_EXACT = new Set(['code', 'session', 'plaintext']);
 /** Tên ngắn, khớp phần của tên khác thì che nhầm ("lastKnown" có "stk"), nên phải là một từ riêng: soCccd, so_cccd, startPoint. */
@@ -19,9 +19,12 @@ function isSensitive(name: string): boolean {
   return SENSITIVE_EXACT.has(key) || SENSITIVE_WORD.test(words) || SENSITIVE.some((part) => key.includes(part));
 }
 
-/** Xóa mật khẩu trong địa chỉ kết nối và token lỡ nằm giữa câu chữ. Mật khẩu có thể chứa @, nên lấy tới dấu @ cuối cùng. */
+/**
+ * Xóa mật khẩu trong địa chỉ kết nối và token lỡ nằm giữa câu chữ. Mật khẩu có thể chứa @, nên lấy tới dấu @ cuối cùng.
+ * Mọi đoạn lặp đều có giới hạn độ dài: không có thì một chuỗi rất dài làm cả tiến trình đứng nhiều giây.
+ */
 const scrub = (text: string) => text
-  .replace(/(\w+:\/\/[^\s/:@]*:)\S+@/g, `$1${HIDDEN}@`)
+  .replace(/(\b\w{1,20}:\/\/[^\s/:@]{0,200}:)\S{1,500}@/g, `$1${HIDDEN}@`)
   .replace(/([?&]password=)[^\s&]+/gi, `$1${HIDDEN}`)
   .replace(/\bBearer\s+\S+/gi, `Bearer ${HIDDEN}`);
 

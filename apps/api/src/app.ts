@@ -11,6 +11,7 @@ import { PlaceController, PlaceService } from './catalog/place.controller.ts';
 import { Clock } from './clock.ts';
 import { CONFIG, type Config } from './config.ts';
 import { Cipher } from './crypto.ts';
+// eslint-disable-next-line no-restricted-syntax -- nơi duy nhất gọi openDatabase
 import { Database, openDatabase } from './database.ts';
 import { DeadlineService, WorkerRedis } from './deadline.service.ts';
 import { ResponseInterceptor } from './endpoint.ts';

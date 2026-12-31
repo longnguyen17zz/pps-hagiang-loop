@@ -64,3 +64,4 @@ Agent ghi ở đây: ngày, mã việc, câu hỏi, cách đang tạm làm.
 | 31/12/2026 | 7.2 | Báo vắng: ai kết luận? Quản trị có được mở giấy khám không (BA mục 10.7 ghi chỉ văn phòng)? Chủ dự án có được xem không (BR-32 cần xem từ lần 3)? | Văn phòng kết luận trong tỉnh mình. Chủ dự án xem được. Quản trị xem đơn nhưng không mở giấy khám | 31/12/2026: theo cách đang làm |
 | 31/12/2026 | 7.2 | Khiếu nại được chuyển tới chủ dự án thì ghi ở đâu? Bảng `complaint` chưa có cột cho biết | Chủ dự án chưa mở được giấy tờ theo khiếu nại, chỉ mở khi kiểm tra định kỳ | |
 | 31/12/2026 | 7.2 | Chủ dự án có được mở tệp giấy khám trong đơn báo vắng không? BA mục 10.7 ghi chỉ văn phòng | Chủ dự án mở được, phải chọn lý do và ghi `access_log`. Tài khoản chỉ có vai trò quản trị thì không | 31/12/2026: có |
+| 31/12/2026 | 7.2 | Người phụ giúp có được xem giấy khám của chủ hồ sơ trong đơn báo vắng không? | Không, giống giấy tờ hồ sơ | |

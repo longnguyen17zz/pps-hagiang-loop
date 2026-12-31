@@ -140,7 +140,10 @@ export class DeadlineService implements OnApplicationBootstrap, BeforeApplicatio
     });
   }
 
-  /** Dừng trước khi AppModule đóng PostgreSQL và Redis. Chờ hồ sơ đang làm dở, tối đa bằng giới hạn giờ của nó; hồ sơ chưa làm để lần chạy sau. */
+  /**
+   * Dừng trước khi AppModule đóng PostgreSQL và Redis. Chờ hồ sơ đang làm dở, tối đa bằng giới hạn giờ của nó
+   * cộng thời gian PostgreSQL hủy câu lệnh đang chạy (statement_timeout, 10 giây): máy chủ phải cho ít nhất 25 giây để tắt. Hồ sơ chưa làm để lần chạy sau.
+   */
   async beforeApplicationShutdown() {
     this.stopping = true;
     clearInterval(this.timer);

@@ -55,6 +55,11 @@ it('cổng kiểm quyền: src không tự mở cơ sở dữ liệu, không b�
     'import type { Database } from "./database.ts"; export const a = (db: Database) => db.withoutPlugins();',
     'import { requestContext } from "./request-context.ts"; export const a = () => requestContext.run({ requestId: "" }, () => 1);',
     'import { requestContext } from "./request-context.ts"; export const a = () => requestContext.exit(() => 1);',
+    'import { requestContext } from "./request-context.ts"; export const a = () => requestContext["run"]({ requestId: "" }, () => 1);',
+    'import { requestContext } from "./request-context.ts"; export const a = () => { requestContext.getStore()!.trxOnly = false; };',
+    'import { requestContext as context } from "./request-context.ts"; export const a = context;',
+    'import * as lib from "@rider-trip/db"; export const a = lib;',
+    'import { openDatabase } from "./database.ts"; export const a = openDatabase;',
   ]) expect(await errors(code), code).toHaveLength(1);
   // Kiểm thử được mở kết nối riêng để dựng và phá.
   expect(await errors('import { createDb } from "@rider-trip/db"; export const a = createDb({});', 'apps/api/test/harness.ts')).toEqual([]);

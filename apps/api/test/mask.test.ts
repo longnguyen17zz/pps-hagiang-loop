@@ -48,6 +48,13 @@ it('lỗi JSON.parse không chép nội dung; địa chỉ có mật khẩu ch�
   expect(mask('postgres://rider@db/x?password=bi-mat&sslmode=require')).toBe(`postgres://rider@db/x?password=${HIDDEN}&sslmode=require`);
 });
 
+it('chuỗi rất dài không làm đứng tiến trình', () => {
+  const started = performance.now();
+  for (const text of ['a'.repeat(300_000), 'a://b:'.repeat(50_000), 'a://b:' + 'c'.repeat(300_000)]) mask(text);
+  // Mẫu cũ mất vài chục giây.
+  expect(performance.now() - started).toBeLessThan(2_000);
+});
+
 it('nhật ký máy chủ: token, mật khẩu, dữ liệu trong lỗi PostgreSQL đều bị che', () => {
   const lines: string[] = [];
   const logger = new AppLogger('info', { write: (line) => void lines.push(line) });

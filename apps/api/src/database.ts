@@ -10,6 +10,7 @@ export abstract class Database extends Kysely<DB> {}
 
 /**
  * Chặn ở chỗ mượn kết nối: câu lệnh chạy bằng `trx` dùng lại kết nối của giao dịch nên không qua đây, mọi câu lệnh khác đều phải qua.
+ * Giới hạn: việc chạy ngoài ngữ cảnh của yêu cầu, ví dụ sự kiện của `req.socket`, thì không có gì để chặn. Đừng truy vấn ở đó.
  * Vì vậy service quên `withRecord`, ghi bằng `this.db` ở trong hay ở cạnh `withRecord`, hoặc chạy tiếp sau khi nó xong, đều bị chặn.
  */
 function trxOnlyGate(): void {

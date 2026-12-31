@@ -1,10 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { createDb } from '@rider-trip/db';
 import { Redis } from 'ioredis';
 import { sql } from 'kysely';
 import type { TestProject } from 'vitest/node';
 import { compose, dockerEndpoint, root, stop } from '../../../infra/scripts/docker.mjs';
 import { refuseReason } from '../../../infra/scripts/local-target.mjs';
+// Trỏ thẳng vào src: cấu hình resolve của vitest không áp dụng cho file này, dùng tên gói thì máy chưa build sẽ hỏng.
+import { createDb } from '../../../packages/db/src/index.ts';
 
 declare module 'vitest' {
   interface ProvidedContext { databaseUrl: string; redisUrl: string }

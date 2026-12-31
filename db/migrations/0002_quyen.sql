@@ -73,7 +73,7 @@ INSERT INTO data_resource (code, name, sensitivity) VALUES
 --       admin, absence_report.view: xem đơn, không mở giấy khám (Sổ 31/12/2026).
 --       owner, absence_report.view: xem đơn và mở được giấy khám (Sổ 31/12/2026, thắng mục 10.7). Một tài khoản có cả admin và owner thì theo owner.
 --       partner, absence_report.create: gồm cả gửi bằng chứng sau, trong hạn của BR-31.
---  5. listing.hide là văn phòng, chủ dự án tạm ẩn hồ sơ đối tác, phải ghi hidden_reason. Ngừng hợp tác là việc khác, vẫn theo complaint.approve.
+--  5. listing.hide là văn phòng, chủ dự án tạm ẩn hồ sơ đối tác, phải ghi hidden_reason. Đối tác tự ẩn hồ sơ của mình (BA mục 4.2) thuộc listing.update. Ngừng hợp tác là việc khác, vẫn theo complaint.approve.
 --  6. BR-20: office không được có card.create, card.update, card.approve, deposit.create, deposit.approve, payout_account.create, payout_account.update.
 WITH matrix (resource, action, needs_reason, customer, partner, office, admin, owner, privacy) AS (VALUES
   ('account',           'view',    true,  'own',          'own',          NULL,        NULL,        NULL,        'open_case'),
