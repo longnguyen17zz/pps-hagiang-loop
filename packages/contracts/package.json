@@ -1,0 +1,21 @@
+{
+  "name": "@rider-trip/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@rider-trip/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.build.json --noEmit",
+    "test": "vitest run",
+    "openapi": "vitest run tests/openapi.test.ts --update"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

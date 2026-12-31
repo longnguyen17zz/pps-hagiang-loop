@@ -83,6 +83,28 @@ Không sửa thư mục của người khác. Cần thay đổi ở đó thì b�
 - Không sửa migration đã gộp. Thay đổi thì thêm file mới `000N_ten.sql`.
 - Chữ trên giao diện nằm trong file ngôn ngữ `vi` và `en`, không viết thẳng trong màn hình.
 
+## Nhánh và pull request
+
+`feature/...` hoặc `fix/...` → PR → `develop` → PR → `main` → PR → `production`
+
+| Nhánh | Vai trò | Nhận từ | Triển khai |
+|---|---|---|---|
+| `develop` | Gộp các việc, chạy trên máy | `feature/*`, `fix/*` | Không |
+| `main` | Staging | `develop`, `hotfix/*` | Tự lên staging, khi đã có máy chủ |
+| `production` | Bản thật | `main`, `release/*`, `hotfix/*` | Tự lên, chờ chủ dự án duyệt trên GitHub |
+
+`hotfix/*` phải gộp vào cả `production` và `main`, rồi đưa về `develop`.
+
+1. Tách nhánh từ `develop` mới nhất. Tên: `feature/<mã việc>-<mo-ta>`, việc có use case thì `feature/UC-xx-<mo-ta>`.
+2. Mỗi luồng rẽ nhánh của use case có một kiểm thử riêng.
+3. Trước khi đẩy: `pnpm lint`, `pnpm typecheck`, `pnpm test` đều qua. App nào có lệnh `build` thì chạy cả `build`.
+4. Commit theo Conventional Commits, mô tả tiếng Việt: `feat(api): ...`, `fix(db): ...`, `test(web): ...`, `chore: ...`. Có mã việc trong nội dung.
+5. Phiên chính đẩy nhánh, mở PR vào `develop`, điền đủ mẫu PR.
+6. Kiểm tra tự động xanh và chủ dự án đồng ý thì squash merge, rồi xóa nhánh.
+7. Lên staging: PR `develop` → `main`. Ổn rồi mới PR `main` → `production` và gắn tag `vX.Y.Z`. Hai bước này dùng merge commit, không squash. Chỉ chủ dự án quyết.
+
+Không đẩy thẳng vào `develop`, `main`, `production`.
+
 ## An toàn
 
 - Không đưa khóa, mật khẩu, file `.env` vào code hay git.

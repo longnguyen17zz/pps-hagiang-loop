@@ -22,6 +22,7 @@ Mốc: BA bản 3.4, ngày 30/12/2026. Mỗi thay đổi sau mốc này ghi mộ
 | 31/12/2026 | Từ việc 3.2, code mỗi việc đẩy lên một nhánh riêng trong kho GitHub `pps-hagiang-loop`, chủ dự án xem rồi mới gộp. Không đẩy thẳng lên `main` | Chủ dự án chốt |
 | 31/12/2026 | Giá trần xế xe máy ở Hà Giang tạm đặt 750.000đ một ngày, mùa cao điểm 900.000đ. Để trong `price_cap`, không viết cứng trong code | Chủ dự án chốt tạm; chỉnh lại sau khảo sát thực tế |
 | 31/12/2026 | Ảnh và video trong bản mẫu được dùng để dựng và thử màn hình ở bản thử nội bộ, kể cả `hero.mp4` chưa rõ nguồn. Bản mở cho khách vẫn theo luật quyền ảnh trong `AGENTS.md` | Chủ dự án chốt; hiện chỉ chạy thử trên máy, chưa có khách xem |
+| 31/12/2026 | Ba nhánh chính: `develop` để gộp các việc và chạy trên máy, `main` để lên staging, `production` để lên bản thật. Mọi thay đổi đi qua pull request, theo mục "Nhánh và pull request" trong `AGENTS.md`. Áp dụng từ việc 3.3 | Chủ dự án chốt, lấy theo quy tắc của dự án khác; gộp thẳng vào `main` rủi ro |
 
 ## Cổng do chủ dự án mở
 
@@ -51,3 +52,16 @@ Agent ghi ở đây: ngày, mã việc, câu hỏi, cách đang tạm làm.
 | 31/12/2026 | 5.5 | Video `hero.mp4` trong bản mẫu do ai quay, có được dùng không? | Dùng để thử nội bộ, vẫn ghi `unknown` | 31/12/2026: dùng để thử được. Nguồn video chưa rõ, chốt trước khi mở cho khách |
 | 31/12/2026 | 5.5 | Một số ảnh mẫu chụp ở Mai Châu, Ba Bể. Ai cung cấp ảnh Hà Giang thật? Phải có trước khi mở cho khách | Dùng ảnh mẫu trên máy dev, không mang sang bản thật | 31/12/2026: dùng ảnh mẫu để thử được. Người cung cấp ảnh thật chốt sau |
 | 31/12/2026 | 5.5b | Ảnh giấy phép CC BY, CC BY-SA phải hiện người chụp, giấy phép, nguồn; BA lại xếp cột `note` của `media_credit` là "Nội bộ". Có cho hiện với khách không? | Chưa làm, dữ liệu đã lưu đủ | |
+| 31/12/2026 | 8.5 | Máy chủ staging đặt ở đâu, có từ lúc nào? `PLAN.md` mới có việc dựng máy chủ thật | Chưa có tự động triển khai, `main` và `production` mới là nhánh code | |
+| 31/12/2026 | 4.5b | Văn phòng, chủ dự án có được tạm ẩn hồ sơ đối tác không? BA mục 4.2 nói có, bảng quyền mục 10.3 không có | Cho quyền tạm ẩn | 31/12/2026: có, cả văn phòng và chủ dự án |
+| 31/12/2026 | 4.5b | Quản trị tìm tài khoản khách để vô hiệu hóa bằng cách nào? Mục 10.3 cho vô hiệu hóa nhưng không cho xem tài khoản | Tìm theo tên, tên đăng nhập, email. Chỉ hiện đủ để nhận ra đúng người | 31/12/2026: tìm theo tên, tên đăng nhập, email |
+| 31/12/2026 | 4.3 | Khách có được xem giá trần của tỉnh không? BA mục 19 ghi "Công khai", mục 10.3 ghi khách không xem | Khách không xem được | 31/12/2026: tạm thời không |
+| 31/12/2026 | 7.2 | Ai được xem báo vắng, ghi chú về khách và việc của văn phòng (`absence_report`, `guest_note`, `task`)? Bảng quyền mục 10.3 không có dòng nào | Cho văn phòng và quản trị xem báo vắng, ghi chú về khách. `task` chưa cho ai | 31/12/2026: báo vắng, ghi chú về khách thì văn phòng và quản trị xem. Còn `task` chưa trả lời |
+| 31/12/2026 | 8.5 | Tài khoản quản trị và chủ dự án đầu tiên trên máy chủ thật tạo bằng cách nào? | Tạo khi dựng máy chủ. Mật khẩu ban đầu lấy từ kho bí mật, phải đổi ở lần đăng nhập đầu, không ghi vào kho code | 31/12/2026: tạo sẵn một tài khoản quản trị tên `adminhg`. `adminhg` là tài khoản của chủ dự án, gán cả hai vai trò quản trị và chủ dự án |
+| 31/12/2026 | 4.1 | `adminhg` đăng nhập bằng tên hay bằng email? Hệ thống chưa có chỗ lưu tên đăng nhập | `adminhg` là tên hiển thị. Địa chỉ email thật đặt trong cấu hình máy chủ, không ghi vào kho code | 31/12/2026: bằng email, chủ dự án đã cho địa chỉ |
+| 31/12/2026 | 4.1 | Phiên đăng nhập trên web để trong cookie hay header? | Khung BE mới nhận header `Authorization` | |
+| 31/12/2026 | 4.2 | Người phụ giúp của đối tác có được xem giấy tờ của hồ sơ không? | Không, chỉ chủ hồ sơ | 31/12/2026: không |
+| 31/12/2026 | 7.2 | Báo vắng: ai kết luận? Quản trị có được mở giấy khám không (BA mục 10.7 ghi chỉ văn phòng)? Chủ dự án có được xem không (BR-32 cần xem từ lần 3)? | Văn phòng kết luận trong tỉnh mình. Chủ dự án xem được. Quản trị xem đơn nhưng không mở giấy khám | 31/12/2026: theo cách đang làm |
+| 31/12/2026 | 7.2 | Khiếu nại được chuyển tới chủ dự án thì ghi ở đâu? Bảng `complaint` chưa có cột cho biết | Chủ dự án chưa mở được giấy tờ theo khiếu nại, chỉ mở khi kiểm tra định kỳ | |
+| 31/12/2026 | 7.2 | Chủ dự án có được mở tệp giấy khám trong đơn báo vắng không? BA mục 10.7 ghi chỉ văn phòng | Chủ dự án mở được, phải chọn lý do và ghi `access_log`. Tài khoản chỉ có vai trò quản trị thì không | 31/12/2026: có |
+| 31/12/2026 | 7.2 | Người phụ giúp có được xem giấy khám của chủ hồ sơ trong đơn báo vắng không? | Không, giống giấy tờ hồ sơ | |

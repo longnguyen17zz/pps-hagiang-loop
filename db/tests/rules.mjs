@@ -1,4 +1,4 @@
-// Kiểm tra 92 tình huống dữ liệu trên PostgreSQL + PostGIS chạy trong bộ nhớ, không cần Docker.
+// Kiểm tra các tình huống dữ liệu trong cases.json trên PostgreSQL + PostGIS chạy trong bộ nhớ, không cần Docker.
 // Chạy: `pnpm install` một lần ở gốc, rồi `cd db && npm test`.
 import { PGlite } from '@electric-sql/pglite';
 import { postgis } from '@electric-sql/pglite-postgis';

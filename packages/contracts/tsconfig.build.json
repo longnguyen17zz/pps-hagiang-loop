@@ -1,0 +1,15 @@
+{
+  // Gói này chạy trên trình duyệt và React Native: không có kiểu của Node, lỡ dùng process, Buffer, node:* là báo lỗi.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "lib": ["ES2023", "DOM"],
+    "types": [],
+    "composite": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
+  },
+  "include": ["src"]
+}
