@@ -27,16 +27,6 @@ INSERT INTO staff (id, account_id, full_name, work_phone, status)
 SELECT pg_temp.uid('staff', n), pg_temp.uid('account', n), name, '+8400000000' || n, 'working'
 FROM (VALUES (1, 'Lan (mẫu)'), (2, 'Hùng (mẫu)'), (3, 'Minh (mẫu)')) v(n, name);
 
--- Bảy vai trò ở BA mục 10.2
-INSERT INTO role (code, name, scope) VALUES
-  ('customer', 'Khách', 'own'),
-  ('partner', 'Đối tác', 'own'),
-  ('office', 'Văn phòng', 'province'),
-  ('admin', 'Quản trị', 'system'),
-  ('owner', 'Chủ dự án', 'system'),
-  ('data_protection', 'Bảo vệ dữ liệu', 'system'),
-  ('technical', 'Kỹ thuật', 'system');
-
 INSERT INTO province (id, code, name, status) VALUES (pg_temp.uid('province', 1), 'HG', 'Hà Giang', 'trial');
 
 INSERT INTO account_role (id, account_id, role_code, province_id, granted_by, granted_at)

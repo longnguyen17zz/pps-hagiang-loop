@@ -53,3 +53,8 @@ Agent ghi ở đây: ngày, mã việc, câu hỏi, cách đang tạm làm.
 | 31/12/2026 | 5.5 | Một số ảnh mẫu chụp ở Mai Châu, Ba Bể. Ai cung cấp ảnh Hà Giang thật? Phải có trước khi mở cho khách | Dùng ảnh mẫu trên máy dev, không mang sang bản thật | 31/12/2026: dùng ảnh mẫu để thử được. Người cung cấp ảnh thật chốt sau |
 | 31/12/2026 | 5.5b | Ảnh giấy phép CC BY, CC BY-SA phải hiện người chụp, giấy phép, nguồn; BA lại xếp cột `note` của `media_credit` là "Nội bộ". Có cho hiện với khách không? | Chưa làm, dữ liệu đã lưu đủ | |
 | 31/12/2026 | 8.5 | Máy chủ staging đặt ở đâu, có từ lúc nào? `PLAN.md` mới có việc dựng máy chủ thật | Chưa có tự động triển khai, `main` và `production` mới là nhánh code | |
+| 31/12/2026 | 4.5b | Văn phòng, chủ dự án có được tạm ẩn hồ sơ đối tác không? BA mục 4.2 nói có, bảng quyền mục 10.3 không có | Chưa cho quyền này | |
+| 31/12/2026 | 4.5b | Quản trị tìm tài khoản khách để vô hiệu hóa bằng cách nào? Mục 10.3 cho vô hiệu hóa nhưng không cho xem tài khoản | Cho vô hiệu hóa, không cho xem | |
+| 31/12/2026 | 4.3 | Khách có được xem giá trần của tỉnh không? BA mục 19 ghi "Công khai", mục 10.3 ghi khách không xem | Khách không xem được | |
+| 31/12/2026 | 7.2 | Ai được xem báo vắng, ghi chú về khách và việc của văn phòng (`absence_report`, `guest_note`, `task`)? Bảng quyền mục 10.3 không có dòng nào | Chưa cho ai, chốt trước khi làm phần đó | |
+| 31/12/2026 | 8.5 | Tài khoản quản trị và chủ dự án đầu tiên trên máy chủ thật tạo bằng cách nào? | Mới có trong dữ liệu giả | |

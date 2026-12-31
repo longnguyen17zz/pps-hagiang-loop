@@ -79,7 +79,7 @@
   },
   {
    "name": "Nhân viên văn phòng không gắn tỉnh",
-   "sql": "INSERT INTO role VALUES('office','VP','province');INSERT INTO account_role(\"id\",\"account_id\",\"role_code\",\"granted_at\") VALUES ('00000000-0000-0000-0000-000000000150','00000000-0000-0000-0000-000000000003','office',now());"
+   "sql": "INSERT INTO account_role(\"id\",\"account_id\",\"role_code\",\"granted_at\") VALUES ('00000000-0000-0000-0000-000000000150','00000000-0000-0000-0000-000000000003','office',now());"
   },
   {
    "name": "Mở đối tác khi chưa ký cam kết",
