@@ -108,9 +108,10 @@ describe('API khi mất PostgreSQL', () => {
     const places = () => api.client().listPlaces({ params: { provinceCode: 'HG' }, query: {} });
     await places();
     proxy.cut();
+    // Chờ trước khi gọi tiếp: kết nối được mượn đúng lúc đứt thì lỗi về người gọi, không ghi dòng này.
+    await until(() => api.logs.some(({ level, msg }) => level === 'warn' && String(msg).startsWith('Mất kết nối PostgreSQL: ')));
     await expect(api.client().health()).rejects.toMatchObject({ code: 'UNAVAILABLE', status: 503 });
     await expect(places()).rejects.toMatchObject({ code: 'UNAVAILABLE', status: 503 });
-    await until(() => api.logs.some(({ level, msg }) => level === 'warn' && String(msg).startsWith('Mất kết nối PostgreSQL: ')));
     proxy.restore();
     await until(async () => (await api.client().health().catch(() => undefined))?.status === 'ok');
     await places();

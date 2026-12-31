@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { connect, createServer, type AddressInfo, type Socket } from 'node:net';
+import { connect, createServer, type AddressInfo, type Server, type Socket } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseEnv } from 'node:util';
@@ -59,6 +59,23 @@ interface AppOptions {
   providers?: Provider[];
 }
 
+/** Các cổng từ 1024 trở lên mà `fetch` không chịu gọi ("bad port"). Windows có thể cấp trúng một trong số này. */
+const BAD_PORTS = new Set([
+  1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080,
+]);
+
+async function listenOnFetchablePort(server: Server): Promise<number> {
+  for (;;) {
+    await new Promise<void>((resolve, reject) => {
+      server.once('error', reject);
+      server.listen(0, '127.0.0.1', () => { server.off('error', reject); resolve(); });
+    });
+    const { port } = server.address() as AddressInfo;
+    if (!BAD_PORTS.has(port)) return port;
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+
 /** API thật, nghe ở một cổng thật, chỉ thay đồng hồ và nơi ghi nhật ký. */
 export async function startApp({ env = {}, controllers = [], providers = [] }: AppOptions = {}) {
   const config = testConfig(env);
@@ -71,8 +88,8 @@ export async function startApp({ env = {}, controllers = [], providers = [] }: A
   const module = await Test.createTestingModule({ imports: [root] }).overrideProvider(Clock).useValue(clock).compile();
   const app = module.createNestApplication<NestExpressApplication>({ ...NEST_OPTIONS, logger });
   setUpHttp(app, config, logger);
-  await app.listen(0, '127.0.0.1');
-  const baseUrl = `http://127.0.0.1:${(app.getHttpServer() as { address(): AddressInfo }).address().port}`;
+  await app.init();
+  const baseUrl = `http://127.0.0.1:${await listenOnFetchablePort(app.getHttpServer())}`;
   return {
     app, baseUrl, clock, logs, config,
     db: app.get(Database),

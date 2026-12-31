@@ -29,7 +29,7 @@ it('che theo tên trường ở mọi cấp, kể cả viết kiểu camelCase, 
 });
 
 it('che cả tên viết tắt và tên tiếng Việt hay gặp, không che nhầm tên chỉ chứa mấy chữ đó', () => {
-  const secret = ['cccd', 'soCccd', 'soCCCD', 'so_cccd', 'cccd2', 'cmnd', 'stk', 'stkNhanCoc', 'sdt', 'sdt_khach', 'iban', 'IBANCode', 'dob', 'customerDob', 'gps', 'GPSPoint',
+  const secret = ['cccd', 'soCccd', 'soCCCD', 'so_cccd', 'cccd2', 'cmnd', 'stk', 'stkNhanCoc', 'taiKhoan', 'soTaiKhoan', 'so_tai_khoan', 'sdt', 'sdt_khach', 'iban', 'IBANCode', 'dob', 'customerDob', 'gps', 'GPSPoint',
     'position', 'lastPosition', 'point', 'startPoint', 'account_no', 'accountNo', 'accountno', 'idCard', 'id_card_front', 'idcard', 'startLat', 'passport'];
   const shown = ['lastKnown', 'endpoint', 'appointment', 'errorCode', 'accountId', 'accountNote', 'status', 'geography', 'pinned', 'route', 'provinceId'];
   const masked = mask(Object.fromEntries([...secret, ...shown].map((name) => [name, 'x']))) as Record<string, unknown>;
