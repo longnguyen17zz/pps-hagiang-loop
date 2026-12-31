@@ -81,7 +81,7 @@ Không sửa thư mục của người khác. Cần thay đổi ở đó thì b�
 - Đổi trạng thái phải ghi `status_history`. Văn phòng, chủ dự án xem giấy tờ hay thông tin cá nhân phải có lý do và ghi `access_log`.
 - Quyền kiểm ở BE, theo vai trò và theo tỉnh. Giao diện ẩn nút không tính là bảo vệ.
 - Không sửa migration đã gộp. Thay đổi thì thêm file mới `000N_ten.sql`.
-- Chữ trên giao diện nằm trong file ngôn ngữ, không viết thẳng trong màn hình. Hiện có `vi` và `en`, sau sẽ thêm.
+- Chữ trên giao diện nằm trong file ngôn ngữ, không viết thẳng trong màn hình. File đặt tên `messages.ts`, hoặc nằm trong thư mục `messages/`. Hiện có `vi` và `en`, sau sẽ thêm.
 - Không cố định hai ngôn ngữ: danh sách khai ở `packages/contracts` (`languages`); chữ trong cơ sở dữ liệu mỗi ngôn ngữ một dòng (bảng `..._text`), không thêm cột `_vi`, `_en`; không rẽ nhánh kiểu "không phải `vi` thì là `en`". Thiếu bản dịch thì lấy tiếng Anh, rồi tới tiếng Việt.
 
 ## Nhánh và pull request

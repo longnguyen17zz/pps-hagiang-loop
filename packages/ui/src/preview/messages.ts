@@ -1,4 +1,4 @@
-import { createMessages, plural, type Translation } from '../i18n/index.ts';
+import { createMessages, pluralEn, type Translation } from '../i18n/index.ts';
 
 const vi = {
   intro: 'Trang xem thử nội bộ: mọi thành phần dùng chung, nền sáng và nền tối. Bấm phím Tab để xem khung quanh nút.',
@@ -65,7 +65,7 @@ const en: Translation<typeof vi> = {
   plain: 'Account',
   urgent: 'Emergency',
   choice: 'People',
-  riders: ({ count, days }) => `✓ ${plural(count, 'rider', 'riders')} free for all ${plural(days, 'day', 'days')}`,
+  riders: ({ count, days }) => `✓ ${pluralEn(count, 'rider', 'riders')} free for all ${pluralEn(days, 'day', 'days')}`,
   cards: 'Cards',
   cardName: 'Trip card',
   selectedCard: 'Selected card',
