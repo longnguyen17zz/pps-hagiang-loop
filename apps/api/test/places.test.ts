@@ -85,6 +85,9 @@ it('vi, en; chưa có bản tiếng Anh thì trả bản tiếng Việt', async 
   expect(await names(province.code, 'en')).toEqual(['Small village']);
   expect(await names(province.code)).toEqual(['Bản nhỏ']);
   expect(await names(only.code, 'en')).toEqual(['Chợ phiên']);
+  const english = await make.province();
+  await addPlace(english.id, { texts: { en: 'Market' } });
+  expect(await names(english.code, 'vi')).toEqual(['Market']);
 });
 
 it('ảnh chưa rõ quyền, thiếu media_credit hoặc không công khai thì không bao giờ trả ra', async () => {

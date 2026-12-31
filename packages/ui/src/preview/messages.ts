@@ -1,7 +1,6 @@
 import { createMessages, plural, type Translation } from '../i18n/index.ts';
 
 const vi = {
-  switchLanguage: 'English',
   intro: 'Trang xem thử nội bộ: mọi thành phần dùng chung, nền sáng và nền tối. Bấm phím Tab để xem khung quanh nút.',
   guestWeb: 'Web khách',
   officeWeb: 'Web văn phòng',
@@ -50,7 +49,6 @@ const vi = {
 };
 
 const en: Translation<typeof vi> = {
-  switchLanguage: 'Tiếng Việt',
   intro: 'Internal preview: every shared component in light and dark. Press Tab to see the focus ring.',
   guestWeb: 'Guest website',
   officeWeb: 'Office website',
@@ -98,4 +96,4 @@ const en: Translation<typeof vi> = {
   colors: 'Colours',
 };
 
-export const messages = createMessages({ vi, en });
+export const messages = createMessages(vi, { en });

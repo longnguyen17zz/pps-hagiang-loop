@@ -77,7 +77,14 @@ export default defineConfig(
   },
   {
     ...uiFiles('{js,jsx,mjs,cjs,ts,tsx}'),
-    rules: { 'ui/no-raw-color': 'error', 'ui/no-raw-text': 'error' },
+    rules: {
+      'ui/no-raw-color': 'error', 'ui/no-raw-text': 'error',
+      // Sẽ có hơn hai ngôn ngữ: "không phải vi thì là en" sẽ sai khi mở thêm.
+      'no-restricted-syntax': ['error', {
+        selector: "BinaryExpression[operator=/^[!=]==?$/]:matches([left.value=/^(vi|en)$/], [right.value=/^(vi|en)$/])",
+        message: 'Không rẽ nhánh theo từng ngôn ngữ. Đưa phần khác nhau vào file ngôn ngữ, hoặc bảng Record<Language, ...>.',
+      }],
+    },
   },
   {
     // Quy ước file ngôn ngữ: đặt tên `messages.ts`, hoặc để trong thư mục `messages/` (messages/vi.ts, messages/en.ts).

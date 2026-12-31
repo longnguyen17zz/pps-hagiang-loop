@@ -20,9 +20,9 @@ const styles = (name) => readFileSync(new URL(`../dist/${name}`, import.meta.url
 
 const page = `
 main{max-width:var(--page-width);margin:0 auto;padding:var(--space-page-phone)}
-/* Đổi ngôn ngữ bằng địa chỉ #vi, #en để khỏi cần JavaScript. */
-#en,body:has(#en:target) #vi{display:none}
-#en:target{display:block}
+/* Đổi ngôn ngữ bằng địa chỉ #vi, #en... để khỏi cần JavaScript. Chưa chọn thì hiện bản đầu, là tiếng Việt. */
+main:not(:first-of-type),body:has(main:target) main:not(:target){display:none}
+main:target{display:block}
 header{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:24px}
 header p{grid-column:1/-1}
 .doi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:24px}

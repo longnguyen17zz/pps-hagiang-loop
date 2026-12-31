@@ -37,7 +37,7 @@ UC-01, UC-02, UC-14, một phần UC-17. Xong thì nộp, duyệt, đặt giá, 
 | | Mã | Việc | Subagent | Ngày | Sau | BR, TC |
 |---|---|---|---|---|---|---|
 | [ ] | 4.0 | Hợp đồng API của giai đoạn | be-nestjs | 18/1 | 3.soát | – |
-| [ ] | 4.0b | Truy vấn, chỉ mục, dữ liệu giả thêm | co-so-du-lieu | 18/1 | 4.0 | – |
+| [ ] | 4.0b | Truy vấn, chỉ mục, dữ liệu giả thêm. Tách chữ của món ăn (`dish.name_en`) và cảnh báo đường (`road_alert.body_vi`, `body_en`) thành mỗi ngôn ngữ một dòng | co-so-du-lieu | 18/1 | 4.0 | – |
 | [ ] | 4.1 | Đăng nhập email, Google, Apple; nhân viên đăng nhập hai bước; khóa, vô hiệu hóa, đăng xuất mọi máy | be-nestjs | 18/1–22/1 | 4.0 | TC-21, TC-32 |
 | [ ] | 4.2 | Hồ sơ đối tác gồm cả quán ăn, thông tin cá nhân (`partner_person`), giấy tờ mã hóa, các bước duyệt, nhắc giấy hết hạn | be-nestjs | 21/1–27/1 | 4.1 | TC-20 |
 | [ ] | 4.3 | Giá, giá trần, lịch xế, số phòng, công tắc "Nhận ngay" | be-nestjs | 26/1–2/2 | 4.2 | BR-03 tới BR-06, BR-08; TC-03 |

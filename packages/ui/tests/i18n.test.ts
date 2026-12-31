@@ -4,7 +4,7 @@ import { createMessages, formatDate, formatMoney, formatTime, plural, type Trans
 const vi = { choose: 'Chọn xế', free: ({ count }: { count: number }) => `Có ${count} xế rảnh`, pay: { cash: 'Tiền mặt' } };
 
 it('chọn câu theo ngôn ngữ, chèn giá trị, số ít số nhiều tiếng Anh', () => {
-  const messages = createMessages({ vi, en: { choose: 'Choose a rider', free: ({ count }) => `${plural(count, 'rider', 'riders')} free`, pay: { cash: 'Cash' } } });
+  const messages = createMessages(vi, { en: { choose: 'Choose a rider', free: ({ count }) => `${plural(count, 'rider', 'riders')} free`, pay: { cash: 'Cash' } } });
   expect(messages('vi').free({ count: 1 })).toBe('Có 1 xế rảnh');
   expect([0, 1, 2].map((count) => messages('en').free({ count }))).toEqual(['0 riders free', '1 rider free', '2 riders free']);
   expect(messages('en').pay.cash).toBe('Cash');
@@ -24,7 +24,9 @@ it('thiếu câu, thừa câu, sai kiểu giá trị chèn thì typecheck báo l
     { choose: '', free: ({ people }: { people: string }) => people, pay: { cash: '' } },
   ];
   // @ts-expect-error số người phải là số
-  const call = () => createMessages({ vi, en: vi })('vi').free({ count: '1' });
+  const call = () => createMessages(vi, { en: vi })('vi').free({ count: '1' });
+  // @ts-expect-error app chỉ có tiếng Việt thì không hỏi được tiếng Anh; cũng là lỗi sẽ thấy khi mở thêm ngôn ngữ mà chưa dịch
+  expect(createMessages(vi, {})('en')).toBeUndefined();
   expect(wrong).toHaveLength(4);
   expect(call()).toBe('Có 1 xế rảnh');
 });

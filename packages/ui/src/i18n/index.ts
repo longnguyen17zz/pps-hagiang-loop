@@ -1,6 +1,9 @@
-import type { language } from '@rider-trip/contracts';
+import type { Language } from '@rider-trip/contracts';
 
-export type Language = ReturnType<typeof language.parse>;
+export type { Language };
+
+/** Tên để khách chọn, viết bằng chính ngôn ngữ đó. */
+export const languageNames: Record<Language, string> = { vi: 'Tiếng Việt', en: 'English' };
 
 /** Mỗi câu là một chuỗi, hoặc một hàm nhận các giá trị cần chèn. Chia nhóm lồng nhau được. */
 export interface Messages {
@@ -12,24 +15,31 @@ export type Translation<Source> = Source extends string ? string
   : Source extends (...values: infer Values) => string ? (...values: Values) => string
   : { readonly [Key in keyof Source]: Translation<Source[Key]> };
 
-export const createMessages = <Source extends Messages>(all: { vi: Source; en: Translation<Source> }) =>
-  (language: Language) => all[language] as Translation<Source>;
+/**
+ * Tiếng Việt là bản gốc, các bản dịch đi sau: `createMessages(vi, { en })`. App chỉ có tiếng Việt: `createMessages(vi, {})`.
+ * Hàm trả về chỉ nhận ngôn ngữ đã có bản dịch, nên thêm ngôn ngữ mà quên dịch thì typecheck báo lỗi ở app đó.
+ */
+export const createMessages = <Source extends Messages, Others extends Exclude<Language, 'vi'>>(vi: Source, others: { [Key in Others]: Translation<Source> }) =>
+  (language: 'vi' | Others) => ({ vi, ...others } as Record<string, unknown>)[language] as Translation<Source>;
 
-/** Số ít, số nhiều tiếng Anh. Tiếng Việt không cần. */
+/** Số ít, số nhiều tiếng Anh. Ngôn ngữ khác có luật riêng thì viết hàm riêng, câu chữ là hàm nên không phải sửa màn hình. */
 export const plural = (count: number, one: string, other: string): string => `${count} ${count === 1 ? one : other}`;
 
-/** 1800000 thành "1.800.000đ", hai ngôn ngữ viết như nhau theo bản mẫu. */
+/** 1800000 thành "1.800.000đ", mọi ngôn ngữ viết như nhau theo bản mẫu. */
 export function formatMoney(dong: number): string {
   if (!Number.isSafeInteger(dong)) throw new RangeError(`Tiền phải là số nguyên: ${dong}`);
   return `${String(dong).replace(/\B(?=(\d{3})+$)/g, '.')}đ`;
 }
 
-const WEEKDAYS: Record<Language, readonly string[]> = {
-  vi: ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'],
-  en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-};
+const WEEKDAYS_VI = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+const WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** Cách viết ngày của từng ngôn ngữ. `weekday` 0 là Chủ nhật, `month` 0 là tháng 1. */
+const DATE: Record<Language, (parts: { weekday: number; day: number; month: number }) => string> = {
+  vi: ({ weekday, day, month }) => `${WEEKDAYS_VI[weekday]!}, ${day}/${month + 1}`,
+  en: ({ weekday, day, month }) => `${WEEKDAYS_EN[weekday]!} ${day} ${MONTHS_EN[month]!}`,
+};
 
 const two = (number: number) => String(number).padStart(2, '0');
 
@@ -54,8 +64,7 @@ function inVietnam(value: string): Date {
  */
 export function formatDate(value: string, language: Language): string {
   const date = inVietnam(value);
-  const [weekday, day, month] = [WEEKDAYS[language][date.getUTCDay()]!, date.getUTCDate(), date.getUTCMonth()];
-  return language === 'vi' ? `${weekday}, ${day}/${month + 1}` : `${weekday} ${day} ${MONTHS[month]!}`;
+  return DATE[language]({ weekday: date.getUTCDay(), day: date.getUTCDate(), month: date.getUTCMonth() });
 }
 
 /** Giờ Việt Nam, kiểu 24 giờ: "16:35". */

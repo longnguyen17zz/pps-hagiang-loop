@@ -1,4 +1,5 @@
-import { formatDate, formatMoney, formatTime, type Language } from '../i18n/index.ts';
+import { languages } from '@rider-trip/contracts';
+import { formatDate, formatMoney, formatTime, languageNames, type Language } from '../i18n/index.ts';
 import { appName, colors } from '../tokens/index.ts';
 import { Button, Card, Checkbox, ChoiceGroup, Field, Logo, Notice, Tag } from '../web/index.tsx';
 import { messages } from './messages.ts';
@@ -74,14 +75,14 @@ function Showcase({ language, theme, surface }: { language: Language; theme: 'li
 
 /** Web văn phòng chỉ có tiếng Việt (BA 12.1). */
 export function Preview({ surface }: { surface: Surface }) {
-  return (surface === 'web' ? ['vi', 'en'] as const : ['vi'] as const).map((language) => {
+  return (surface === 'web' ? languages : ['vi'] as const).map((language) => {
     const t = messages(language);
     return (
       <main key={language} id={language} lang={language}>
         <header>
           <h1>{appName}</h1>
           <nav className="hang">
-            {surface === 'web' && <a href={language === 'vi' ? '#en' : '#vi'} className="rt-button-small">{t.switchLanguage}</a>}
+            {surface === 'web' && languages.filter((other) => other !== language).map((other) => <a key={other} href={`#${other}`} className="rt-button-small">{languageNames[other]}</a>)}
             <a href={surface === 'web' ? 'xem-thu-van-phong.html' : 'xem-thu.html'} className="rt-button-small">{surface === 'web' ? t.officeWeb : t.guestWeb}</a>
           </nav>
           <p>{t.intro}</p>
