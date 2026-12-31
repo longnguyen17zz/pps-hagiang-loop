@@ -105,7 +105,7 @@ cd ../viec-2
 
 Tạo `.env` như mục "Hai bản chép" ở trên, rồi chạy `pnpm install`, `pnpm db:reset`, `pnpm dev`. Bỏ qua bước `.env` thì `pnpm db:reset` xóa dữ liệu của thư mục chính. Làm hơn hai việc thì mỗi thư mục một tên, một bộ cổng khác nhau.
 
-Xong việc và đã đẩy nhánh lên GitHub thì quay về thư mục dự án để gỡ. Dòng đầu xóa cơ sở dữ liệu của riêng việc 2:
+Xong việc và đã đẩy nhánh lên GitHub thì quay về thư mục dự án để gỡ. Tắt `pnpm dev` của việc đó trước. Dòng đầu xóa hẳn cơ sở dữ liệu của tên ghi trong lệnh, nên thay `rider-trip-2` bằng đúng `COMPOSE_PROJECT_NAME` trong `.env` của thư mục sắp gỡ:
 
 ```
 docker compose -p rider-trip-2 down -v

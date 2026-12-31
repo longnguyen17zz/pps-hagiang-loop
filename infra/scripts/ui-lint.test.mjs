@@ -88,6 +88,8 @@ it('chữ: file ngôn ngữ là messages.ts hoặc nằm trong thư mục messag
   const levels = async (file) => ['ui/no-raw-text', 'ui/no-raw-color'].map((name) => /** @type {any} */ (eslint.calculateConfigForFile(root + file)).then((/** @type {any} */ config) => config.rules[name][0]))
     .reduce(async (all, one) => [...await all, await one], /** @type {Promise<unknown[]>} */ (Promise.resolve([])));
   for (const file of ['apps/web/app/messages.ts', 'apps/guest-app/src/messages/vi.ts']) expect(await levels(file), file).toEqual([0, 2]);
+  // Màn chat trùng tên với file ngôn ngữ vẫn bị kiểm chữ.
+  for (const file of ['apps/web/app/messages/page.tsx', 'apps/guest-app/app/messages.tsx']) expect(await levels(file), file).toEqual([2, 2]);
 }, TIMEOUT);
 
 it('chữ: không bắt nhầm', async () => {
@@ -136,7 +138,7 @@ it('ngôn ngữ: bắt rẽ nhánh theo từng ngôn ngữ, kể cả ngôn ng�
   for (const code of [
     ...LANGUAGE_CODES.map((language) => `export const a = language === "${language}";`),
     'export const a = "en" != language;',
-    'export const a = language === "zh-Hant";',
+    ...['zh-Hant', 'en_US', 'en-us'].map((language) => `export const a = language === "${language}";`),
     'export const a = language === ("en" as Language);',
     'switch (language) { case "en": }',
     'export const a = ["vi"].includes(language);',

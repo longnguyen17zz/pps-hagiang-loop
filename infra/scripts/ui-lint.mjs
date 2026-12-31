@@ -32,8 +32,8 @@ const VIETNAMESE = /đ|[aeiouy][\u0300-\u0303\u0306\u0309\u031b\u0323]/i;
 
 /** Ngôn ngữ đang mở và sắp mở (docs/QUYET-DINH.md). Kiểm thử bắt danh sách này gồm đủ `languages` của packages/contracts; không import thẳng vì Node 22.13 chưa đọc được file .ts. */
 export const LANGUAGE_CODES = ['vi', 'en', 'zh', 'ko', 'ru', 'fr', 'de'];
-/** Gồm cả "en-US", "zh-Hant", "en-". */
-const LANGUAGE = new RegExp(`^(?:${LANGUAGE_CODES.join('|')})(?:-(?:[A-Z]\\w*)?)?$`);
+/** Gồm cả "en-US", "en_US", "en-us", "zh-Hant", "en-". */
+const LANGUAGE = new RegExp(`^(?:${LANGUAGE_CODES.join('|')})(?:[-_](?:[A-Z]\\w*|[a-z]{2})?)?$`);
 
 const colorMessage = 'Không viết thẳng mã màu. Web dùng var(--color-...), app dùng colors từ @rider-trip/ui/tokens.';
 const textMessage = 'Không viết thẳng chữ hiển thị. Đưa vào file ngôn ngữ: file tên messages.ts, hoặc file trong thư mục messages/ (messages/vi.ts, messages/en.ts).';

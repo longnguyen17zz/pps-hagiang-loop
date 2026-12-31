@@ -82,8 +82,9 @@ export default defineConfig(
   },
   {
     // Quy ước file ngôn ngữ: đặt tên `messages.ts`, hoặc để trong thư mục `messages/` (messages/vi.ts, messages/en.ts).
+    // Không nhận .tsx: màn chat có thể nằm ở app/messages/page.tsx.
     // packages/ui/src/i18n giữ tên ngôn ngữ và cách viết ngày. Chỉ những file này được viết chữ hiển thị. Tên khác thì bị luật chữ báo lỗi. Bộ quét chữ cấm BR-22 vẫn đọc các file này.
-    files: ['**/messages.{js,ts,tsx}', '**/messages/**', 'packages/ui/src/i18n/**'],
+    files: ['**/messages.ts', '**/messages/*.ts', 'packages/ui/src/i18n/**'],
     rules: { 'ui/no-raw-text': 'off', 'ui/no-raw-color': ['error', { names: false }] },
   },
   {

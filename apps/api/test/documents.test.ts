@@ -46,7 +46,9 @@ describe('TC-20: văn phòng mở giấy tờ đối tác', () => {
 
   it('mã giấy tờ viết hoa vẫn mở được, trả về mã viết thường', async () => {
     const upper = documentId.toUpperCase();
+    const before = (await make.accessLog(documentId)).length;
     await expect(open(office.token, 'review_partner', upper)).resolves.toMatchObject({ id: documentId, number: NUMBER });
+    expect(await make.accessLog(documentId)).toHaveLength(before + 1);
     // Gọi thẳng service, bỏ qua bước đổi chữ thường của hợp đồng.
     const access = { withRecord: (_id, _reason, work) => api.db.transaction().execute((trx) => work(trx, { partnerId, provinceId: hg, isOwn: false })) } as Pick<Access, 'withRecord'>;
     await expect(api.app.get(DocumentService).open(access as Access, { params: { documentId: upper }, body: {} })).resolves.toMatchObject({ id: documentId, number: NUMBER });
