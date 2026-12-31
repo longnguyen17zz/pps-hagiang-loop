@@ -15,6 +15,10 @@ Mốc: BA bản 3.4, ngày 30/12/2026. Mỗi thay đổi sau mốc này ghi mộ
 | 30/12/2026 | Thêm bài viết cẩm nang, bộ ảnh và video điểm dừng do quản trị tự đăng | Thông tin chung về Hà Giang không có từ đối tác |
 | 30/12/2026 | Lộ trình hiện mỗi ngày một thẻ, mở ra là lịch theo giờ, kéo đổi thứ tự. Không ghi bữa ăn sáng, trưa, tối như phần đã gồm, chỉ gợi ý chỗ ăn trưa | Chủ dự án duyệt bản mẫu; BR-01, không bán gói |
 | 30/12/2026 | Mã việc trong `PLAN.md` theo số trong sheet tiến độ | Chủ dự án theo dõi một lịch duy nhất |
+| 30/12/2026 | Code việc 3.1 đẩy lên nhánh riêng trong kho GitHub `pps-hagiang-loop`, chủ dự án xem rồi mới gộp. Không đẩy thẳng lên `main` | Chủ dự án chốt |
+| 30/12/2026 | Bắt đầu giai đoạn 3 từ 30/12/2026, không chờ 4/1. Ngày trong sheet và `PLAN.md` giữ nguyên, coi là hạn chót. Vẫn làm lần lượt từng việc, vẫn dừng ở cổng A, B, C | Chủ dự án chốt |
+| 30/12/2026 | Tên app tạm dùng "Rider Trip", khai báo một chỗ duy nhất | Chủ dự án chốt; chưa có tên chính thức, để dễ đổi |
+| 30/12/2026 | Câu hỏi chưa gấp để trong mục "Câu hỏi", tới việc nào hỏi chủ dự án việc đó | Chủ dự án chốt |
 
 ## Cổng do chủ dự án mở
 
@@ -32,7 +36,7 @@ Agent ghi ở đây: ngày, mã việc, câu hỏi, cách đang tạm làm.
 
 | Ngày | Việc | Câu hỏi | Tạm làm | Trả lời |
 |---|---|---|---|---|
-| 29/12/2026 | 3.4 | Tên chính thức của app là gì? | Dùng "Rider Trip", để một chỗ duy nhất trong cấu hình | |
+| 29/12/2026 | 3.4 | Tên chính thức của app là gì? | Dùng "Rider Trip", để một chỗ duy nhất trong cấu hình | 30/12/2026: tạm dùng "Rider Trip", tên chính thức chốt sau |
 | 30/12/2026 | 5.2 | Có hỗ trợ khách tự lái, tự lo phương tiện không? | Chưa làm | |
 | 29/12/2026 | 4.1 | Dùng dịch vụ nào để gửi email và SMS? | Viết lớp chung, bản dev in mã ra màn hình | |
 | 29/12/2026 | 5.3 | Dùng dịch vụ nào để dịch chat và gợi ý lộ trình? | Viết lớp chung, có bản giả để kiểm thử | |

@@ -1,24 +1,29 @@
 # PostgreSQL và Redis cho máy dev. Mật khẩu ở đây chỉ dùng trên máy, không dùng cho máy chủ thật.
+# Cổng trên máy là 5442 và 6389, tránh 5432 và 6379 hay bị chương trình khác dùng. Đổi bằng DB_PORT, REDIS_PORT trong .env.
+name: rider-trip
 services:
   db:
     image: postgis/postgis:16-3.4
+    platform: linux/amd64 # Bản này chưa có cho chip ARM; máy Mac chip M chạy qua giả lập.
     environment:
       POSTGRES_USER: rider
       POSTGRES_PASSWORD: rider_dev
       POSTGRES_DB: rider_trip
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${DB_PORT:-5442}:5432"
     volumes:
       - db:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U rider -d rider_trip"]
+      # Phải có -h: lần đầu, image chạy PostgreSQL tạm chỉ nghe socket trong lúc cài PostGIS, lúc đó chưa được coi là sẵn sàng.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rider -d rider_trip"]
       interval: 5s
       retries: 20
+      start_period: 180s # Mac chip M chạy qua giả lập, lần đầu lâu hơn nhiều.
   redis:
     image: redis:8-alpine
     command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
     ports:
-      - "127.0.0.1:6379:6379"
+      - "127.0.0.1:${REDIS_PORT:-6389}:6379"
     volumes:
       - redis:/data
     healthcheck:
