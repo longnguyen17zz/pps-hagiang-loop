@@ -51,6 +51,21 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      # Chạy hai lần để chắc rằng xóa đi tạo lại được. Script này không cần cài thư viện.
+      # Chạy hai lần để chắc rằng xóa đi tạo lại được, gồm cả dữ liệu giả. Script này không cần cài thư viện.
       - run: node infra/scripts/db-reset.mjs --yes
       - run: node infra/scripts/db-reset.mjs --yes
+      # Kiểu dữ liệu trong code phải khớp migration. Lỗi ở đây: chạy `pnpm db:reset`, `pnpm db:types` trên máy rồi lưu lại file.
+      - name: Cài pnpm đúng bản trong package.json
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:types
+      # Dùng git status để thấy cả file mới sinh mà quên lưu; git diff một mình bỏ qua file đó.
+      - name: File kiểu đã lưu phải giống file vừa sinh
+        run: |
+          changed="$(git status --porcelain packages/db/src)"
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            git add --intent-to-add packages/db/src
+            git --no-pager diff -- packages/db/src
+            exit 1
+          fi

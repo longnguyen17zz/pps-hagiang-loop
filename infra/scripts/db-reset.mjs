@@ -1,4 +1,4 @@
-// Xóa sạch cơ sở dữ liệu dev rồi chạy lại mọi migration. Hỏi lại trước khi xóa; `--yes` để khỏi hỏi.
+// Xóa sạch cơ sở dữ liệu dev, chạy lại mọi migration rồi nạp dữ liệu giả. Hỏi lại trước khi xóa; `--yes` để khỏi hỏi.
 // Lệnh đi thẳng vào container của dự án, không qua cổng trên máy, nên không đụng PostgreSQL khác.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
@@ -33,9 +33,15 @@ const endpoint = dockerEndpoint();
 const reason = refuseReason(process.env, endpoint);
 if (reason) stop(`Từ chối xóa: ${reason} Lệnh này chỉ dùng cho máy dev.`);
 
-const folder = `${root}db/migrations/`;
-const files = existsSync(folder) ? readdirSync(folder).filter((name) => name.endsWith('.sql')).sort() : [];
-if (files.length === 0) stop('Chưa xóa gì. Không thấy file migration nào trong db/migrations/.');
+/** @param {string} folder */
+function sqlFiles(folder) {
+  const names = existsSync(folder) ? readdirSync(folder).filter((name) => name.endsWith('.sql')).sort() : [];
+  if (names.length === 0) stop(`Chưa xóa gì. Không thấy file .sql nào trong ${folder}`);
+  return names.map((name) => ({ name, sql: readFileSync(folder + name, 'utf8') }));
+}
+
+const migrations = sqlFiles(`${root}db/migrations/`);
+const seeds = sqlFiles(`${root}db/seed/`);
 
 console.log(`Sắp XÓA SẠCH cơ sở dữ liệu "${DATABASE}".\n  Project: ${projectName(process.env)}\n  Docker:  ${endpoint}`);
 await confirmDelete();
@@ -43,10 +49,12 @@ await confirmDelete();
 compose(['up', '-d', '--wait', 'db']);
 psql('postgres', `DROP DATABASE IF EXISTS ${DATABASE} WITH (FORCE);\nCREATE DATABASE ${DATABASE};\n`);
 
-for (const file of files) {
-  console.log(`Chạy ${file}`);
-  psql(DATABASE, readFileSync(folder + file, 'utf8'), ['--single-transaction']);
+for (const { name, sql } of migrations) {
+  console.log(`Chạy ${name}`);
+  psql(DATABASE, sql, ['--single-transaction']);
 }
+console.log('Nạp dữ liệu giả từ db/seed/');
+psql(DATABASE, seeds.map(({ sql }) => sql).join('\n'), ['--single-transaction']);
 
 const summary = psql(
   DATABASE,
@@ -54,4 +62,4 @@ const summary = psql(
    WHERE schemaname = 'public' AND tablename <> 'spatial_ref_sys';`,
   ['-At'],
 );
-console.log(`Xong: ${files.length} migration, ${summary.trim()}.`);
+console.log(`Xong: ${migrations.length} migration, ${summary.trim()}, có dữ liệu giả.`);
