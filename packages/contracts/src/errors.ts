@@ -12,7 +12,7 @@ export const ERROR_STATUS = {
   RATE_LIMITED: 429,
   INTERNAL: 500,
   DATA_UNREADABLE: 500, // Dữ liệu mã hóa bị hỏng, bị đổi chỗ hoặc chưa được mã hóa.
-  UNAVAILABLE: 503, // Cơ sở dữ liệu không trả lời, thử lại sau.
+  UNAVAILABLE: 503, // Cơ sở dữ liệu không trả lời hoặc hủy giao dịch vì đụng nhau, thử lại sau.
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;

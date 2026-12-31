@@ -20,19 +20,19 @@ beforeAll(async () => {
 });
 afterAll(() => api.close());
 
-async function addPlace(provinceId: string, { priority = 'worth', active = true, texts = {} }: { priority?: string; active?: boolean; texts?: Record<string, string> } = {}) {
+async function addPlace(provinceId: string, { priority = 'worth', active = true, texts = {} }: { priority?: string; active?: boolean; texts?: Record<string, string | { name: string; description: string }> } = {}) {
   const id = randomUUID();
   await sql`INSERT INTO place (id, province_id, name, kind, location, priority, stay_minutes, checked_by, checked_at, is_active)
     VALUES (${id}, ${provinceId}, 'Tên gốc', 'village', ST_Point(105.5, 23.25)::geography, ${priority}, 30, ${staffId}, '2026-12-01', ${active})`.execute(api.db);
-  for (const [language, name] of Object.entries(texts)) {
-    await api.db.insertInto('place_text').values({ place_id: id, language, name }).execute();
+  for (const [language, text] of Object.entries(texts)) {
+    await api.db.insertInto('place_text').values({ place_id: id, language, ...(typeof text === 'string' ? { name: text } : text) }).execute();
   }
   return id;
 }
 
-async function addPhoto(placeId: string, sort: number, { basis, sensitivity = 'public' }: { basis?: string; sensitivity?: string }) {
+async function addPhoto(placeId: string, sort: number, { basis, sensitivity = 'public', kind = 'image' }: { basis?: string; sensitivity?: string; kind?: string }) {
   const id = randomUUID();
-  await api.db.insertInto('media').values({ id, uploaded_by: accountId, kind: 'image', storage_key: id, sensitivity, checksum: '0'.repeat(64) }).execute();
+  await api.db.insertInto('media').values({ id, uploaded_by: accountId, kind, storage_key: id, sensitivity, checksum: '0'.repeat(64) }).execute();
   await api.db.insertInto('media_link').values({ id: randomUUID(), media_id: id, place_id: placeId, sort }).execute();
   if (basis) {
     await api.db.insertInto('media_credit').values({
@@ -76,7 +76,7 @@ it('vừa đủ một trang thì không hứa còn trang sau; con trỏ sai thì
   }
 });
 
-it('vi, en; chưa có bản tiếng Anh thì trả bản tiếng Việt', async () => {
+it('tên: chưa có bản tiếng Anh thì trả tiếng Việt, chưa có bản tiếng Việt thì trả tên gốc', async () => {
   const province = await make.province();
   await addPlace(province.id, { texts: { vi: 'Bản nhỏ', en: 'Small village' } });
   const only = await make.province();
@@ -87,16 +87,31 @@ it('vi, en; chưa có bản tiếng Anh thì trả bản tiếng Việt', async 
   expect(await names(only.code, 'en')).toEqual(['Chợ phiên']);
   const english = await make.province();
   await addPlace(english.id, { texts: { en: 'Market' } });
-  expect(await names(english.code, 'vi')).toEqual(['Market']);
+  expect(await names(english.code, 'vi')).toEqual(['Tên gốc']);
 });
 
-it('ảnh chưa rõ quyền, thiếu media_credit hoặc không công khai thì không bao giờ trả ra', async () => {
+it('mô tả: chưa có bản dịch thì trả bản tiếng Anh, rồi tiếng Việt; không có bản nào thì null', async () => {
+  const describe = async (texts: Record<string, { name: string; description: string }>, language: 'vi' | 'en') => {
+    const province = await make.province();
+    await addPlace(province.id, { texts });
+    return (await list(province.code, { language })).items[0]?.description;
+  };
+  const [vi, en] = [{ name: 'Chợ', description: 'Họp chủ nhật' }, { name: 'Market', description: 'Open on Sunday' }];
+  expect(await describe({ vi, en }, 'vi')).toBe('Họp chủ nhật');
+  expect(await describe({ vi, en }, 'en')).toBe('Open on Sunday');
+  expect(await describe({ en }, 'vi')).toBe('Open on Sunday');
+  expect(await describe({ vi }, 'en')).toBe('Họp chủ nhật');
+  expect(await describe({}, 'vi')).toBeNull();
+});
+
+it('ảnh chưa rõ quyền, thiếu media_credit, không công khai, hoặc không phải ảnh thì không bao giờ trả ra', async () => {
   const province = await make.province();
   const place = await addPlace(province.id);
   await addPhoto(place, 1, { basis: 'unknown' });
   await addPhoto(place, 2, {});
   await addPhoto(place, 3, { basis: 'own', sensitivity: 'private' });
+  await addPhoto(place, 4, { basis: 'own', kind: 'video' });
   expect((await list(province.code)).items[0]).toMatchObject({ photo: null, location: { lat: 23.25, lng: 105.5 } });
-  const clear = await addPhoto(place, 4, { basis: 'permitted' });
-  expect((await list(province.code)).items[0]?.photo).toEqual({ mediaId: clear, creator: 'Người chụp 4' });
+  const clear = await addPhoto(place, 5, { basis: 'permitted' });
+  expect((await list(province.code)).items[0]?.photo).toEqual({ mediaId: clear, creator: 'Người chụp 5' });
 });

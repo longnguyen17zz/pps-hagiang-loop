@@ -78,7 +78,7 @@
     "/v1/provinces/{provinceCode}/places": {
       "get": {
         "operationId": "listPlaces",
-        "summary": "Điểm đến của một tỉnh, nên đi xếp trước. Chưa có bản dịch thì trả bản tiếng Việt.",
+        "summary": "Điểm đến của một tỉnh, nên đi xếp trước. Chưa có bản dịch thì trả tiếng Anh, rồi tiếng Việt, rồi tên gốc. Khách xem tiếng Việt thì tên lùi thẳng về tên gốc. Không có mô tả nào thì trả null.",
         "parameters": [
           {
             "name": "provinceCode",

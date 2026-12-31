@@ -27,7 +27,6 @@ export class PlaceService {
     const rank = sql<number>`array_position(ARRAY['must', 'worth', 'if_time'], place.priority) - 1`;
     const rows = await this.db.selectFrom('place')
       .leftJoin('place_text as wanted', (join) => join.onRef('wanted.place_id', '=', 'place.id').on('wanted.language', '=', language))
-      // Chưa có bản dịch thì lấy tiếng Anh, rồi tới tiếng Việt.
       .leftJoin('place_text as en', (join) => join.onRef('en.place_id', '=', 'place.id').on('en.language', '=', 'en'))
       .leftJoin('place_text as vi', (join) => join.onRef('vi.place_id', '=', 'place.id').on('vi.language', '=', 'vi'))
       .leftJoinLateral((eb) => eb.selectFrom('media_link')
@@ -43,7 +42,8 @@ export class PlaceService {
         .limit(1).as('photo'), (join) => join.onTrue())
       .select(({ fn }) => [
         'place.id', 'place.kind', 'place.priority', 'place.stay_minutes', 'photo.mediaId', 'photo.creator',
-        fn.coalesce('wanted.name', 'en.name', 'vi.name', 'place.name').as('name'),
+        // Tên gốc vốn là tiếng Việt nên khách xem tiếng Việt không phải đọc tên tiếng Anh.
+        (language === 'vi' ? fn.coalesce('wanted.name', 'place.name') : fn.coalesce('wanted.name', 'en.name', 'vi.name', 'place.name')).as('name'),
         fn.coalesce('wanted.description', 'en.description', 'vi.description').as('description'),
         rank.as('rank'),
         sql<number>`ST_Y(place.location::geometry)`.as('lat'),

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Queue } from 'bullmq';
 import { Redis } from 'ioredis';
 import { sql } from 'kysely';
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, inject, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, inject, it, vi } from 'vitest';
 import { DeadlineService, type Deadline } from '../src/deadline.service.ts';
 import { startApp, startProxy, until, wait, type TestApp } from './harness.ts';
 
@@ -278,6 +278,21 @@ describe('mất Redis', () => {
     expect(await read(id)).toMatchObject({ status: 'sent' });
     await deadlines.sweep();
     expect(await read(id)).toEqual({ status: 'expired', handled: 1, handled_at: dueAt });
+  });
+
+  it('mở API là đồng hồ quét tự chạy mỗi phút, không cần ai gọi', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    const other = await start();
+    try {
+      const { id } = await send(30);
+      // Chỉ máy này tới hạn, nên `api` không quét hộ được.
+      other.clock.advance((api.clock.now().getTime() - other.clock.now().getTime()) / 60_000 + 30);
+      vi.advanceTimersByTime(60_000);
+      await until(async () => (await read(id)).status === 'expired');
+    } finally {
+      await other.close();
+      vi.useRealTimers();
+    }
   });
 
   it('Redis chết hẳn: hẹn giờ không báo lỗi, đồng hồ quét tự chạy và vẫn xử lý; Redis sống lại thì hẹn giờ dùng lại được', async () => {

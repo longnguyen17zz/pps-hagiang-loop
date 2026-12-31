@@ -16,13 +16,13 @@ export class DocumentService {
   open(access: Access, { params: { documentId }, body: { reason } }: InputOf<typeof api.openPartnerDocument>) {
     return access.withRecord(documentId, reason, async (trx, { partnerId }): Promise<ResponseOf<typeof api.openPartnerDocument>> => {
       const row = await trx.selectFrom('partner_document')
-        .select(['type', 'number_encrypted', 'expires_at', 'result', 'checked_at'])
+        .select(['id', 'type', 'number_encrypted', 'expires_at', 'result', 'checked_at'])
         .where('id', '=', documentId).executeTakeFirstOrThrow();
       return {
-        id: documentId,
+        id: row.id,
         partnerId,
         type: row.type as ResponseOf<typeof api.openPartnerDocument>['type'],
-        number: row.number_encrypted && this.cipher.decryptText(row.number_encrypted, documentNumberPlace(documentId)),
+        number: row.number_encrypted && this.cipher.decryptText(row.number_encrypted, documentNumberPlace(row.id)),
         expiresAt: row.expires_at,
         result: row.result as ResponseOf<typeof api.openPartnerDocument>['result'],
         checkedAt: row.checked_at?.toISOString() ?? null,

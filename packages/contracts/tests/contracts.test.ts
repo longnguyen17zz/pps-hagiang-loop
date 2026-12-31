@@ -1,11 +1,16 @@
 import { createServer, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
-import { api, createClient, dateOnly, dateTime, ERROR_STATUS, money, type InputOf, type RequestOf } from '../src/index.ts';
+import { api, createClient, dateOnly, dateTime, ERROR_STATUS, id, money, type InputOf, type RequestOf } from '../src/index.ts';
 
 const valid = (schema: { safeParse(value: unknown): { success: boolean } }, value: unknown) => schema.safeParse(value).success;
 
 describe('quy ước giá trị', () => {
+  it('mã viết hoa đổi về chữ thường, chuỗi khác vẫn bị từ chối', () => {
+    expect(id.parse('0197A5B0-1C2D-7E3F-8A4B-5C6D7E8F9A0B')).toBe('0197a5b0-1c2d-7e3f-8a4b-5c6d7e8f9a0b');
+    expect(valid(id, 'KHONG-PHAI-MA')).toBe(false);
+  });
+
   it('ngày không có giờ, phải có thật trên lịch', () => {
     expect(valid(dateOnly, '2027-01-10')).toBe(true);
     for (const wrong of ['2027-02-30', '10/01/2027', '2027-01-10T00:00:00Z', 20270110]) expect(valid(dateOnly, wrong), String(wrong)).toBe(false);

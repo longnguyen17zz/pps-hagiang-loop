@@ -32,7 +32,7 @@ export const api = {
   listPlaces: endpoint({
     method: 'GET',
     path: '/v1/provinces/{provinceCode}/places',
-    summary: 'Điểm đến của một tỉnh, nên đi xếp trước. Chưa có bản dịch thì trả bản tiếng Việt.',
+    summary: 'Điểm đến của một tỉnh, nên đi xếp trước. Chưa có bản dịch thì trả tiếng Anh, rồi tiếng Việt, rồi tên gốc. Khách xem tiếng Việt thì tên lùi thẳng về tên gốc. Không có mô tả nào thì trả null.',
     params: z.object({ provinceCode: z.string().min(1).max(10) }),
     query: pageQuery.extend({ language: language.default('vi') }),
     response: page(place),
