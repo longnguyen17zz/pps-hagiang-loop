@@ -1,7 +1,7 @@
 {
   "permissions": {
     "allow": ["Bash(pnpm *)", "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(docker compose up *)", "Bash(docker compose ps *)"],
-    "ask": ["Bash(git push *)", "Bash(pnpm publish *)", "Bash(docker compose down *)"],
+    "ask": ["Bash(git push *)", "Bash(pnpm db:reset)", "Bash(pnpm db:reset *)", "Bash(pnpm run db:reset *)", "Bash(pnpm publish *)", "Bash(docker compose down *)"],
     "deny": ["Read(./.env)", "Read(./**/.env)", "Read(./secrets/**)"]
   }
 }
