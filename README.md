@@ -124,11 +124,12 @@ Giai đoạn 3 làm từng việc một. Từ giai đoạn 4 mới chạy song s
 
 | Nhánh | Để làm gì |
 |---|---|
-| `viec-...` | Mỗi việc một nhánh, tách từ `develop` |
-| `develop` | Gộp các việc đã xem xong. Sau này chạy bản thử (staging) |
-| `main` | Chỉ nhận code từ `develop`, khi anh quyết định. Sau này chạy bản thật (production) |
+| `feature/...`, `fix/...` | Mỗi việc một nhánh, tách từ `develop` |
+| `develop` | Gộp các việc đã xem xong, chạy trên máy |
+| `main` | Bản thử (staging). Chỉ nhận từ `develop` hoặc `hotfix/...` |
+| `production` | Bản thật. Chỉ nhận từ `main`, `release/...` hoặc `hotfix/...` |
 
-Khi tạo pull request cho một việc, ô "base" phải là `develop`, không phải `main`.
+Pull request của một việc phải có ô "base" là `develop`. Dấu xanh rồi bấm "Squash and merge", sau đó xóa nhánh. Luật đầy đủ ở `AGENTS.md`.
 
 ## Ba điều dễ hỏng
 

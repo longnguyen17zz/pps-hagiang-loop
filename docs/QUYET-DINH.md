@@ -22,7 +22,7 @@ Mốc: BA bản 3.4, ngày 30/12/2026. Mỗi thay đổi sau mốc này ghi mộ
 | 31/12/2026 | Từ việc 3.2, code mỗi việc đẩy lên một nhánh riêng trong kho GitHub `pps-hagiang-loop`, chủ dự án xem rồi mới gộp. Không đẩy thẳng lên `main` | Chủ dự án chốt |
 | 31/12/2026 | Giá trần xế xe máy ở Hà Giang tạm đặt 750.000đ một ngày, mùa cao điểm 900.000đ. Để trong `price_cap`, không viết cứng trong code | Chủ dự án chốt tạm; chỉnh lại sau khảo sát thực tế |
 | 31/12/2026 | Ảnh và video trong bản mẫu được dùng để dựng và thử màn hình ở bản thử nội bộ, kể cả `hero.mp4` chưa rõ nguồn. Bản mở cho khách vẫn theo luật quyền ảnh trong `AGENTS.md` | Chủ dự án chốt; hiện chỉ chạy thử trên máy, chưa có khách xem |
-| 31/12/2026 | Hai nhánh chính: `develop` để sau này chạy bản thử (staging), `main` để chạy bản thật (production). Từ việc 3.3, nhánh của mỗi việc tách từ `develop` và gộp vào `develop`. Chỉ chủ dự án gộp `develop` vào `main` | Chủ dự án chốt; gộp thẳng vào `main` rủi ro |
+| 31/12/2026 | Ba nhánh chính: `develop` để gộp các việc và chạy trên máy, `main` để lên staging, `production` để lên bản thật. Mọi thay đổi đi qua pull request, theo mục "Nhánh và pull request" trong `AGENTS.md`. Áp dụng từ việc 3.3 | Chủ dự án chốt, lấy theo quy tắc của dự án khác; gộp thẳng vào `main` rủi ro |
 
 ## Cổng do chủ dự án mở
 
@@ -52,3 +52,4 @@ Agent ghi ở đây: ngày, mã việc, câu hỏi, cách đang tạm làm.
 | 31/12/2026 | 5.5 | Video `hero.mp4` trong bản mẫu do ai quay, có được dùng không? | Dùng để thử nội bộ, vẫn ghi `unknown` | 31/12/2026: dùng để thử được. Nguồn video chưa rõ, chốt trước khi mở cho khách |
 | 31/12/2026 | 5.5 | Một số ảnh mẫu chụp ở Mai Châu, Ba Bể. Ai cung cấp ảnh Hà Giang thật? Phải có trước khi mở cho khách | Dùng ảnh mẫu trên máy dev, không mang sang bản thật | 31/12/2026: dùng ảnh mẫu để thử được. Người cung cấp ảnh thật chốt sau |
 | 31/12/2026 | 5.5b | Ảnh giấy phép CC BY, CC BY-SA phải hiện người chụp, giấy phép, nguồn; BA lại xếp cột `note` của `media_credit` là "Nội bộ". Có cho hiện với khách không? | Chưa làm, dữ liệu đã lưu đủ | |
+| 31/12/2026 | 8.5 | Máy chủ staging đặt ở đâu, có từ lúc nào? `PLAN.md` mới có việc dựng máy chủ thật | Chưa có tự động triển khai, `main` và `production` mới là nhánh code | |
