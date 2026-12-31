@@ -69,7 +69,7 @@ pnpm test
 
 Sau đó chạy `docker compose ps`: hai dòng `db` và `redis` phải ghi `healthy`.
 
-Mỗi lần đẩy code, GitHub tự chạy lại các bước này và chạy thử migration. Xem ở trang "Actions" của kho. Muốn thử thêm trên Windows và macOS thì vào đó, chọn "Kiểm tra", bấm "Run workflow". Nút này chỉ hiện sau khi code đã gộp vào `main`.
+Mỗi lần đẩy code, GitHub tự chạy lại các bước này và chạy thử migration. Xem ở trang "Actions" của kho. Muốn thử thêm trên Windows và macOS thì vào đó, chọn "Kiểm tra", bấm "Run workflow", chọn nhánh cần thử rồi bấm nút xanh.
 
 ## API
 
@@ -92,6 +92,27 @@ API_PORT=4001
 ```
 
 Tên phải bắt đầu bằng `rider-trip-`.
+
+## Làm hai việc cùng lúc
+
+Mỗi việc một thư mục, một nhánh, khỏi phải đổi nhánh qua lại. Ở thư mục dự án:
+
+```
+git fetch origin
+git worktree add --no-track -b feature/<mã việc>-<mo-ta> ../viec-2 origin/develop
+cd ../viec-2
+```
+
+Tạo `.env` như mục "Hai bản chép" ở trên, rồi chạy `pnpm install`, `pnpm db:reset`, `pnpm dev`. Bỏ qua bước `.env` thì `pnpm db:reset` xóa dữ liệu của thư mục chính. Làm hơn hai việc thì mỗi thư mục một tên, một bộ cổng khác nhau.
+
+Xong việc và đã đẩy nhánh lên GitHub thì quay về thư mục dự án để gỡ. Tắt `pnpm dev` của việc đó trước. Dòng đầu xóa hẳn cơ sở dữ liệu của tên ghi trong lệnh, nên thay `rider-trip-2` bằng đúng `COMPOSE_PROJECT_NAME` trong `.env` của thư mục sắp gỡ:
+
+```
+docker compose -p rider-trip-2 down -v
+git worktree remove ../viec-2
+```
+
+Windows có thể báo `Directory not empty`. Lúc đó git đã gỡ xong, chỉ còn thư mục thừa: `node -e "fs.rmSync('../viec-2', { recursive: true })"`.
 
 ## Lỗi hay gặp
 
@@ -144,8 +165,10 @@ Giai đoạn 3 làm từng việc một. Từ giai đoạn 4 mới chạy song s
 
 Pull request của một việc phải có ô "base" là `develop`. Dấu xanh rồi bấm "Squash and merge", sau đó xóa nhánh. Luật đầy đủ ở `AGENTS.md`.
 
+GitHub báo "This branch is out-of-date with the base branch" thì bấm "Update branch", chờ dấu xanh rồi gộp. Báo xung đột thì nhờ Claude Code xử lý.
+
 ## Ba điều dễ hỏng
 
 - **Không cho agent của Antigravity và Claude Code sửa cùng lúc.** Hai bên sẽ ghi đè nhau. Antigravity đọc `AGENTS.md` nên vẫn theo luật chung, nhưng 8 subagent trong `.claude/agents` là của Claude Code.
 - **Cổng A, B, C chỉ anh mở**, trong `docs/QUYET-DINH.md`. Agent bị dặn dừng lại khi cổng còn đóng.
-- **Code để trong kho GitHub riêng tư.** Không để file `.env`, giấy tờ hay số điện thoại thật vào đó.
+- **Kho GitHub đang để công khai, ai cũng đọc được.** Không để file `.env`, khóa, giấy tờ hay số điện thoại thật vào đó.

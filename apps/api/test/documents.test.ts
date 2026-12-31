@@ -1,7 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import type { Access } from '../src/access/access.ts';
 import { ActorService } from '../src/access/actor.ts';
 import { Cipher } from '../src/crypto.ts';
+import { DocumentService } from '../src/partner/document.controller.ts';
 import { fixtures, startApp, type TestApp } from './harness.ts';
 
 const NUMBER = '001 099 000 123'; // Số bịa.
@@ -40,6 +42,16 @@ describe('TC-20: văn phòng mở giấy tờ đối tác', () => {
     expect(await make.accessLog(documentId)).toEqual([
       { account_id: office.accountId, resource: 'document', reason: 'review_partner', at: api.clock.now() },
     ]);
+  });
+
+  it('mã giấy tờ viết hoa vẫn mở được, trả về mã viết thường', async () => {
+    const upper = documentId.toUpperCase();
+    const before = (await make.accessLog(documentId)).length;
+    await expect(open(office.token, 'review_partner', upper)).resolves.toMatchObject({ id: documentId, number: NUMBER });
+    expect(await make.accessLog(documentId)).toHaveLength(before + 1);
+    // Gọi thẳng service, bỏ qua bước đổi chữ thường của hợp đồng.
+    const access = { withRecord: (_id, _reason, work) => api.db.transaction().execute((trx) => work(trx, { partnerId, provinceId: hg, isOwn: false })) } as Pick<Access, 'withRecord'>;
+    await expect(api.app.get(DocumentService).open(access as Access, { params: { documentId: upper }, body: {} })).resolves.toMatchObject({ id: documentId, number: NUMBER });
   });
 
   it('ghi nhật ký hỏng thì không trả dữ liệu', async () => {

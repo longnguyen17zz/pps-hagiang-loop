@@ -34,6 +34,7 @@ const uiFiles = (/** @type {string} */ extensions) => ({
 export default defineConfig(
   globalIgnores([
     '**/dist/**', '**/.next/**', '**/.expo/**', '**/coverage/**',
+    '**/playwright-report/**', '**/test-results/**', 'apps/*/android/**', 'apps/*/ios/**',
     'prototype/**', 'brand/**', 'docs/**', '.claude/**',
   ]),
   { files: ['**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'], extends: [js.configs.recommended] },
@@ -77,24 +78,18 @@ export default defineConfig(
   },
   {
     ...uiFiles('{js,jsx,mjs,cjs,ts,tsx}'),
-    rules: {
-      'ui/no-raw-color': 'error', 'ui/no-raw-text': 'error',
-      // Sẽ có hơn hai ngôn ngữ: "không phải vi thì là en" sẽ sai khi mở thêm.
-      'no-restricted-syntax': ['error', {
-        selector: "BinaryExpression[operator=/^[!=]==?$/]:matches([left.value=/^(vi|en)$/], [right.value=/^(vi|en)$/])",
-        message: 'Không rẽ nhánh theo từng ngôn ngữ. Đưa phần khác nhau vào file ngôn ngữ, hoặc bảng Record<Language, ...>.',
-      }],
-    },
+    rules: { 'ui/no-raw-color': 'error', 'ui/no-raw-text': 'error', 'ui/no-language-branch': 'error' },
   },
   {
     // Quy ước file ngôn ngữ: đặt tên `messages.ts`, hoặc để trong thư mục `messages/` (messages/vi.ts, messages/en.ts).
-    // Chỉ những file này được viết chữ hiển thị. Tên khác thì bị luật chữ báo lỗi. Bộ quét chữ cấm BR-22 vẫn đọc các file này.
-    files: ['**/messages.{js,ts,tsx}', '**/messages/**'],
+    // Không nhận .tsx: màn chat có thể nằm ở app/messages/page.tsx.
+    // packages/ui/src/i18n giữ tên ngôn ngữ và cách viết ngày. Chỉ những file này được viết chữ hiển thị. Tên khác thì bị luật chữ báo lỗi. Bộ quét chữ cấm BR-22 vẫn đọc các file này.
+    files: ['**/messages.ts', '**/messages/*.ts', 'packages/ui/src/i18n/**'],
     rules: { 'ui/no-raw-text': 'off', 'ui/no-raw-color': ['error', { names: false }] },
   },
   {
     files: ['packages/ui/src/tokens/**'],
-    rules: { 'ui/no-raw-color': 'off' },
+    rules: { 'ui/no-raw-color': 'off', 'ui/no-raw-text': 'off' },
   },
   {
     ...uiFiles('css'),

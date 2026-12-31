@@ -1,21 +1,13 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { openAsBlob } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { postgis } from '@electric-sql/pglite-postgis';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
+import { inject } from 'vitest';
 import { createDb } from '../src/index.ts';
 
-const repo = new URL('../../../', import.meta.url);
-
-function readSql(folder: string): string {
-  const dir = new URL(folder, repo);
-  return readdirSync(dir).filter((name) => name.endsWith('.sql')).sort().map((name) => readFileSync(new URL(name, dir), 'utf8')).join('\n');
-}
-
-/** PostgreSQL trong bộ nhớ, đủ migration và dữ liệu giả, nối qua đúng `createDb` mà ứng dụng dùng. Không cần Docker. */
+/** PostgreSQL trong bộ nhớ, đủ migration và dữ liệu giả, nối qua đúng `createDb` mà ứng dụng dùng. Không cần Docker. Mỗi lần gọi là một bản sao riêng. */
 export async function startMemoryDb() {
-  const lite = await PGlite.create({ extensions: { postgis } });
-  await lite.exec(readSql('db/migrations/'));
-  await lite.exec(`BEGIN;\n${readSql('db/seed/')}\nCOMMIT;`);
+  const lite = await PGlite.create({ extensions: { postgis }, loadDataDir: await openAsBlob(inject('memoryDbFile')) });
   const listen = async (port: number) => {
     const started = new PGLiteSocketServer({ db: lite, port, maxConnections: 5 });
     await started.start();

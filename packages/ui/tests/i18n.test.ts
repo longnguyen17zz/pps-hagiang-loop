@@ -1,10 +1,10 @@
 import { afterEach, expect, it, vi as mock } from 'vitest';
-import { createMessages, formatDate, formatMoney, formatTime, plural, type Translation } from '../src/i18n/index.ts';
+import { createMessages, formatDate, formatMoney, formatTime, pluralEn, type Translation } from '../src/i18n/index.ts';
 
 const vi = { choose: 'Chọn xế', free: ({ count }: { count: number }) => `Có ${count} xế rảnh`, pay: { cash: 'Tiền mặt' } };
 
 it('chọn câu theo ngôn ngữ, chèn giá trị, số ít số nhiều tiếng Anh', () => {
-  const messages = createMessages(vi, { en: { choose: 'Choose a rider', free: ({ count }) => `${plural(count, 'rider', 'riders')} free`, pay: { cash: 'Cash' } } });
+  const messages = createMessages(vi, { en: { choose: 'Choose a rider', free: ({ count }) => `${pluralEn(count, 'rider', 'riders')} free`, pay: { cash: 'Cash' } } });
   expect(messages('vi').free({ count: 1 })).toBe('Có 1 xế rảnh');
   expect([0, 1, 2].map((count) => messages('en').free({ count }))).toEqual(['0 riders free', '1 rider free', '2 riders free']);
   expect(messages('en').pay.cash).toBe('Cash');

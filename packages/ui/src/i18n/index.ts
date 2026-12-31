@@ -22,8 +22,8 @@ export type Translation<Source> = Source extends string ? string
 export const createMessages = <Source extends Messages, Others extends Exclude<Language, 'vi'>>(vi: Source, others: { [Key in Others]: Translation<Source> }) =>
   (language: 'vi' | Others) => ({ vi, ...others } as Record<string, unknown>)[language] as Translation<Source>;
 
-/** Số ít, số nhiều tiếng Anh. Ngôn ngữ khác có luật riêng thì viết hàm riêng, câu chữ là hàm nên không phải sửa màn hình. */
-export const plural = (count: number, one: string, other: string): string => `${count} ${count === 1 ? one : other}`;
+/** Chỉ cho tiếng Anh. Tiếng Pháp coi 0 là số ít, tiếng Nga có ba dạng: viết hàm riêng khi mở, không phải sửa màn hình. */
+export const pluralEn = (count: number, one: string, other: string): string => `${count} ${count === 1 ? one : other}`;
 
 /** 1800000 thành "1.800.000đ", mọi ngôn ngữ viết như nhau theo bản mẫu. */
 export function formatMoney(dong: number): string {

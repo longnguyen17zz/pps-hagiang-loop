@@ -37,8 +37,8 @@ export function invalidInput({ issues }: z.ZodError): ApiException {
   return new ApiException('INVALID_INPUT', { fields: issues.map(({ path, code }) => ({ path: path.join('.'), rule: code })) });
 }
 
-// 08: đứt kết nối. 53: hết tài nguyên. 57: quá giờ hoặc đang tắt. Còn lại là mã của Node khi không tới được máy chủ.
-const UNAVAILABLE_CODE = /^(08|53|57)|^(ECONNREFUSED|ECONNRESET|ETIMEDOUT|EPIPE|EHOSTUNREACH|ENOTFOUND)$/;
+// 08: đứt kết nối. 53: hết tài nguyên. 57: quá giờ hoặc đang tắt. 40001, 40P01: hai giao dịch đụng nhau, bên này đã bị hủy sạch. Còn lại là mã của Node khi không tới được máy chủ.
+const UNAVAILABLE_CODE = /^(08|53|57)|^(40001|40P01|ECONNREFUSED|ECONNRESET|ETIMEDOUT|EPIPE|EHOSTUNREACH|ENOTFOUND)$/;
 /** Chữ có ký tự NUL, PostgreSQL không lưu được. */
 const BAD_TEXT_CODE = '22021';
 const UNAVAILABLE_MESSAGE = /^(Query read timeout|timeout exceeded when trying to connect|Connection terminated|Client was closed|Client has encountered a connection error)/;

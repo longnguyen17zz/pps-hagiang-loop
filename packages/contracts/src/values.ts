@@ -4,7 +4,8 @@ import * as z from 'zod';
 // - Tên trường camelCase, đường dẫn kebab-case và bắt đầu bằng /v1.
 // - Không có giá trị thì trả null, không bỏ trường.
 
-export const id = z.uuid();
+/** Đổi về chữ thường như PostgreSQL trả ra: cùng một mã mà viết hoa thì so sánh chuỗi, giải mã đều hỏng. */
+export const id = z.uuid().toLowerCase();
 
 /** Ngày theo lịch Việt Nam, không có giờ: "2027-01-10". */
 export const dateOnly = z.iso.date();

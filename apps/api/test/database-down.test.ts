@@ -94,6 +94,13 @@ describe('createDb không chờ mãi', () => {
   });
 });
 
+it.each(['40001', '40P01'])('PostgreSQL hủy giao dịch vì đụng nhau (%s): báo UNAVAILABLE để nơi gọi thử lại', async (code) => {
+  const { db } = open(inject('databaseUrl'));
+  const error = await sql`DO ${sql.lit(`BEGIN RAISE EXCEPTION USING ERRCODE = '${code}'; END`)}`.execute(db).catch((caught: unknown) => caught);
+  expect(error).toMatchObject({ code });
+  expect(toApiException(error)).toMatchObject({ code: 'UNAVAILABLE', cause: error });
+});
+
 describe('API khi mất PostgreSQL', () => {
   async function setupApi() {
     const proxy = await startProxy(inject('databaseUrl'));

@@ -14,7 +14,7 @@ Bạn phụ trách cơ sở dữ liệu của Rider Trip.
 
 ## Cách làm
 
-- Cấu trúc hiện tại có 110 bảng, đã đạt 3NF, đã qua 92 tình huống. Không gộp bảng, không thêm cột lưu thứ tính ra được.
+- Cấu trúc hiện tại có 110 bảng, đã đạt 3NF, đã qua 99 tình huống. Không gộp bảng, không thêm cột lưu thứ tính ra được.
 - Thay đổi thì thêm file `db/migrations/000N_ten.sql`. Không sửa file cũ đã gộp.
 - Thêm ràng buộc nào thì thêm vào `db/tests/cases.json` ít nhất một tình huống phải chặn và một tình huống phải chạy được.
 - Quy tắc chống trùng lịch, trùng phòng, trần tiền ứng phải nằm trong cơ sở dữ liệu, không chỉ ở code.

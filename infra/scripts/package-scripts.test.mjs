@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { missingScripts } from './package-scripts.mjs';
 
-it('mọi gói trong kho này có đủ lệnh typecheck và test', () => {
+it('mọi gói trong kho này có đủ lệnh bắt buộc', () => {
   expect(missingScripts(fileURLToPath(new URL('../../', import.meta.url)))).toEqual([]);
 });
 
@@ -32,17 +32,21 @@ describe('dữ liệu mẫu', () => {
   });
 
   it('gói đủ lệnh thì qua', () => {
-    addPackage('apps/api', { scripts: { typecheck: 'tsc', test: 'vitest run' } });
+    addPackage('apps/api', { scripts: { typecheck: 'tsc', test: 'vitest run', build: 'tsc -b' } });
+    addPackage('packages/ui', { scripts: { typecheck: 'tsc', test: 'vitest run' } });
     expect(missingScripts(root)).toEqual([]);
   });
 
   it('gói thiếu lệnh thì báo đúng gói, đúng lệnh', () => {
     addPackage('apps/api', { scripts: { typecheck: 'tsc' } });
     addPackage('packages/ui', { scripts: { typecheck: '', test: 'vitest run' } });
+    addPackage('db', { scripts: { typecheck: 'tsc', 'test:cu': 'node tests/rules.mjs' } });
     addPackage('tests', {});
     expect(missingScripts(root)).toEqual([
       'apps/api/package.json thiếu lệnh "test"',
+      'apps/api/package.json thiếu lệnh "build"',
       'packages/ui/package.json thiếu lệnh "typecheck"',
+      'db/package.json thiếu lệnh "test"',
       'tests/package.json thiếu lệnh "typecheck"',
       'tests/package.json thiếu lệnh "test"',
     ]);
