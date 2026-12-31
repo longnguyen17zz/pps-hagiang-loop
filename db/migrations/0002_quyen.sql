@@ -71,7 +71,7 @@ INSERT INTO data_resource (code, name, sensitivity) VALUES
 --       partner, review.update: chỉ trả lời, một lần. customer và partner, alert.create: chỉ gửi tin báo, không đăng cảnh báo.
 --       partner, document: chỉ chủ hồ sơ (partner_member.member_role = 'owner'). Người phụ giúp (helper) không xem giấy tờ (Sổ 31/12/2026).
 --       admin, absence_report.view: xem đơn, không mở giấy khám (Sổ 31/12/2026).
---       owner, absence_report.view: xem đơn. Mục 10.7 ghi giấy khám chỉ văn phòng xem, sổ không nói khác cho chủ dự án, nên cũng chưa trả giấy khám.
+--       owner, absence_report.view: xem đơn và mở được giấy khám (Sổ 31/12/2026, thắng mục 10.7). Một tài khoản có cả admin và owner thì theo owner.
 --       partner, absence_report.create: gồm cả gửi bằng chứng sau, trong hạn của BR-31.
 --  5. listing.hide là văn phòng, chủ dự án tạm ẩn hồ sơ đối tác, phải ghi hidden_reason. Ngừng hợp tác là việc khác, vẫn theo complaint.approve.
 --  6. BR-20: office không được có card.create, card.update, card.approve, deposit.create, deposit.approve, payout_account.create, payout_account.update.
