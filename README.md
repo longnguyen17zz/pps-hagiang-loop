@@ -69,7 +69,7 @@ pnpm test
 
 Sau đó chạy `docker compose ps`: hai dòng `db` và `redis` phải ghi `healthy`.
 
-Mỗi lần đẩy code, GitHub tự chạy lại các bước này và chạy thử migration. Xem ở trang "Actions" của kho. Muốn thử thêm trên Windows và macOS thì vào đó, chọn "Kiểm tra", bấm "Run workflow". Nút này chỉ hiện sau khi code đã gộp vào `main`.
+Mỗi lần đẩy code, GitHub tự chạy lại các bước này và chạy thử migration. Xem ở trang "Actions" của kho. Muốn thử thêm trên Windows và macOS thì vào đó, chọn "Kiểm tra", bấm "Run workflow", chọn nhánh cần thử rồi bấm nút xanh.
 
 ## API
 
@@ -92,6 +92,27 @@ API_PORT=4001
 ```
 
 Tên phải bắt đầu bằng `rider-trip-`.
+
+## Làm hai việc cùng lúc
+
+Mỗi việc một thư mục, một nhánh, khỏi phải đổi nhánh qua lại. Ở thư mục dự án:
+
+```
+git fetch origin
+git worktree add --no-track -b feature/<mã việc>-<mo-ta> ../viec-2 origin/develop
+cd ../viec-2
+```
+
+Tạo `.env` như mục "Hai bản chép" ở trên, rồi chạy `pnpm install`, `pnpm db:reset`, `pnpm dev`. Bỏ qua bước `.env` thì `pnpm db:reset` xóa dữ liệu của thư mục chính. Làm hơn hai việc thì mỗi thư mục một tên, một bộ cổng khác nhau.
+
+Xong việc và đã đẩy nhánh lên GitHub thì quay về thư mục dự án để gỡ. Dòng đầu xóa cơ sở dữ liệu của riêng việc 2:
+
+```
+docker compose -p rider-trip-2 down -v
+git worktree remove ../viec-2
+```
+
+Windows có thể báo `Directory not empty`. Lúc đó git đã gỡ xong, chỉ còn thư mục thừa: `node -e "fs.rmSync('../viec-2', { recursive: true })"`.
 
 ## Lỗi hay gặp
 
@@ -148,4 +169,4 @@ Pull request của một việc phải có ô "base" là `develop`. Dấu xanh r
 
 - **Không cho agent của Antigravity và Claude Code sửa cùng lúc.** Hai bên sẽ ghi đè nhau. Antigravity đọc `AGENTS.md` nên vẫn theo luật chung, nhưng 8 subagent trong `.claude/agents` là của Claude Code.
 - **Cổng A, B, C chỉ anh mở**, trong `docs/QUYET-DINH.md`. Agent bị dặn dừng lại khi cổng còn đóng.
-- **Code để trong kho GitHub riêng tư.** Không để file `.env`, giấy tờ hay số điện thoại thật vào đó.
+- **Kho GitHub đang để công khai, ai cũng đọc được.** Không để file `.env`, khóa, giấy tờ hay số điện thoại thật vào đó.

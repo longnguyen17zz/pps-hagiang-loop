@@ -16,12 +16,13 @@ function children(folder) {
 export function missingScripts(root) {
   const folders = [
     ...['apps', 'packages'].flatMap((group) => children(join(root, group)).map((name) => `${group}/${name}`)),
-    'tests',
+    'db', 'tests',
   ];
   return folders
     .filter((folder) => existsSync(join(root, folder, 'package.json')))
     .flatMap((folder) => {
       const { scripts = {} } = JSON.parse(readFileSync(join(root, folder, 'package.json'), 'utf8'));
-      return REQUIRED.filter((name) => !scripts[name]).map((name) => `${folder}/package.json thiếu lệnh "${name}"`);
+      const required = folder.startsWith('apps/') ? [...REQUIRED, 'build'] : REQUIRED;
+      return required.filter((name) => !scripts[name]).map((name) => `${folder}/package.json thiếu lệnh "${name}"`);
     });
 }

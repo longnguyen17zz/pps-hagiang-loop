@@ -1,4 +1,4 @@
-// Hai luật cho code giao diện: màu chỉ lấy từ packages/ui/src/tokens, chữ chỉ lấy từ file ngôn ngữ.
+// Luật cho code giao diện: màu chỉ lấy từ packages/ui/src/tokens, chữ chỉ lấy từ file ngôn ngữ, không rẽ nhánh theo từng ngôn ngữ.
 // eslint.config.mjs bật luật và chọn thư mục. Kiểm thử: ui-lint.test.mjs.
 
 const HEX = /#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})(?![\p{L}\p{N}_-])/iu;
@@ -21,15 +21,23 @@ const NOT_COLOR_PROP = /^(?:font|animation|grid|transition|counter|container|vie
 const CSS_WORD = /^(?:thin|medium|thick|solid|dashed|dotted|double|groove|ridge|inset|outset|none|auto|important|transparent|currentcolor|to|at|from|in|top|right|bottom|left|center|circle|ellipse|srgb|oklab|oklch|hsl|px|r?em|deg|turn|vw|vh|m?s)$/i;
 
 /** Mã màu đứng sau tên thuộc tính CSS ("color: #fff", "fill:#fff") hoặc trong ngoặc vuông ("bg-[#fff]"). "Order: #1234" thì không phải. */
-const CSS_PLACE = new RegExp(String.raw`(?:(?:color|fill|stroke|shadow|background|border[\w-]*|outline)\s*:[^:]*|\w:|\[)${HEX.source}`, 'iu');
+const CSS_PLACE = new RegExp(String.raw`(?:(?:(?:color|fill|stroke|shadow|background[\w-]*|border[\w-]*|outline)\s*:|(?:gradient|shadow)\()[^:]*|\w:|\[)${HEX.source}`, 'iu');
 
 const VISIBLE = 'label|title|subtitle|description|text|message|placeholder|hint';
 const VISIBLE_FIELD = new RegExp(`^(?:${VISIBLE})$`);
 const VISIBLE_ATTRIBUTE = new RegExp(`^(?:${VISIBLE}|alt|legend|error|aria-(?:label|description|valuetext|roledescription|placeholder)|accessibility(?:Label|Hint))$`);
 const WORDS = /[\p{L}\p{N}]/u;
+/** đ, hoặc nguyên âm mang dấu tiếng Việt. So trên chuỗi đã tách dấu (NFD). */
+const VIETNAMESE = /đ|[aeiouy][\u0300-\u0303\u0306\u0309\u031b\u0323]/i;
+
+/** Ngôn ngữ đang mở và sắp mở (docs/QUYET-DINH.md). Kiểm thử bắt danh sách này gồm đủ `languages` của packages/contracts; không import thẳng vì Node 22.13 chưa đọc được file .ts. */
+export const LANGUAGE_CODES = ['vi', 'en', 'zh', 'ko', 'ru', 'fr', 'de'];
+/** Gồm cả "en-US", "zh-Hant", "en-". */
+const LANGUAGE = new RegExp(`^(?:${LANGUAGE_CODES.join('|')})(?:-(?:[A-Z]\\w*)?)?$`);
 
 const colorMessage = 'Không viết thẳng mã màu. Web dùng var(--color-...), app dùng colors từ @rider-trip/ui/tokens.';
-const textMessage = 'Không viết thẳng chữ hiển thị. Đưa vào file ngôn ngữ vi và en.';
+const textMessage = 'Không viết thẳng chữ hiển thị. Đưa vào file ngôn ngữ: file tên messages.ts, hoặc file trong thư mục messages/ (messages/vi.ts, messages/en.ts).';
+const languageMessage = 'Không rẽ nhánh theo từng ngôn ngữ, mở thêm ngôn ngữ là sai. Đưa phần khác nhau vào file ngôn ngữ, hoặc bảng Record<Language, ...>.';
 
 /** @type {(text: string) => boolean} Có tên màu, không tính tên nằm trong url(...) hay trong chuỗi con. */
 const hasNamedColor = (text) => NAMED.test(text.replace(/url\([^)]*\)|"[^"]*"|'[^']*'/g, ''));
@@ -88,6 +96,10 @@ const noRawColor = {
   },
 };
 
+/** @type {(node: any) => boolean} Chữ cho người lập trình đọc: throw ..., new ...Error(...), console.*(...). */
+const forDeveloper = (node) => !!node && (node.type === 'ThrowStatement' || (node.type === 'NewExpression' && /Error$/.test(node.callee.name))
+  || (node.type === 'CallExpression' && node.callee.object?.name === 'console') || forDeveloper(node.parent));
+
 /** @type {import('eslint').Rule.RuleModule} */
 const noRawText = {
   meta: { type: 'problem', schema: [] },
@@ -96,9 +108,20 @@ const noRawText = {
     const check = (value) => {
       for (const { node, text } of textsOf(value)) if (WORDS.test(text) && (node.type !== 'Literal' || typeof node.value === 'string')) report(node);
     };
+    const reported = new Set();
     /** @type {(node: any) => void} */
-    const report = (node) => context.report({ node, message: textMessage });
+    const report = (node) => {
+      if (!reported.has(node)) context.report({ node, message: textMessage });
+      reported.add(node);
+    };
+    // Không cần biết chữ nằm ở prop hay hàm nào: có dấu tiếng Việt thì là chữ cho người đọc. Chú thích trong đoạn CSS thì không.
+    /** @type {(node: any, text: unknown) => void} */
+    const checkVietnamese = (node, text) => {
+      if (typeof text === 'string' && VIETNAMESE.test(text.replace(/\/\*[\s\S]*?\*\//g, '').normalize('NFD')) && !forDeveloper(node)) report(node);
+    };
     return {
+      Literal: (node) => checkVietnamese(node, node.value),
+      TemplateElement: (node) => checkVietnamese(node, node.value.cooked),
       JSXText: (/** @type {any} */ node) => {
         if (WORDS.test(node.value)) report(node);
       },
@@ -113,6 +136,22 @@ const noRawText = {
       },
       // alert(...), window.alert(...), Alert.alert(...) của React Native.
       ':matches(CallExpression[callee.name="alert"], CallExpression[callee.property.name="alert"])': (/** @type {any} */ node) => node.arguments.forEach(check),
+    };
+  },
+};
+
+/** @type {import('eslint').Rule.RuleModule} */
+const noLanguageBranch = {
+  meta: { type: 'problem', schema: [] },
+  create(context) {
+    /** @type {(node: any, values: any[]) => void} */
+    const check = (node, values) => {
+      if (values.flatMap(textsOf).some(({ text }) => LANGUAGE.test(text))) context.report({ node, message: languageMessage });
+    };
+    return {
+      'BinaryExpression[operator=/^[!=]==?$/]': (/** @type {any} */ node) => check(node, [node.left, node.right]),
+      SwitchCase: (/** @type {any} */ node) => check(node, [node.test]),
+      'CallExpression[callee.property.name=/^(?:includes|indexOf|startsWith)$/]': (/** @type {any} */ node) => check(node, [node.callee.object, ...node.arguments]),
     };
   },
 };
@@ -132,4 +171,4 @@ const noRawCssColor = {
   },
 };
 
-export default { rules: { 'no-raw-color': noRawColor, 'no-raw-text': noRawText, 'no-raw-css-color': noRawCssColor } };
+export default { rules: { 'no-raw-color': noRawColor, 'no-raw-text': noRawText, 'no-raw-css-color': noRawCssColor, 'no-language-branch': noLanguageBranch } };
