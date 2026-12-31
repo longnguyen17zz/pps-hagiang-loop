@@ -1,0 +1,13 @@
+{
+  // Chỉ kiểm file ở gốc và infra/. Mỗi gói trong apps/, packages/ có tsconfig và lệnh typecheck riêng.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true
+  },
+  "include": ["*.mjs", "infra/**/*.mjs", "infra/**/*.ts"]
+}

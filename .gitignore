@@ -1,11 +1,17 @@
 node_modules/
+.pnpm-store/
 dist/
 .next/
 .expo/
 coverage/
+*.tsbuildinfo
 .env
-.env.local
+.env.*
+!.env.example
 secrets/
 *.log
 .DS_Store
 .claude/settings.local.json
+# Kho dùng một lockfile chung: pnpm-lock.yaml
+package-lock.json
+yarn.lock

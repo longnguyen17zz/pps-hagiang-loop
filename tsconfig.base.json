@@ -1,0 +1,13 @@
+{
+  // Luật chung cho mọi gói. Mỗi gói "extends" file này rồi thêm module, jsx, lib theo nền tảng của mình.
+  "compilerOptions": {
+    "target": "ES2023",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  }
+}

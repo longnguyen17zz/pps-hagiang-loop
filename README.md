@@ -1,30 +1,100 @@
 # Rider Trip: bắt đầu từ đây
 
+Các bước dưới đây giống nhau trên Windows và macOS.
+
 ## Cần có trên máy
 
-- Node.js bản LTS, pnpm, Git, Docker Desktop
+- **Node.js** bản 22 (từ 22.13) hoặc 24, tải ở https://nodejs.org
+- **Git** và **Docker Desktop**
+- **pnpm**: cài Node xong, mở Terminal chạy `npm install -g pnpm` một lần. Đã có pnpm từ 9.7 trở lên thì thôi: vào dự án nó tự chuyển sang đúng bản dự án cần.
+  - Windows báo `running scripts is disabled on this system`: trong PowerShell chạy `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, chọn `Y`, rồi chạy lại. Không muốn đổi cài đặt máy thì dùng Command Prompt thay PowerShell.
+  - macOS báo `EACCES`: chạy `sudo npm install -g pnpm`, nhập mật khẩu máy.
 - Antigravity để xem và sửa code
 - Claude Code, cài theo https://code.claude.com/docs
 - Khi làm app: Android Studio và một điện thoại Android thật
 
-## Mở dự án
+## Mở dự án lần đầu
 
-1. Giải nén, mở thư mục `rider-trip` bằng Antigravity.
-2. Mở Terminal trong Antigravity, chạy:
+1. Mở Docker Desktop, đợi báo đang chạy.
+2. Tải code về, rồi mở Terminal ngay trong thư mục đó:
 
    ```
-   git init
-   git add .
-   git commit -m "Moc BA 3.4"
-   cd db
-   npm install
-   npm test
-   cd ..
-   claude
+   git clone <địa chỉ kho trên GitHub>
+   cd pps-hagiang-loop
    ```
 
-   `npm test` phải báo `0 sai`.
-3. Trong Claude Code, gõ `/agents` để xem đủ 8 subagent.
+3. Chạy lần lượt từng dòng:
+
+   ```
+   pnpm install
+   pnpm db:reset
+   pnpm test
+   pnpm dev
+   ```
+
+   `pnpm db:reset` hỏi lại trước khi xóa: gõ `xoa` rồi Enter. Lần đầu chờ vài phút để tải. Đạt khi `pnpm db:reset` báo `Xong: ... 110 bảng`, `pnpm test` báo `0 sai`, và `pnpm dev` báo `PostgreSQL và Redis đã chạy`.
+
+Hiện chưa có web và app nên `pnpm dev` chỉ mở cơ sở dữ liệu rồi dừng.
+
+Không cần tạo `.env` nếu dùng cổng có sẵn. Khi cần đổi, chép `.env.example` thành `.env` rồi sửa trong `.env`.
+
+Để làm việc với Claude Code: gõ `claude` trong thư mục dự án, rồi gõ `/agents` để xem đủ 8 subagent.
+
+## Bảng lệnh
+
+| Lệnh | Để làm gì |
+|---|---|
+| `pnpm dev` | Mở PostgreSQL, Redis, rồi mở các app nếu có |
+| `pnpm lint` | Tìm lỗi trong code |
+| `pnpm typecheck` | Kiểm tra kiểu dữ liệu |
+| `pnpm test` | Chạy mọi kiểm thử, gồm cả 92 tình huống dữ liệu |
+| `pnpm db:test` | Chỉ chạy 92 tình huống dữ liệu, không cần Docker |
+| `pnpm db:reset` | **Xóa sạch** dữ liệu dev trên máy này rồi tạo lại bảng. Có hỏi lại; `pnpm db:reset --yes` thì xóa luôn |
+| `docker compose ps` | Xem PostgreSQL và Redis có chạy không |
+| `docker compose stop` | Tắt PostgreSQL và Redis, dữ liệu còn nguyên |
+
+## Tự kiểm tra
+
+Chạy ba lệnh, cả ba không báo lỗi là đạt:
+
+```
+pnpm lint
+pnpm typecheck
+pnpm test
+```
+
+Sau đó chạy `docker compose ps`: hai dòng `db` và `redis` phải ghi `healthy`.
+
+Mỗi lần đẩy code, GitHub tự chạy lại các bước này và chạy thử migration. Xem ở trang "Actions" của kho. Muốn thử thêm trên Windows và macOS thì vào đó, chọn "Kiểm tra", bấm "Run workflow". Nút này chỉ hiện sau khi code đã gộp vào `main`.
+
+## Hai bản chép trên cùng một máy
+
+Hai thư mục chép của dự án mặc định **dùng chung một cơ sở dữ liệu**: `pnpm db:reset` ở bản này xóa luôn dữ liệu của bản kia. Muốn tách riêng, ở bản thứ hai chép `.env.example` thành `.env` rồi sửa trong `.env`:
+
+```
+COMPOSE_PROJECT_NAME=rider-trip-2
+DB_PORT=5443
+REDIS_PORT=6390
+DATABASE_URL=postgres://rider:rider_dev@127.0.0.1:5443/rider_trip
+REDIS_URL=redis://127.0.0.1:6390
+```
+
+Tên phải bắt đầu bằng `rider-trip-`.
+
+## Lỗi hay gặp
+
+| Thấy | Làm |
+|---|---|
+| `Docker chưa chạy` | Mở Docker Desktop, đợi báo đang chạy, gõ lại lệnh |
+| `port is already allocated` hoặc `ports are not available` | Cổng 5442 hoặc 6389 đang có chương trình khác dùng. Không cần tắt chương trình đó. Chép `.env.example` thành `.env`, đổi số cổng trong `.env` ở cả `DB_PORT` hoặc `REDIS_PORT` và địa chỉ bên dưới, rồi chạy lại |
+| Máy đã có PostgreSQL ở cổng 5432 hoặc Redis ở 6379 | Không sao. Dự án cố ý dùng cổng 5442 và 6389 để khỏi trùng |
+| `Từ chối xóa` khi chạy `pnpm db:reset` | Đích không phải máy này. Lệnh dừng lại là đúng, đọc lý do ghi kèm |
+| `running scripts is disabled on this system` (Windows) | Trong PowerShell chạy `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, hoặc dùng Command Prompt |
+| `EACCES` khi cài pnpm (macOS) | Chạy `sudo npm install -g pnpm` |
+| `Chưa xóa gì. Không có bàn phím` | Lệnh đang chạy từ công cụ tự động, hoặc trong Git Bash. Mở Command Prompt hoặc PowerShell chạy lại thì lệnh sẽ hỏi. Chắc chắn muốn xóa thì chạy `pnpm db:reset --yes` |
+| `pnpm` không tìm thấy | Chạy `npm install -g pnpm`, đóng Terminal rồi mở lại |
+| Cảnh báo `packages want Node.js >=22.18.0` khi cài | Vẫn chạy được. Muốn hết cảnh báo thì cài Node bản mới hơn |
+| Máy Mac chip M chạy cơ sở dữ liệu chậm | Bình thường: bản PostGIS này chạy qua giả lập |
 
 ## Xem bản mẫu
 

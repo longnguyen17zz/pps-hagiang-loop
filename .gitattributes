@@ -1,0 +1,6 @@
+# Mọi file chữ dùng kết thúc dòng LF, trên cả Windows và macOS.
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.mp4 binary
