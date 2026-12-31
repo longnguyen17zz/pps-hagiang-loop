@@ -32,7 +32,7 @@ Các bước dưới đây giống nhau trên Windows và macOS.
    pnpm dev
    ```
 
-   `pnpm db:reset` hỏi lại trước khi xóa: gõ `xoa` rồi Enter. Lần đầu chờ vài phút để tải. Đạt khi `pnpm db:reset` báo `Xong: ... 110 bảng`, `pnpm test` báo `0 sai`, và `pnpm dev` báo `PostgreSQL và Redis đã chạy`.
+   `pnpm db:reset` hỏi lại trước khi xóa: gõ `xoa` rồi Enter. Lần đầu chờ vài phút để tải. Đạt khi `pnpm db:reset` báo `Xong: ... 110 bảng, ... có dữ liệu giả`, `pnpm test` báo `0 sai`, và `pnpm dev` báo `PostgreSQL và Redis đã chạy`.
 
 Hiện chưa có web và app nên `pnpm dev` chỉ mở cơ sở dữ liệu rồi dừng.
 
@@ -49,7 +49,8 @@ Không cần tạo `.env` nếu dùng cổng có sẵn. Khi cần đổi, chép 
 | `pnpm typecheck` | Kiểm tra kiểu dữ liệu |
 | `pnpm test` | Chạy mọi kiểm thử, gồm cả 92 tình huống dữ liệu |
 | `pnpm db:test` | Chỉ chạy 92 tình huống dữ liệu, không cần Docker |
-| `pnpm db:reset` | **Xóa sạch** dữ liệu dev trên máy này rồi tạo lại bảng. Có hỏi lại; `pnpm db:reset --yes` thì xóa luôn |
+| `pnpm db:reset` | **Xóa sạch** dữ liệu dev trên máy này, tạo lại bảng rồi nạp dữ liệu giả ở `db/seed/`. Lịch chỉ có 180 ngày kể từ hôm nạp. Có hỏi lại; `pnpm db:reset --yes` thì xóa luôn |
+| `pnpm db:types` | Sinh lại kiểu dữ liệu cho code. Chạy sau `pnpm db:reset` mỗi khi thêm migration |
 | `docker compose ps` | Xem PostgreSQL và Redis có chạy không |
 | `docker compose stop` | Tắt PostgreSQL và Redis, dữ liệu còn nguyên |
 

@@ -19,6 +19,9 @@ Mốc: BA bản 3.4, ngày 30/12/2026. Mỗi thay đổi sau mốc này ghi mộ
 | 30/12/2026 | Bắt đầu giai đoạn 3 từ 30/12/2026, không chờ 4/1. Ngày trong sheet và `PLAN.md` giữ nguyên, coi là hạn chót. Vẫn làm lần lượt từng việc, vẫn dừng ở cổng A, B, C | Chủ dự án chốt |
 | 30/12/2026 | Tên app tạm dùng "Rider Trip", khai báo một chỗ duy nhất | Chủ dự án chốt; chưa có tên chính thức, để dễ đổi |
 | 30/12/2026 | Câu hỏi chưa gấp để trong mục "Câu hỏi", tới việc nào hỏi chủ dự án việc đó | Chủ dự án chốt |
+| 31/12/2026 | Từ việc 3.2, code mỗi việc đẩy lên một nhánh riêng trong kho GitHub `pps-hagiang-loop`, chủ dự án xem rồi mới gộp. Không đẩy thẳng lên `main` | Chủ dự án chốt |
+| 31/12/2026 | Giá trần xế xe máy ở Hà Giang tạm đặt 750.000đ một ngày, mùa cao điểm 900.000đ. Để trong `price_cap`, không viết cứng trong code | Chủ dự án chốt tạm; chỉnh lại sau khảo sát thực tế |
+| 31/12/2026 | Ảnh và video trong bản mẫu được dùng để dựng và thử màn hình ở bản thử nội bộ, kể cả `hero.mp4` chưa rõ nguồn. Bản mở cho khách vẫn theo luật quyền ảnh trong `AGENTS.md` | Chủ dự án chốt; hiện chỉ chạy thử trên máy, chưa có khách xem |
 
 ## Cổng do chủ dự án mở
 
@@ -41,3 +44,10 @@ Agent ghi ở đây: ngày, mã việc, câu hỏi, cách đang tạm làm.
 | 29/12/2026 | 4.1 | Dùng dịch vụ nào để gửi email và SMS? | Viết lớp chung, bản dev in mã ra màn hình | |
 | 29/12/2026 | 5.3 | Dùng dịch vụ nào để dịch chat và gợi ý lộ trình? | Viết lớp chung, có bản giả để kiểm thử | |
 | 30/12/2026 | 4.5 | Chủ dự án có được mở thông tin cá nhân đối tác để kiểm tra định kỳ không? | Để là có, phải chọn lý do, ghi `access_log` | |
+| 31/12/2026 | 3.2 | Mùa cao điểm ở Hà Giang từ ngày nào tới ngày nào? | Để trống `peak_season`, mọi ngày tính giá trần ngày thường 750.000đ | 31/12/2026: để trống, chủ dự án báo sau khi khảo sát |
+| 31/12/2026 | 4.2 | Danh sách cơ quan cấp giấy tờ của xế, chủ nhà gồm những nơi nào? | Để trống `document_issuer` | |
+| 31/12/2026 | 4.2 | Có lưu mức tiếng Anh của xế (tốt, cơ bản) như bản mẫu không? Có thì phải thêm cột | Chỉ lưu biết tiếng gì, không lưu mức | |
+| 31/12/2026 | 5.1 | Ngân sách AI mỗi tháng là bao nhiêu? | Chưa đặt con số | |
+| 31/12/2026 | 5.5 | Video `hero.mp4` trong bản mẫu do ai quay, có được dùng không? | Dùng để thử nội bộ, vẫn ghi `unknown` | 31/12/2026: dùng để thử được. Nguồn video chưa rõ, chốt trước khi mở cho khách |
+| 31/12/2026 | 5.5 | Một số ảnh mẫu chụp ở Mai Châu, Ba Bể. Ai cung cấp ảnh Hà Giang thật? Phải có trước khi mở cho khách | Dùng ảnh mẫu trên máy dev, không mang sang bản thật | 31/12/2026: dùng ảnh mẫu để thử được. Người cung cấp ảnh thật chốt sau |
+| 31/12/2026 | 5.5b | Ảnh giấy phép CC BY, CC BY-SA phải hiện người chụp, giấy phép, nguồn; BA lại xếp cột `note` của `media_credit` là "Nội bộ". Có cho hiện với khách không? | Chưa làm, dữ liệu đã lưu đủ | |

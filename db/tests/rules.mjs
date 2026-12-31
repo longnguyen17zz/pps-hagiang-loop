@@ -1,10 +1,10 @@
 // Kiểm tra 92 tình huống dữ liệu trên PostgreSQL + PostGIS chạy trong bộ nhớ, không cần Docker.
-// Chạy: cd db && npm install && npm test
+// Chạy: `pnpm install` một lần ở gốc, rồi `cd db && npm test`.
 import { PGlite } from '@electric-sql/pglite';
 import { postgis } from '@electric-sql/pglite-postgis';
 import fs from 'node:fs';
 
-const at = (p) => new URL(p, import.meta.url);
+const at = (/** @type {string} */ p) => new URL(p, import.meta.url);
 const db = await PGlite.create({ extensions: { postgis } });
 const files = fs.readdirSync(at('../migrations/')).filter((f) => f.endsWith('.sql')).sort();
 for (const f of files) await db.exec(fs.readFileSync(at('../migrations/' + f), 'utf8'));
@@ -12,10 +12,10 @@ for (const f of files) await db.exec(fs.readFileSync(at('../migrations/' + f), '
 const { seed, mustFail, mustPass } = JSON.parse(fs.readFileSync(at('./cases.json'), 'utf8'));
 await db.exec(seed);
 
-const run = async (sql) => {
+const run = async (/** @type {string} */ sql) => {
   await db.exec('BEGIN');
   try { await db.exec(sql); return null; }
-  catch (e) { return e.message; }
+  catch (e) { return e instanceof Error ? e.message : String(e); }
   finally { await db.exec('ROLLBACK'); }
 };
 // Chỉ tính là chặn đúng khi lỗi đến từ ràng buộc, không phải từ câu lệnh viết sai.
