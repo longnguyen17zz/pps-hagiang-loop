@@ -49,6 +49,10 @@ describe('mọi lỗi cùng một dạng', () => {
     expect(JSON.stringify(api.logs)).not.toContain('bi-mat"');
   });
 
+  it('chữ có ký tự NUL, PostgreSQL không nhận: là lỗi của người gửi, không phải lỗi máy chủ', async () => {
+    expect(await failure('/v1/provinces/%00/places')).toMatchObject({ status: 400, code: 'INVALID_INPUT' });
+  });
+
   it('dữ liệu sai thì chỉ ra tên ô và luật, không chép lại giá trị', async () => {
     const error = await failure('/v1/provinces/HG/places?limit=101&language=fr');
     expect(error).toMatchObject({ status: 400, code: 'INVALID_INPUT' });

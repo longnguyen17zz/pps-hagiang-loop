@@ -3,6 +3,25 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+const clockRules = [
+  ...[
+    "NewExpression[callee.name='Date'][arguments.length=0]",
+    "CallExpression[callee.name='Date']",
+    "MemberExpression[object.name='Date'][property.name='now']",
+    "MemberExpression[object.name='Date'][property.value='now']",
+    "VariableDeclarator[init.name='Date']",
+    "MemberExpression[object.name=/^(globalThis|global)$/][property.name='Date']",
+    "MemberExpression[object.name=/^(globalThis|global)$/][property.value='Date']",
+  ].map((selector) => ({ selector, message: 'Không hỏi giờ trực tiếp, dùng Clock tiêm vào: clock.now().' })),
+  ...[
+    // Trong sql`...` và sql<Kiểu>`...`.
+    ...['tag.name', 'tag.expression.name'].map((tag) => `TaggedTemplateExpression[${tag}="sql"] TemplateElement[value.raw=`
+      + String.raw`/\b((now|(statement|transaction|clock)_timestamp|timeofday)\s*\(|current_(date|time|timestamp)\b|localtime)|'(now|today|tomorrow|yesterday)'/i]`),
+    // db.fn('now'), eb.val('now'), sql.lit('today'): PostgreSQL đổi chữ 'now', 'today' thành giờ của nó.
+    String.raw`:not(MemberExpression) > Literal[value=/^(pg_catalog\.)?(now|today|tomorrow|yesterday|(statement|transaction|clock)_timestamp|timeofday|current_(date|time|timestamp)|localtime(stamp)?)$/i]`,
+  ].map((selector) => ({ selector, message: 'Giờ của PostgreSQL không đi theo Clock. Truyền vào: ${clock.now()}.' })),
+];
+
 export default defineConfig(
   globalIgnores([
     '**/dist/**', '**/.next/**', '**/.expo/**', '**/coverage/**',
@@ -22,22 +41,22 @@ export default defineConfig(
     },
   },
   {
-    // Giờ chỉ lấy từ Clock để kiểm thử tua được. Có kiểm thử cho luật này: apps/api/test/clock-lint.test.ts.
+    // Giờ chỉ lấy từ Clock để kiểm thử tua được. Có kiểm thử cho các luật ở hai khối này: apps/api/test/lint.test.ts.
     files: ['apps/api/**/*.ts'],
     ignores: ['apps/api/src/clock.ts'],
+    rules: { 'no-restricted-syntax': ['error', ...clockRules] },
+  },
+  {
+    // Những lối đi vòng qua cổng kiểm quyền (access/access.ts, database.ts). Chỗ được phép thì tắt luật ngay tại dòng đó, kèm lý do.
+    files: ['apps/api/src/**/*.ts'],
+    ignores: ['apps/api/src/clock.ts'],
     rules: {
-      'no-restricted-syntax': ['error',
-        ...[
-          "NewExpression[callee.name='Date'][arguments.length=0]",
-          "CallExpression[callee.name='Date']",
-          "MemberExpression[object.name='Date'][property.name='now']",
-          "MemberExpression[object.name='Date'][property.value='now']",
-        ].map((selector) => ({ selector, message: 'Không hỏi giờ trực tiếp, dùng Clock tiêm vào: clock.now().' })),
-        {
-          selector: 'TaggedTemplateExpression[tag.name="sql"] TemplateElement[value.raw=/\\b(now\\s*\\(|current_(date|time|timestamp)\\b|localtime|clock_timestamp)/i], '
-            + 'TaggedTemplateExpression[tag.expression.name="sql"] TemplateElement[value.raw=/\\b(now\\s*\\(|current_(date|time|timestamp)\\b|localtime|clock_timestamp)/i]',
-          message: 'Giờ của PostgreSQL không đi theo Clock. Truyền vào: ${clock.now()}.',
-        }],
+      'no-restricted-syntax': ['error', ...clockRules,
+        { selector: "ImportSpecifier[imported.name='createDb'], NewExpression[callee.name='Kysely']", message: 'Chỉ database.ts mở cơ sở dữ liệu. Nơi khác tiêm Database.' },
+        { selector: "MemberExpression[property.name='withoutPlugins']", message: 'Không bỏ plugin của Kysely ở ngoài database.ts, access.ts.' },
+        { selector: "MemberExpression[object.name='requestContext'][property.name=/^(run|exit|enterWith)$/]", message: 'Đổi requestContext là mở được cổng kiểm quyền. Cần dữ liệu thì dùng access.withRecord().' },
+        { selector: "MemberExpression[object.name='sql'][property.name='raw']", message: 'sql.raw không kiểm được giờ của PostgreSQL và dễ bị chèn lệnh. Dùng sql`...`, sql.ref, sql.table.' },
+      ],
     },
   },
 );

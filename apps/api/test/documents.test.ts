@@ -88,6 +88,21 @@ describe('phạm vi tỉnh và người', () => {
     expect(await make.accessLog(documentId)).toEqual([]);
   });
 
+  it.each(['owner', 'helper'])('nhân viên là %s của đối tác thì không được dùng quyền nhân viên để mở hồ sơ đó, đối tác khác thì vẫn mở được', async (member_role) => {
+    await api.db.insertInto('partner_member').values({ partner_id: partnerId, account_id: office.accountId, member_role, added_at: api.clock.now() }).execute();
+    await expect(open(office.token, 'review_partner')).rejects.toMatchObject({ code: 'STAFF_CONFLICT', status: 403 });
+    expect(await make.accessLog(documentId)).toEqual([]);
+    const other = await make.document({ partnerId: await make.partner(hg) }, NUMBER);
+    await expect(open(office.token, 'review_partner', other)).resolves.toMatchObject({ number: NUMBER });
+  });
+
+  it('chủ dự án là người phụ giúp của đối tác, không có hồ sơ nhân viên: cũng không được', async () => {
+    const boss = await make.person({ role: 'owner' });
+    await expect(open(boss.token, 'periodic_check')).resolves.toBeDefined();
+    await api.db.insertInto('partner_member').values({ partner_id: partnerId, account_id: boss.accountId, member_role: 'helper', added_at: api.clock.now() }).execute();
+    await expect(open(boss.token, 'periodic_check')).rejects.toMatchObject({ code: 'STAFF_CONFLICT' });
+  });
+
   it('chủ hồ sơ xem giấy của mình không cần lý do, không ghi nhật ký; người phụ giúp và đối tác khác thì không', async () => {
     const [owner, helper, stranger] = await Promise.all([1, 2, 3].map(() => make.person({ role: 'partner' })));
     await api.db.insertInto('partner_member').values([
@@ -150,6 +165,39 @@ describe('phiên đăng nhập', () => {
     await expect(opened()).resolves.toBeDefined();
     await api.db.updateTable('account_role').set({ revoked_at: api.clock.now() }).where('id', '=', office.roleId).execute();
     await expect(opened()).rejects.toMatchObject({ code: 'FORBIDDEN' });
+  });
+});
+
+describe('nhân viên đã nghỉ', () => {
+  const grantsOf = async (token: string, permission: string) => (await api.app.get(ActorService).find(`Bearer ${token}`, permission))?.grants.map(({ role }) => role);
+  const end = (staffId: string | null) => api.db.updateTable('staff').set({ status: 'ended' }).where('id', '=', staffId).execute();
+
+  it.each([['office', 'document.view'], ['admin', 'staff.view'], ['owner', 'document.view'], ['privacy', 'document.view']])(
+    'mất vai trò %s ngay, dù chưa thu hồi', async (role, permission) => {
+      const someone = await make.person({ role, staff: true, provinceId: role === 'office' ? hg : null });
+      expect(await grantsOf(someone.token, permission)).toEqual([role]);
+      await end(someone.staffId);
+      expect(await grantsOf(someone.token, permission)).toEqual([]);
+    });
+
+  it('vẫn là khách, là đối tác như người khác', async () => {
+    for (const [role, permission] of [['customer', 'customer_profile.view'], ['partner', 'document.view']] as const) {
+      const someone = await make.person({ role, staff: true });
+      await end(someone.staffId);
+      expect(await grantsOf(someone.token, permission)).toEqual([role]);
+    }
+  });
+
+  it('không có hồ sơ nhân viên thì giữ như cũ: chủ dự án, quản trị có quyền, văn phòng thì không', async () => {
+    const [boss, admin, clerk] = [await make.person({ role: 'owner' }), await make.person({ role: 'admin' }), await make.person({ role: 'office', provinceId: hg, staff: false })];
+    expect(await grantsOf(boss.token, 'document.view')).toEqual(['owner']);
+    expect(await grantsOf(admin.token, 'staff.view')).toEqual(['admin']);
+    expect(await grantsOf(clerk.token, 'document.view')).toEqual([]);
+  });
+
+  it('người nhà đã khai vẫn được nhận ra sau khi nghỉ', async () => {
+    await end(office.staffId);
+    expect(await api.app.get(ActorService).find(`Bearer ${office.token}`, 'document.view')).toMatchObject({ staffId: office.staffId });
   });
 });
 

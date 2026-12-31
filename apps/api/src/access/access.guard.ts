@@ -54,10 +54,10 @@ export class AccessGuard implements CanActivate {
 
     const resource = resourceOf(declared);
     request.access = new Access(actor, resource, RESOURCE_RULES[resource], this.db, this.journal);
-    // Từ đây mọi truy vấn bị chặn cho tới khi vào withRecord.
+    // Từ đây chỉ truy vấn được bằng `trx` mà withRecord trao.
     const store = requestContext.getStore();
     if (!store) throw new Error('Thiếu requestContext, xem app.ts');
-    store.access = 'unchecked';
+    store.trxOnly = true;
     return true;
   }
 }

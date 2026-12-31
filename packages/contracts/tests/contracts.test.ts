@@ -1,3 +1,5 @@
+import { createServer, type ServerResponse } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { api, createClient, dateOnly, dateTime, ERROR_STATUS, money, type InputOf, type RequestOf } from '../src/index.ts';
 
@@ -55,7 +57,7 @@ describe('hàm gọi API', () => {
     const fetch = stub(() => Response.json({ items: [], nextCursor: null }));
     await client.listPlaces({ params: { provinceCode: 'H/G?' }, query: { cursor: undefined, limit: 5 } });
     expect(fetch).toHaveBeenCalledWith('https://api.example.com/v1/provinces/H%2FG%3F/places?limit=5', {
-      method: 'GET', headers: { accept: 'application/json', authorization: 'Bearer phien' },
+      method: 'GET', headers: { accept: 'application/json', authorization: 'Bearer phien' }, signal: expect.any(AbortSignal) as AbortSignal,
     });
   });
 
@@ -66,10 +68,85 @@ describe('hàm gọi API', () => {
     await expect(client.health()).rejects.toMatchObject({ code: 'UNKNOWN', status: 409 });
   });
 
-  it('nơi gọi tự hủy thì nhận đúng lỗi hủy, không phải NETWORK', async () => {
-    vi.stubGlobal('fetch', (_url: string, { signal }: RequestInit) => Promise.reject(signal!.reason as Error));
-    const controller = new AbortController();
-    controller.abort();
-    await expect(client.health({}, { signal: controller.signal })).rejects.toMatchObject({ name: 'AbortError' });
+  it('hủy từ trước thì không gửi gì đi', async () => {
+    const fetch = stub(() => Response.json({}));
+    await expect(client.health({}, { signal: AbortSignal.abort() })).rejects.toMatchObject({ name: 'AbortError' });
+    expect(fetch).not.toHaveBeenCalled();
   });
+
+  it('có sẵn giới hạn 15 giây, kể cả khi fetch không chịu dừng', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.stubGlobal('fetch', () => new Promise(() => {}));
+      const failed = vi.fn();
+      const call = client.health().catch(failed);
+      await vi.advanceTimersByTimeAsync(14_999);
+      expect(failed).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1);
+      await call;
+      expect(failed).toHaveBeenCalledWith(expect.objectContaining({ name: 'ApiError', code: 'NETWORK', status: 0 }));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('xong thì dọn hẹn giờ và tai nghe, dù thành công, lỗi hay bị hủy', async () => {
+    vi.useFakeTimers();
+    try {
+      const { signal } = new AbortController();
+      const [add, remove] = [vi.spyOn(signal, 'addEventListener'), vi.spyOn(signal, 'removeEventListener')];
+      stub(() => Response.json({}));
+      await client.health({}, { signal });
+      stub(() => new Response('', { status: 502 }));
+      await client.health({}, { signal }).catch(() => {});
+      expect(add).toHaveBeenCalledTimes(2);
+      expect(remove.mock.calls).toEqual(add.mock.calls);
+      expect(vi.getTimerCount()).toBe(0);
+
+      const controller = new AbortController();
+      vi.stubGlobal('fetch', () => new Promise(() => {}));
+      const call = client.health({}, { signal: controller.signal });
+      controller.abort();
+      await expect(call).rejects.toMatchObject({ name: 'AbortError' });
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('mạng hỏng, với máy chủ HTTP thật', () => {
+  /** `closed`: máy chủ thấy kết nối đã đóng, tức là yêu cầu được dừng thật chứ không chỉ bị bỏ quên. */
+  async function withServer(answer: (response: ServerResponse) => void, run: (client: ReturnType<typeof createClient>, closed: Promise<void>) => Promise<void>) {
+    let close = () => {};
+    const closed = new Promise<void>((resolve) => { close = resolve; });
+    const server = createServer((_request, response) => { response.on('close', close); answer(response); });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      await run(createClient({ baseUrl: `http://127.0.0.1:${(server.address() as AddressInfo).port}` }), closed);
+    } finally {
+      server.closeAllConnections();
+      server.close();
+    }
+  }
+  const half = (response: ServerResponse) => response.writeHead(200, { 'content-type': 'application/json', 'content-length': 100 }).write('{"status":');
+
+  it.each([['không trả lời', () => {}], ['đứng lại giữa lúc gửi nội dung', half]])('máy chủ %s: hết giờ là NETWORK và dừng yêu cầu', (_name, answer) =>
+    withServer(answer, async (client, closed) => {
+      await expect(client.health({}, { timeoutMs: 200 })).rejects.toMatchObject({ name: 'ApiError', code: 'NETWORK', status: 0 });
+      await closed;
+    }));
+
+  it('đứt giữa lúc nhận nội dung là NETWORK, không phải UNKNOWN 200', () =>
+    withServer((response) => { half(response); setTimeout(() => response.destroy(), 50); }, async (client) => {
+      await expect(client.health()).rejects.toMatchObject({ code: 'NETWORK', status: 0 });
+    }));
+
+  it.each([['chưa có trả lời', () => {}], ['đang nhận nội dung', half]])('nơi gọi hủy lúc %s: AbortError và dừng yêu cầu', (_name, answer) =>
+    withServer(answer, async (client, closed) => {
+      const controller = new AbortController();
+      setTimeout(() => controller.abort('đổi màn hình'), 100);
+      await expect(client.health({}, { signal: controller.signal })).rejects.toMatchObject({ name: 'AbortError' });
+      await closed;
+    }));
 });

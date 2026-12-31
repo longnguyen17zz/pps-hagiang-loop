@@ -100,5 +100,17 @@ describe('lưu file', () => {
   it('không ghi đè file đã có', async () => {
     const { storageKey } = await files.save(jpeg);
     await expect(new DiskStorage(folder).write(storageKey, jpeg)).rejects.toMatchObject({ code: 'EEXIST' });
+    expect((await files.open(storageKey)).bytes).toEqual(jpeg);
+  });
+
+  it('ghi dở rồi hỏng thì không để lại file cụt', async () => {
+    // Đưa từng mẩu, mẩu thứ hai hỏng: file đã được tạo và đã có vài byte.
+    async function* broken() {
+      yield jpeg;
+      await expect(readFile(join(folder, 'thu/do-dang'))).resolves.toHaveLength(jpeg.length);
+      throw new Error('đầy đĩa');
+    }
+    await expect(new DiskStorage(folder).write('thu/do-dang', broken() as unknown as Buffer)).rejects.toThrow('đầy đĩa');
+    await expect(readFile(join(folder, 'thu/do-dang'))).rejects.toMatchObject({ code: 'ENOENT' });
   });
 });

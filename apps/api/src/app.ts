@@ -65,7 +65,9 @@ function trackRequest(logger: AppLogger) {
     const startedAt = performance.now();
     response.setHeader('x-request-id', requestId);
     response.setHeader('cache-control', 'no-store');
+    // eslint-disable-next-line no-restricted-syntax -- nơi mở đầu mỗi yêu cầu
     requestContext.run({ requestId }, () => {
+      // eslint-disable-next-line no-restricted-syntax -- chỉ để dòng nhật ký có mã yêu cầu
       response.on('close', () => requestContext.run({ requestId }, () => {
         const { route } = request as { route?: { path?: string } };
         logger.log('Yêu cầu', {

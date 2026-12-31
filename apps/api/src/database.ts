@@ -1,5 +1,6 @@
+// eslint-disable-next-line no-restricted-syntax -- nơi duy nhất mở cơ sở dữ liệu
 import { createDb, type DB } from '@rider-trip/db';
-import { Kysely, type KyselyPlugin, type PluginTransformQueryArgs, type PluginTransformResultArgs } from 'kysely';
+import { Kysely } from 'kysely';
 import type { Config } from './config.ts';
 import type { AppLogger } from './logger.ts';
 import { requestContext } from './request-context.ts';
@@ -7,19 +8,16 @@ import { requestContext } from './request-context.ts';
 /** Tiêm bằng tên lớp này. Là chính `Kysely<DB>` do `createDb` tạo. */
 export abstract class Database extends Kysely<DB> {}
 
-/** Service quên gọi `access.withRecord` thì câu truy vấn đầu tiên báo lỗi, không đọc hay ghi được gì. */
-class AccessGate implements KyselyPlugin {
-  transformQuery({ node }: PluginTransformQueryArgs) {
-    if (requestContext.getStore()?.access === 'unchecked') {
-      throw new Error('API này cần quyền nhưng service truy vấn trước khi kiểm quyền trên bản ghi. Dùng access.withRecord().');
-    }
-    return node;
-  }
-  transformResult({ result }: PluginTransformResultArgs) {
-    return Promise.resolve(result);
+/**
+ * Chặn ở chỗ mượn kết nối: câu lệnh chạy bằng `trx` dùng lại kết nối của giao dịch nên không qua đây, mọi câu lệnh khác đều phải qua.
+ * Vì vậy service quên `withRecord`, ghi bằng `this.db` ở trong hay ở cạnh `withRecord`, hoặc chạy tiếp sau khi nó xong, đều bị chặn.
+ */
+function trxOnlyGate(): void {
+  if (requestContext.getStore()?.trxOnly) {
+    throw new Error('Chỗ này chỉ được truy vấn bằng `trx`: trong API cần quyền là trx của access.withRecord(), trong Deadline.handle là trx được truyền vào.');
   }
 }
 
 export function openDatabase({ DATABASE_URL }: Pick<Config, 'DATABASE_URL'>, logger: AppLogger): Database {
-  return createDb({ connectionString: DATABASE_URL }, (message) => logger.warn(message)).withPlugin(new AccessGate());
+  return createDb({ connectionString: DATABASE_URL }, (message) => logger.warn(message), trxOnlyGate);
 }

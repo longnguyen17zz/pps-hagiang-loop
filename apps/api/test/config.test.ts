@@ -31,6 +31,9 @@ it.each([
   ['REDIS_URL', 'http://:sieu-bi-mat@redis'],
   ['HASH_KEY', Buffer.from('sieu-bi-mat').toString('base64')],
   ['HASH_KEY', 'sieu-bi-mat!!'],
+  ['HASH_KEY', Buffer.alloc(32).toString('base64')],
+  ['HASH_KEY', Buffer.alloc(32, 'a').toString('base64')],
+  ['ENCRYPTION_KEYS', `k1:${key()},k2:${Buffer.alloc(32).toString('base64')}`],
   ['ENCRYPTION_KEYS', 'sieu-bi-mat'],
   ['ENCRYPTION_KEYS', 'k1:sieu-bi-mat'],
   ['ENCRYPTION_KEYS', `k1:${key()},k1:${key()}`],
@@ -56,5 +59,9 @@ it('production: cấu hình thật thì chạy; còn khóa thử, mật khẩu d
   expect(refused({ ENCRYPTION_KEYS: `k2:${key()},${exampleEnv.ENCRYPTION_KEYS}` })).toContain('ENCRYPTION_KEYS: đang là khóa thử');
   expect(refused({ HASH_KEY: exampleEnv.HASH_KEY })).toContain('HASH_KEY: đang là khóa thử');
   expect(refused({ DATABASE_URL: exampleEnv.DATABASE_URL })).toContain('DATABASE_URL: đang dùng mật khẩu của máy dev');
+  for (const url of ['postgres://api:rider%5Fdev@db/x', 'postgres://api@db/x?password=rider_dev', 'postgres://api:mat-khau-that@db/x?password=rider%5Fdev', 'postgres://api:%72ider_dev@db/x?sslmode=require']) {
+    expect(refused({ DATABASE_URL: url }), url).toContain('DATABASE_URL: đang dùng mật khẩu của máy dev');
+  }
+  expect(readConfig({ ...production(), DATABASE_URL: 'postgres://api:that%5F100%@db/x?sslmode=require' }).NODE_ENV).toBe('production');
   expect(refused({ CORS_ORIGINS: 'http://ridertrip.example.com' })).toContain('CORS_ORIGINS');
 });

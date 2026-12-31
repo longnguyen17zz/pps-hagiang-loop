@@ -1,5 +1,5 @@
 import { Kysely, PostgresDialect } from 'kysely';
-import { Pool, type ClientBase, type PoolConfig } from 'pg';
+import { Pool, type ClientBase, type PoolClient, type PoolConfig } from 'pg';
 import type { DB } from './schema.ts';
 import { customTypes } from './types.ts';
 
@@ -8,8 +8,13 @@ export type * from './schema.ts';
 /**
  * Mỗi tiến trình gọi một lần rồi dùng chung, tắt bằng `db.destroy()`.
  * `warn` nhận thông báo mất kết nối, chỉ gồm mã và thông điệp: đối tượng lỗi, client có thể kèm thông tin đăng nhập.
+ * `beforeConnect` chạy ngay trước mỗi lần mượn kết nối, tức là trước mọi truy vấn không nằm trong một giao dịch đang mở. Ném lỗi ở đó là chặn được truy vấn.
  */
-export function createDb(config: PoolConfig, warn = (message: string) => console.error(message)): Kysely<DB> {
+export function createDb(
+  config: PoolConfig,
+  warn = (message: string) => console.error(message),
+  beforeConnect?: () => void,
+): Kysely<DB> {
   const pool = new Pool({
     connectionTimeoutMillis: 5_000,
     // PostgreSQL tự hủy lệnh chạy quá lâu, kết nối vẫn dùng tiếp được.
@@ -33,6 +38,13 @@ export function createDb(config: PoolConfig, warn = (message: string) => console
   pool.on('error', (error: Error & { code?: string }) => {
     warn(`Mất kết nối PostgreSQL: ${error.code ?? 'không có mã'} ${error.message}`);
   });
+  if (beforeConnect) {
+    const connect = pool.connect.bind(pool) as () => Promise<PoolClient>;
+    pool.connect = (() => {
+      beforeConnect();
+      return connect();
+    }) as typeof pool.connect;
+  }
   return new Kysely<DB>({ dialect: new PostgresDialect({ pool }) });
 }
 

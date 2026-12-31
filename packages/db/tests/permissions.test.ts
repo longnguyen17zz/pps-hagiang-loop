@@ -138,7 +138,8 @@ it('mức nhạy cảm: chỉ nhóm công khai mới mở cho mọi khách', asy
   expect([...new Set(openToAll.map(({ resource }) => resource))].sort()).toEqual(byLevel('public'));
 });
 
-it('TC-17, TC-36, BR-20: văn phòng không có quyền đồng ý thẻ, giữ phòng, nhận cọc, đổi tài khoản nhận cọc', () => {
+// TC-36 còn phần nhắc việc sau 3 giờ, làm và thử ở việc gửi thẻ.
+it('BR-20: bảng quyền chỉ cho đối tác đồng ý thẻ, xác nhận cọc, đổi tài khoản nhận cọc; văn phòng không có', () => {
   const office = grants.filter(({ role }) => role === 'office');
   const has = (code: string) => grants.filter((grant) => grant.code === code).map(({ role }) => role);
   // Bốn việc này chỉ đối tác làm được, không riêng gì văn phòng.

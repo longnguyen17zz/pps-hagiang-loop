@@ -28,6 +28,26 @@ it('che theo tên trường ở mọi cấp, kể cả viết kiểu camelCase, 
   });
 });
 
+it('che cả tên viết tắt và tên tiếng Việt hay gặp, không che nhầm tên chỉ chứa mấy chữ đó', () => {
+  const secret = ['cccd', 'soCccd', 'soCCCD', 'so_cccd', 'cccd2', 'cmnd', 'stk', 'stkNhanCoc', 'sdt', 'sdt_khach', 'iban', 'IBANCode', 'dob', 'customerDob', 'gps', 'GPSPoint',
+    'position', 'lastPosition', 'point', 'startPoint', 'account_no', 'accountNo', 'accountno', 'idCard', 'id_card_front', 'idcard', 'startLat', 'passport'];
+  const shown = ['lastKnown', 'endpoint', 'appointment', 'errorCode', 'accountId', 'accountNote', 'status', 'geography', 'pinned', 'route', 'provinceId'];
+  const masked = mask(Object.fromEntries([...secret, ...shown].map((name) => [name, 'x']))) as Record<string, unknown>;
+  expect(secret.filter((name) => masked[name] !== HIDDEN)).toEqual([]);
+  expect(shown.filter((name) => masked[name] !== 'x')).toEqual([]);
+});
+
+it('lỗi JSON.parse không chép nội dung; địa chỉ có mật khẩu chứa @, hoặc nằm sau dấu ?, đều bị che', () => {
+  let broken: unknown;
+  try { JSON.parse('cccd 001099'); } catch (error) { broken = error; }
+  expect((broken as Error).message).toContain('cccd');
+  const text = JSON.stringify(mask({ error: broken, wrapped: new Error('bọc ngoài', { cause: broken }) }));
+  expect(text).not.toContain('cccd');
+  expect(text).toContain('SyntaxError');
+  expect(mask('postgres://rider:p@ss:w/o@rd@db:5432/x hỏng')).toBe(`postgres://rider:${HIDDEN}@db:5432/x hỏng`);
+  expect(mask('postgres://rider@db/x?password=bi-mat&sslmode=require')).toBe(`postgres://rider@db/x?password=${HIDDEN}&sslmode=require`);
+});
+
 it('nhật ký máy chủ: token, mật khẩu, dữ liệu trong lỗi PostgreSQL đều bị che', () => {
   const lines: string[] = [];
   const logger = new AppLogger('info', { write: (line) => void lines.push(line) });

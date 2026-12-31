@@ -10,6 +10,9 @@ const WINDOW_MS = 60_000;
 /**
  * Giới hạn số lần gọi mỗi phút theo địa chỉ mạng.
  * Redis hỏng thì CHO QUA, không chặn: thà bỏ giới hạn một lúc còn hơn chặn người đang bấm SOS.
+ * API gửi SOS (việc 7.3) PHẢI được miễn hẳn giới hạn này: nhiều khách chung một địa chỉ mạng (wifi quán, mạng di động),
+ * một người gọi nhiều là cả nhóm bị chặn. Lúc làm API đó, thêm đánh dấu miễn đọc bằng Reflector ở đầu `canActivate`,
+ * kèm kiểm thử vượt giới hạn mà SOS vẫn vào.
  * Đăng nhập (việc 4.1) vì vậy không được dựa vào đây để chống dò mật khẩu, phải dùng account.failed_logins trong PostgreSQL.
  */
 @Injectable()

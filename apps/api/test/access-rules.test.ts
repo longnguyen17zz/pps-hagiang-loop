@@ -43,6 +43,19 @@ describe('luật 2: văn phòng chỉ trong tỉnh được gán, và không dí
     expect(check([grant('office', condition)], { reason: 'complaint', openCase: true, hasConflict: true })).toEqual({ refuse: 'STAFF_CONFLICT' });
   });
 
+  it('vướng thì chặn mọi cách mở của người khác, không chặn hồ sơ của mình và chuyến của mình', () => {
+    const more = { reason: 'complaint', openCase: true, hasConflict: true } as const;
+    for (const condition of ['all', 'open_case', 'province'] as const) expect(check([grant('owner', condition, { provinceId: HG })], more)).toEqual({ refuse: 'STAFF_CONFLICT' });
+    expect(check([grant('partner', 'own')], { ...more, isOwn: true })).toEqual({ log: null });
+    // related_trip chưa có luật nên chưa mở được, nhưng lý do không phải là vướng người nhà.
+    expect(check([grant('partner', 'related_trip')], more)).toEqual({ refuse: 'NOT_FOUND' });
+  });
+
+  it('khách, đối tác xem thứ ai cũng xem được thì không vướng, nhưng quyền nội bộ của cùng người đó vẫn vướng', () => {
+    for (const role of ['customer', 'partner']) expect(check([grant(role, 'all')], { hasConflict: true })).toEqual({ log: null });
+    for (const role of ['office', 'admin', 'owner', 'privacy']) expect(check([grant(role, 'all')], { hasConflict: true })).toEqual({ refuse: 'STAFF_CONFLICT' });
+  });
+
   it('vai trò toàn hệ thống mà ghi tỉnh thì cũng chỉ trong tỉnh đó', () => {
     expect(check([grant('owner', 'all', { provinceId: 'tinh-khac' })])).toEqual({ refuse: 'NOT_FOUND' });
   });

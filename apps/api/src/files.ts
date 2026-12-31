@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, open, readFile, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { Cipher } from './crypto.ts';
 import { ApiException } from './errors.ts';
@@ -18,7 +18,13 @@ export class DiskStorage implements FileStorage {
   async write(key: string, bytes: Buffer): Promise<void> {
     const path = this.pathOf(key);
     await mkdir(dirname(path), { recursive: true });
-    await writeFile(path, bytes, { flag: 'wx' }); // Không bao giờ ghi đè file đã có.
+    const file = await open(path, 'wx'); // Không bao giờ ghi đè file đã có.
+    try {
+      await file.writeFile(bytes).finally(() => file.close());
+    } catch (error) {
+      await rm(path, { force: true }); // Đầy đĩa giữa chừng: không để lại file cụt.
+      throw error;
+    }
   }
 
   read(key: string): Promise<Buffer> {

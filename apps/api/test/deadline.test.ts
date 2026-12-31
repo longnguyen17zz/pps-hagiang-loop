@@ -75,11 +75,19 @@ describe('đúng giờ, theo Clock', () => {
     expect(await read(id)).toEqual({ status: 'expired', handled: 1, handled_at: dueAt });
   });
 
-  it('BullMQ chạy đúng lúc, không chờ lượt quét', async () => {
-    const { id, dueAt } = await send(0.005);
+  it('hẹn BullMQ đúng khoảng cách tới hạn theo Clock; tới lúc đó thì xử lý, không chờ lượt quét', async () => {
+    const { id, dueAt } = await send(60);
     await deadlines.schedule(reply.name, id, dueAt);
-    expect(await read(id)).toMatchObject({ status: 'sent' });
-    api.clock.advance(0.005);
+    const [job] = await queue.getDelayed();
+    expect(job).toMatchObject({ data: { name: reply.name, id }, delay: 60 * 60_000 });
+    api.clock.advance(60);
+    await job!.promote();
+    await until(async () => (await read(id)).status === 'expired');
+  });
+
+  it('BullMQ tự chạy khi hết khoảng chờ', async () => {
+    const { id } = await send(0);
+    await deadlines.schedule(reply.name, id, new Date(api.clock.now().getTime() + 200));
     await until(async () => (await read(id)).status === 'expired');
   });
 
@@ -165,6 +173,99 @@ describe('chạy lại vẫn một kết quả', () => {
   });
 });
 
+describe('xử lý bị treo', () => {
+  const { handle } = reply;
+  const forever = () => new Promise<void>(() => {});
+  const another: Deadline = { ...reply, name: 'thu-loai-khac', pending: sql`status = 'other'` };
+  const sendAnother = async () => {
+    const { id } = await send(0);
+    await sql`UPDATE test_request SET status = 'other' WHERE id = ${id}`.execute(api.db);
+    return id;
+  };
+  beforeAll(() => { deadlines.register(another); });
+  beforeEach(() => { api.logs.length = 0; });
+  afterEach(() => { reply.handle = handle; delete reply.limitMs; });
+
+  it('quá giờ thì hủy, ghi lỗi, làm tiếp hồ sơ sau; lượt sau làm lại hồ sơ treo', async () => {
+    const bad = await send(-10);
+    const good = await send(-5);
+    reply.limitMs = 200;
+    reply.handle = (trx, id, now) => (id === bad.id ? forever() : handle(trx, id, now));
+    await deadlines.sweep();
+    expect(await read(bad.id)).toMatchObject({ status: 'sent', handled: 0 });
+    expect(await read(good.id)).toMatchObject({ status: 'expired', handled: 1 });
+    expect(api.logs).toContainEqual(expect.objectContaining({ level: 'error', id: bad.id, error: expect.objectContaining({ message: 'Xử lý hạn quá 200 ms nên bị hủy' }) as object }));
+    reply.handle = handle;
+    await deadlines.sweep();
+    expect(await read(bad.id)).toMatchObject({ status: 'expired', handled: 1 });
+  });
+
+  it('một loại hạn đang kẹt thì các lượt quét sau vẫn làm loại khác', async () => {
+    let free = () => {};
+    const stuck = await send(0);
+    reply.handle = async (trx, id, now) => {
+      await new Promise<void>((resolve) => { free = resolve; });
+      await handle(trx, id, now);
+    };
+    const [first, sweep] = [await sendAnother(), deadlines.sweep()];
+    await until(async () => (await read(first)).status === 'expired');
+    const second = await sendAnother();
+    void deadlines.sweep();
+    await until(async () => (await read(second)).status === 'expired');
+    expect(await read(stuck.id)).toMatchObject({ status: 'sent' });
+    free();
+    await sweep;
+    expect(await read(stuck.id)).toMatchObject({ status: 'expired', handled: 1 });
+  });
+
+  it('hàm quá giờ vẫn chạy ngầm: ghi muộn bằng trx cũ hay bằng kết nối khác đều không được, hồ sơ chỉ bị xử lý một lần', async () => {
+    const { id } = await send(0);
+    let release = () => {};
+    const late: string[] = [];
+    const attempt = (work: Promise<unknown>) => work.then(() => late.push('ghi được'), (error: unknown) => late.push((error as Error).message));
+    reply.limitMs = 200;
+    reply.handle = async (trx, _id, now) => {
+      await sql`UPDATE test_request SET handled = handled + 10 WHERE id = ${id}`.execute(trx);
+      await new Promise<void>((resolve) => { release = resolve; });
+      await attempt(handle(trx, id, now));
+      await attempt(handle(api.db as unknown as typeof trx, id, now));
+    };
+    await deadlines.sweep(); // Quá giờ. Phần ghi dở đã bị hủy, dòng đã nhả khóa.
+    expect(await read(id)).toMatchObject({ status: 'sent', handled: 0 });
+    reply.handle = handle;
+    await deadlines.sweep();
+    release();
+    await until(() => late.length === 2);
+    expect(late).toEqual([expect.stringMatching(/rolled back/), expect.stringMatching(/chỉ được truy vấn bằng `trx`/)]);
+    expect(await read(id)).toMatchObject({ status: 'expired', handled: 1 });
+  });
+
+  it('kẹt ở việc do BullMQ gọi: việc kế tiếp trong hàng đợi vẫn chạy', async () => {
+    const bad = await send(0);
+    const good = await send(0);
+    reply.limitMs = 200;
+    reply.handle = (trx, id, now) => (id === bad.id ? forever() : handle(trx, id, now));
+    await deadlines.schedule(reply.name, bad.id, bad.dueAt);
+    await deadlines.schedule(reply.name, good.id, good.dueAt);
+    await until(async () => (await read(good.id)).status === 'expired');
+    expect(await read(bad.id)).toMatchObject({ status: 'sent', handled: 0 });
+  });
+
+  it('tắt API lúc đang kẹt: chờ hồ sơ đang làm tới hết giới hạn giờ rồi tắt, không làm thêm hồ sơ nào', async () => {
+    const other = await startApp();
+    other.clock.advance((api.clock.now().getTime() - other.clock.now().getTime()) / 60_000);
+    let calls = 0;
+    other.app.get(DeadlineService).register({ ...reply, limitMs: 300, handle: () => { calls++; return forever(); } });
+    for (let i = 0; i < 3; i++) await send(0);
+    void other.app.get(DeadlineService).sweep();
+    await until(() => calls === 1);
+    const startedAt = performance.now();
+    await other.close();
+    expect(performance.now() - startedAt).toBeLessThan(5_000);
+    expect(calls).toBe(1);
+  });
+});
+
 describe('mất Redis', () => {
   it('hàng đợi trong Redis bị xóa sạch giữa chừng: hạn vẫn chạy đúng nhờ lượt quét', async () => {
     const { id, dueAt } = await send(30);
@@ -190,9 +291,8 @@ describe('mất Redis', () => {
 
     proxy.restore();
     await until(() => api.app.get(Redis).status === 'ready');
-    const later = await send(0.005);
+    const later = await send(0);
     await deadlines.schedule(reply.name, later.id, later.dueAt);
-    api.clock.advance(0.005);
     await until(async () => (await read(later.id)).status === 'expired');
     expect(await read(later.id)).toMatchObject({ handled: 1 });
   });

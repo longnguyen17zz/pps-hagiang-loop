@@ -7,8 +7,9 @@ const DEV_PASSWORD = 'rider_dev';
 
 const secretKey = z.string().transform((text, ctx) => {
   const key = Buffer.from(text, 'base64');
-  if (key.length === KEY_BYTES && key.toString('base64') === text) return key;
-  ctx.addIssue({ code: 'custom', message: `phải đúng ${KEY_BYTES} byte, viết dạng base64` });
+  if (key.length !== KEY_BYTES || key.toString('base64') !== text) ctx.addIssue({ code: 'custom', message: `phải đúng ${KEY_BYTES} byte, viết dạng base64` });
+  else if (key.every((byte) => byte === key[0])) ctx.addIssue({ code: 'custom', message: 'mọi byte giống nhau, phải tạo ngẫu nhiên' });
+  else return key;
   return z.NEVER;
 });
 
@@ -38,6 +39,14 @@ const schema = z.object({
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error', 'silent']),
 });
 
+/** Mật khẩu `pg` sẽ dùng có thể nằm ở hai chỗ, và có thể viết dạng %xx. */
+function usesDevPassword(databaseUrl: string): boolean {
+  const { password, searchParams } = new URL(databaseUrl);
+  // Mượn cách đọc của URLSearchParams vì nó không báo lỗi khi gặp % viết sai; dấu + ở đây là chính nó.
+  const decoded = new URLSearchParams(`p=${password.replaceAll('+', '%2B')}`).get('p');
+  return [decoded, ...searchParams.getAll('password')].includes(DEV_PASSWORD);
+}
+
 /** Xét sau khi từng biến đã đúng dạng. */
 function crossCheck(config: Config): string[] {
   const problems: string[] = [];
@@ -47,7 +56,7 @@ function crossCheck(config: Config): string[] {
   const isDevKey = (key: Buffer) => key.toString('latin1').startsWith(DEV_KEY_PREFIX);
   if (keys.some(isDevKey)) problems.push('ENCRYPTION_KEYS: đang là khóa thử, không dùng được ở production');
   if (isDevKey(config.HASH_KEY)) problems.push('HASH_KEY: đang là khóa thử, không dùng được ở production');
-  if (new URL(config.DATABASE_URL).password === DEV_PASSWORD) problems.push('DATABASE_URL: đang dùng mật khẩu của máy dev');
+  if (usesDevPassword(config.DATABASE_URL)) problems.push('DATABASE_URL: đang dùng mật khẩu của máy dev');
   if (config.CORS_ORIGINS.some((url) => !url.startsWith('https://'))) problems.push('CORS_ORIGINS: ở production phải là https');
   return problems;
 }

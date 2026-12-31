@@ -11,7 +11,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   REASON_REQUIRED: 'Phải chọn một lý do hợp lệ trước khi mở.',
   UNAUTHENTICATED: 'Cần đăng nhập.',
   FORBIDDEN: 'Không có quyền làm việc này.',
-  STAFF_CONFLICT: 'Nhân viên có người nhà là đối tác này nên không được xử lý hồ sơ.',
+  STAFF_CONFLICT: 'Không được xử lý hồ sơ của chính mình hoặc của người nhà.',
   NOT_FOUND: 'Không tìm thấy.',
   BODY_TOO_LARGE: 'Dữ liệu gửi lên quá lớn.',
   RATE_LIMITED: 'Gọi quá nhiều lần, thử lại sau một phút.',
@@ -39,6 +39,8 @@ export function invalidInput({ issues }: z.ZodError): ApiException {
 
 // 08: đứt kết nối. 53: hết tài nguyên. 57: quá giờ hoặc đang tắt. Còn lại là mã của Node khi không tới được máy chủ.
 const UNAVAILABLE_CODE = /^(08|53|57)|^(ECONNREFUSED|ECONNRESET|ETIMEDOUT|EPIPE|EHOSTUNREACH|ENOTFOUND)$/;
+/** Chữ có ký tự NUL, PostgreSQL không lưu được. */
+const BAD_TEXT_CODE = '22021';
 const UNAVAILABLE_MESSAGE = /^(Query read timeout|timeout exceeded when trying to connect|Connection terminated|Client was closed|Client has encountered a connection error)/;
 
 /**
@@ -54,6 +56,7 @@ export function toApiException(error: unknown): ApiException {
   }
   if (error instanceof Error) {
     const code = (error as { code?: unknown }).code;
+    if (code === BAD_TEXT_CODE) return new ApiException('INVALID_INPUT', { cause: error });
     if ((typeof code === 'string' && UNAVAILABLE_CODE.test(code)) || UNAVAILABLE_MESSAGE.test(error.message)) {
       return new ApiException('UNAVAILABLE', { cause: error });
     }

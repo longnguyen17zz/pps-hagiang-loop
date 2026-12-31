@@ -13,7 +13,7 @@ export type AccessReason = z.infer<typeof accessReason>;
 /** Những gì cần biết về một bản ghi để quyết định ai được mở. */
 export interface RecordFacts {
   provinceId: string;
-  /** Đối tác đứng sau bản ghi, để xét nhân viên có người nhà là đối tác. */
+  /** Đối tác đứng sau bản ghi, để xét người mở có phải người của đối tác hay người nhà không. */
   partnerId: string;
   isOwn: boolean;
 }
@@ -41,15 +41,17 @@ export function decide(
       if (facts.isOwn) return { log: null };
       continue;
     }
-    if (hasConflict) {
+    // related_trip là quyền của chính người trong chuyến (khách, đối tác), không phải việc nội bộ, nên cũng như own: không xét vướng người nhà.
+    // Chưa có loại dữ liệu nào cần, viết luật khi có. Điều kiện lạ thêm vào bảng quyền sau này cũng dừng ở đây.
+    if (condition !== 'province' && condition !== 'open_case' && condition !== 'all') continue;
+    // Từ đây là mở theo tỉnh, theo vụ hoặc mọi hồ sơ: người nội bộ không tự xử lý hồ sơ của mình hay của người nhà.
+    // Khách và đối tác thì không xét: quyền `all` của họ là xem thứ ai cũng xem được, ví dụ trang công khai của chính mình.
+    if (hasConflict && role !== 'customer' && role !== 'partner') {
       refusals.add('STAFF_CONFLICT');
       continue;
     }
-    const mustGiveReason = condition === 'open_case' || (needsReason && (condition === 'province' || condition === 'all'));
-    if (!mustGiveReason) {
-      if (condition === 'all' || condition === 'province') return { log: null };
-      continue; // related_trip: chưa có loại dữ liệu nào cần, viết luật khi có.
-    }
+    const mustGiveReason = condition === 'open_case' || needsReason;
+    if (!mustGiveReason) return { log: null };
     // Từ điển dữ liệu: periodic_check chỉ dành cho chủ dự án.
     if (!reason || (reason === 'periodic_check' && role !== 'owner')) refusals.add('REASON_REQUIRED');
     else if (condition === 'open_case' && !rule.hasOpenCase?.(role, reason)) refusals.add('FORBIDDEN');
@@ -63,8 +65,8 @@ export function decide(
 
 /** Quyền của yêu cầu đang chạy. Lấy bằng `@CurrentAccess()`. */
 export class Access {
-  /** Còn false khi trả lời thì yêu cầu bị chặn (xem endpoint.ts). */
-  checked = false;
+  private opened = 0;
+  private committed = 0;
 
   constructor(
     readonly actor: Actor,
@@ -75,17 +77,30 @@ export class Access {
   ) {}
 
   /**
+   * Còn false khi trả lời thì yêu cầu bị chặn (xem endpoint.ts). Mọi lần đã chạm vào bản ghi đều phải ghi xong:
+   * chỉ một lần hỏng hay còn dở thì có thể service đang cầm dữ liệu mà access_log không có dòng nào.
+   */
+  get checked(): boolean {
+    return this.opened > 0 && this.opened === this.committed;
+  }
+
+  /**
    * Cách duy nhất để API cần quyền chạm vào cơ sở dữ liệu: kiểm quyền trên đúng bản ghi, ghi access_log nếu là
    * dữ liệu phải có lý do, rồi mới chạy `work`. Tất cả trong một giao dịch: hỏng ở đâu thì không ghi và không trả gì.
+   *
+   * CHƯA CÓ, phải thiết kế ở API đầu tiên cần tới, không tự lách bằng cách khác:
+   *  - tạo mới: chưa có bản ghi nào để xét quyền;
+   *  - danh sách: lọc theo tỉnh, theo của mình ngay trong câu truy vấn, và ghi nhật ký cho nhiều bản ghi;
+   *  - access_log.case_id: mở vì vụ nào.
    */
-  withRecord<Result>(
+  async withRecord<Result>(
     recordId: string,
     reason: AccessReason | undefined,
     work: (trx: Transaction<DB>, facts: RecordFacts) => Promise<Result>,
   ): Promise<Result> {
     const context = requestContext.getStore();
     if (!context) throw new Error('Access chỉ dùng trong một yêu cầu HTTP');
-    return requestContext.run({ ...context, access: 'allowed' }, () => this.db.transaction().execute(async (trx) => {
+    const transact = async (trx: Transaction<DB>) => {
       const facts = await this.rule.facts(trx, recordId, this.actor);
       if (!facts) throw new ApiException('NOT_FOUND');
       const decision = decide({
@@ -97,15 +112,25 @@ export class Access {
           account_id: this.actor.accountId, resource: this.resource, record_id: recordId, reason: decision.log,
         });
       }
-      this.checked = true;
+      this.opened++;
       return work(trx, facts);
-    }));
+    };
+    // Cổng chỉ mở cho đúng lúc mượn kết nối của giao dịch này. Bên trong đóng lại ngay, nên `this.db` ở đó vẫn bị chặn.
+    /* eslint-disable no-restricted-syntax -- chính là cổng kiểm quyền */
+    const result = await requestContext.run({ ...context, trxOnly: false }, () =>
+      this.db.transaction().execute((trx) => requestContext.run({ ...context, trxOnly: true }, () => transact(trx))));
+    /* eslint-enable no-restricted-syntax */
+    this.committed++;
+    return result;
   }
 
   private async hasConflict(trx: Transaction<DB>, partnerId: string): Promise<boolean> {
-    if (!this.actor.staffId) return false;
-    const row = await trx.selectFrom('staff_conflict').select('partner_id')
-      .where('staff_id', '=', this.actor.staffId).where('partner_id', '=', partnerId).executeTakeFirst();
+    const { accountId, staffId } = this.actor;
+    // Chính mình là người của đối tác đó, kể cả chỉ là người phụ giúp, hoặc đã khai có người nhà là đối tác đó.
+    const row = await trx.selectFrom('partner_member').select('partner_id')
+      .where('account_id', '=', accountId).where('partner_id', '=', partnerId)
+      .unionAll(trx.selectFrom('staff_conflict').select('partner_id').where('staff_id', '=', staffId).where('partner_id', '=', partnerId))
+      .executeTakeFirst();
     return row !== undefined;
   }
 }

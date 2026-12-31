@@ -16,7 +16,7 @@ function parameters(place: 'path' | 'query', shape: z.ZodObject | undefined) {
 }
 
 function operation(name: string, { summary, params, query, body, response, errors }: Endpoint) {
-  const byStatus = Map.groupBy<number, ErrorCode>([...errors, 'RATE_LIMITED', 'INTERNAL', 'UNAVAILABLE'], (code) => ERROR_STATUS[code]);
+  const byStatus = Map.groupBy<number, ErrorCode>([...errors, ...(body ? ['BODY_TOO_LARGE'] as const : []), 'RATE_LIMITED', 'INTERNAL', 'UNAVAILABLE'], (code) => ERROR_STATUS[code]);
   return {
     operationId: name,
     summary,

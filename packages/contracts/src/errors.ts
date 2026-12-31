@@ -6,7 +6,7 @@ export const ERROR_STATUS = {
   REASON_REQUIRED: 400, // Phải chọn lý do trước khi mở.
   UNAUTHENTICATED: 401, // Chưa đăng nhập hoặc hết phiên.
   FORBIDDEN: 403,
-  STAFF_CONFLICT: 403, // Nhân viên có người nhà là đối tác này.
+  STAFF_CONFLICT: 403, // Hồ sơ của chính nhân viên đó hoặc của người nhà.
   NOT_FOUND: 404, // Gồm cả hồ sơ ngoài phạm vi được xem, để không lộ là có hồ sơ đó.
   BODY_TOO_LARGE: 413,
   RATE_LIMITED: 429,
