@@ -47,6 +47,8 @@ const BEYOND_MATRIX = [
   { source: 'Sổ 31/12/2026', role: 'owner', code: 'listing.hide', condition: 'all' },
   { source: 'Sổ 31/12/2026', role: 'office', code: 'absence_report.view', condition: 'province' },
   { source: 'Sổ 31/12/2026', role: 'admin', code: 'absence_report.view', condition: 'all' },
+  { source: 'Sổ 31/12/2026', role: 'owner', code: 'absence_report.view', condition: 'all' },
+  { source: 'Sổ 31/12/2026', role: 'office', code: 'absence_report.approve', condition: 'province' },
   { source: 'Sổ 31/12/2026', role: 'office', code: 'guest_note.view', condition: 'province' },
   { source: 'Sổ 31/12/2026', role: 'admin', code: 'guest_note.view', condition: 'all' },
   { source: 'BA: BR-31, màn X6, L6', role: 'partner', code: 'absence_report.create', condition: 'own' },

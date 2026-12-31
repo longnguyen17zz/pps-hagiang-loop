@@ -69,7 +69,9 @@ INSERT INTO data_resource (code, name, sensitivity) VALUES
 --       partner, customer_profile: chỉ phần ở mục 10.4. customer, payout_account: chỉ sau khi đối tác đồng ý.
 --       partner, province_config: chỉ giá trần. privacy, log: chỉ access_log.
 --       partner, review.update: chỉ trả lời, một lần. customer và partner, alert.create: chỉ gửi tin báo, không đăng cảnh báo.
---       absence_report.view: giấy khám ở mục 10.7 chỉ văn phòng xem, sổ mới cho quản trị xem báo vắng. Tới khi hỏi lại thì không trả tệp bằng chứng cho admin.
+--       partner, document: chỉ chủ hồ sơ (partner_member.member_role = 'owner'). Người phụ giúp (helper) không xem giấy tờ (Sổ 31/12/2026).
+--       admin, absence_report.view: xem đơn, không mở giấy khám (Sổ 31/12/2026).
+--       owner, absence_report.view: xem đơn. Mục 10.7 ghi giấy khám chỉ văn phòng xem, sổ không nói khác cho chủ dự án, nên cũng chưa trả giấy khám.
 --       partner, absence_report.create: gồm cả gửi bằng chứng sau, trong hạn của BR-31.
 --  5. listing.hide là văn phòng, chủ dự án tạm ẩn hồ sơ đối tác, phải ghi hidden_reason. Ngừng hợp tác là việc khác, vẫn theo complaint.approve.
 --  6. BR-20: office không được có card.create, card.update, card.approve, deposit.create, deposit.approve, payout_account.create, payout_account.update.
@@ -146,11 +148,12 @@ WITH matrix (resource, action, needs_reason, customer, partner, office, admin, o
   ('data_request',      'create',  false, 'own',          'own',          NULL,        NULL,        NULL,        NULL),
   ('data_request',      'update',  false, NULL,           NULL,           NULL,        NULL,        NULL,        'all'),
   ('metric',            'view',    false, NULL,           'own',          'province',  'all',       'all',       NULL),
-  -- Sổ 31/12/2026: văn phòng, quản trị xem báo vắng và ghi chú về khách. Phải chọn lý do: giấy khám phải ghi lượt mở (BA),
+  -- Sổ 31/12/2026: văn phòng, quản trị xem báo vắng và ghi chú về khách; chủ dự án xem báo vắng (BR-32); chỉ văn phòng kết luận báo vắng. Phải chọn lý do: giấy khám phải ghi lượt mở (BA),
   -- ghi chú về khách thì BA không nói, lấy mức chặt hơn.
   -- Phần của đối tác theo BA: báo ốm, gửi bằng chứng (BR-31, màn X6, L6); viết nhận xét khách (mục 19, màn X8, L7).
-  ('absence_report',    'view',    true,  NULL,           'own',          'province',  'all',       NULL,        NULL),
+  ('absence_report',    'view',    true,  NULL,           'own',          'province',  'all',       'all',       NULL),
   ('absence_report',    'create',  false, NULL,           'own',          NULL,        NULL,        NULL,        NULL),
+  ('absence_report',    'approve', true,  NULL,           NULL,           'province',  NULL,        NULL,        NULL),
   ('guest_note',        'view',    true,  NULL,           NULL,           'province',  'all',       NULL,        NULL),
   ('guest_note',        'create',  false, NULL,           'own',          NULL,        NULL,        NULL,        NULL)
 ), added AS (
