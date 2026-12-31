@@ -11,12 +11,14 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc -p tsconfig.json && pnpm -r --if-present typecheck",
     "test": "vitest run && pnpm -r --if-present test",
+    "ui:preview": "pnpm --filter @rider-trip/ui preview",
     "api:openapi": "pnpm --filter @rider-trip/contracts openapi",
     "db:reset": "node infra/scripts/db-reset.mjs",
     "db:test": "pnpm --filter ./db test",
     "db:types": "pnpm --filter @rider-trip/db types"
   },
   "devDependencies": {
+    "@eslint/css": "2.0.1",
     "@eslint/js": "10.0.1",
     "@types/node": "22.20.8",
     "eslint": "10.17.0",

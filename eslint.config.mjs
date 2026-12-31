@@ -1,7 +1,9 @@
+import css from '@eslint/css';
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import ui from './infra/scripts/ui-lint.mjs';
 
 const clockRules = [
   ...[
@@ -22,12 +24,19 @@ const clockRules = [
   ].map((selector) => ({ selector, message: 'Giờ của PostgreSQL không đi theo Clock. Truyền vào: ${clock.now()}.' })),
 ];
 
+// Mọi app và gói có giao diện. App thêm sau tự được kiểm, không cần khai.
+const uiFiles = (/** @type {string} */ extensions) => ({
+  files: [`apps/*/**/*.${extensions}`, `packages/{ui,mobile-ui}/**/*.${extensions}`],
+  ignores: ['apps/api/**', '**/{test,tests}/**', '**/*.test.*'],
+  plugins: { ui },
+});
+
 export default defineConfig(
   globalIgnores([
     '**/dist/**', '**/.next/**', '**/.expo/**', '**/coverage/**',
     'prototype/**', 'brand/**', 'docs/**', '.claude/**',
   ]),
-  js.configs.recommended,
+  { files: ['**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'], extends: [js.configs.recommended] },
   {
     files: ['**/*.{js,mjs,cjs}'],
     languageOptions: { globals: globals.node },
@@ -65,5 +74,25 @@ export default defineConfig(
         { selector: "MemberExpression[object.name='sql'][property.name='raw']", message: 'sql.raw không kiểm được giờ của PostgreSQL và dễ bị chèn lệnh. Dùng sql`...`, sql.ref, sql.table.' },
       ],
     },
+  },
+  {
+    ...uiFiles('{js,jsx,mjs,cjs,ts,tsx}'),
+    rules: { 'ui/no-raw-color': 'error', 'ui/no-raw-text': 'error' },
+  },
+  {
+    // Quy ước file ngôn ngữ: đặt tên `messages.ts`, hoặc để trong thư mục `messages/` (messages/vi.ts, messages/en.ts).
+    // Chỉ những file này được viết chữ hiển thị. Tên khác thì bị luật chữ báo lỗi. Bộ quét chữ cấm BR-22 vẫn đọc các file này.
+    files: ['**/messages.{js,ts,tsx}', '**/messages/**'],
+    rules: { 'ui/no-raw-text': 'off', 'ui/no-raw-color': ['error', { names: false }] },
+  },
+  {
+    files: ['packages/ui/src/tokens/**'],
+    rules: { 'ui/no-raw-color': 'off' },
+  },
+  {
+    ...uiFiles('css'),
+    plugins: { ui, css },
+    language: 'css/css',
+    rules: { 'ui/no-raw-css-color': 'error' },
   },
 );

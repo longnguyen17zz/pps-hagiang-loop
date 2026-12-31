@@ -23,6 +23,8 @@ Mốc: BA bản 3.4, ngày 30/12/2026. Mỗi thay đổi sau mốc này ghi mộ
 | 31/12/2026 | Giá trần xế xe máy ở Hà Giang tạm đặt 750.000đ một ngày, mùa cao điểm 900.000đ. Để trong `price_cap`, không viết cứng trong code | Chủ dự án chốt tạm; chỉnh lại sau khảo sát thực tế |
 | 31/12/2026 | Ảnh và video trong bản mẫu được dùng để dựng và thử màn hình ở bản thử nội bộ, kể cả `hero.mp4` chưa rõ nguồn. Bản mở cho khách vẫn theo luật quyền ảnh trong `AGENTS.md` | Chủ dự án chốt; hiện chỉ chạy thử trên máy, chưa có khách xem |
 | 31/12/2026 | Ba nhánh chính: `develop` để gộp các việc và chạy trên máy, `main` để lên staging, `production` để lên bản thật. Mọi thay đổi đi qua pull request, theo mục "Nhánh và pull request" trong `AGENTS.md`. Áp dụng từ việc 3.3 | Chủ dự án chốt, lấy theo quy tắc của dự án khác; gộp thẳng vào `main` rủi ro |
+| 31/12/2026 | Chữ gợi ý mờ trong ô nhập dùng màu chữ phụ (`muted`) cho dễ đọc, khác bản mẫu ở nền tối | Chủ dự án đồng ý; màu mặc định của trình duyệt trên nền tối khó đọc |
+| 31/12/2026 | Ngày trên bản tiếng Anh ghi tháng bằng chữ: "Thu 14 Jan", thay "Thu 14/01" trong bản mẫu. Bản tiếng Việt giữ "Thứ 5, 14/1" | Chủ dự án chốt; khách Mỹ đọc ngược ngày và tháng, dễ đặt nhầm ngày |
 
 ## Cổng do chủ dự án mở
 

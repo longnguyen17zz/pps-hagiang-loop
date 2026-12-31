@@ -45,6 +45,7 @@ Không cần tạo `.env` nếu dùng cổng có sẵn. Khi cần đổi, chép 
 | Lệnh | Để làm gì |
 |---|---|
 | `pnpm dev` | Mở PostgreSQL, Redis, rồi mở các app nếu có |
+| `pnpm ui:preview` | Tạo trang xem thử nút, thẻ, màu, chữ. Lệnh in ra đường dẫn file, mở bằng trình duyệt |
 | `pnpm lint` | Tìm lỗi trong code |
 | `pnpm typecheck` | Kiểm tra kiểu dữ liệu |
 | `pnpm test` | Chạy mọi kiểm thử, gồm cả 99 tình huống dữ liệu. Cần Docker đang mở. Dùng cơ sở dữ liệu riêng `rider_trip_test`, không đụng dữ liệu dev |
