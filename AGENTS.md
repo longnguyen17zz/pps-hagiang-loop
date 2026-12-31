@@ -83,6 +83,7 @@ Không sửa thư mục của người khác. Cần thay đổi ở đó thì b�
 - Không sửa migration đã gộp. Thay đổi thì thêm file mới `000N_ten.sql`.
 - Chữ trên giao diện nằm trong file ngôn ngữ, không viết thẳng trong màn hình. File đặt tên `messages.ts`, hoặc là file `.ts` trong thư mục `messages/`. Hiện có `vi` và `en`, sau sẽ thêm.
 - Không cố định hai ngôn ngữ: danh sách khai ở `packages/contracts` (`languages`); chữ trong cơ sở dữ liệu mỗi ngôn ngữ một dòng (bảng `..._text`), không thêm cột `_vi`, `_en`; không rẽ nhánh kiểu "không phải `vi` thì là `en`". Thiếu bản dịch thì lấy tiếng Anh, rồi tới tiếng Việt.
+- Chữ cố định trên giao diện: mình dịch, đủ mọi ngôn ngữ đang mở. Nội dung động do người đăng nhập: chỉ làm sẵn ô cho từng ngôn ngữ, không dịch hộ, không bắt nhập đủ.
 
 ## Nhánh và pull request
 

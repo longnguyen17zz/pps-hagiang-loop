@@ -37,7 +37,7 @@ UC-01, UC-02, UC-14, một phần UC-17. Xong thì nộp, duyệt, đặt giá, 
 | | Mã | Việc | Subagent | Ngày | Sau | BR, TC |
 |---|---|---|---|---|---|---|
 | [ ] | 4.0 | Hợp đồng API của giai đoạn | be-nestjs | 18/1 | 3.soát | – |
-| [ ] | 4.0b | Truy vấn, chỉ mục, dữ liệu giả thêm. Tách chữ của món ăn (`dish.name_en`) và cảnh báo đường (`road_alert.body_vi`, `body_en`) thành mỗi ngôn ngữ một dòng | co-so-du-lieu | 18/1 | 4.0 | – |
+| [ ] | 4.0b | Truy vấn, chỉ mục, dữ liệu giả thêm. Tách chữ của món ăn (`dish.name_en`) và cảnh báo đường (`road_alert.body_vi`, `body_en`) thành mỗi ngôn ngữ một dòng; làm giống vậy với giới thiệu của xế, nội quy và đường vào chỗ ở, tên phòng, phụ phí, điểm hỗ trợ | co-so-du-lieu | 18/1 | 4.0 | – |
 | [ ] | 4.0c | Bảng, thẻ trang, hộp thoại, phân trang cho web văn phòng trong `packages/ui`, theo bản mẫu | web-khach | 18/1–20/1 | 3.soát | – |
 | [ ] | 4.1 | Đăng nhập email, Google, Apple; nhân viên đăng nhập hai bước; khóa, vô hiệu hóa, đăng xuất mọi máy | be-nestjs | 18/1–22/1 | 4.0 | TC-21, TC-32 |
 | [ ] | 4.2 | Hồ sơ đối tác gồm cả quán ăn, thông tin cá nhân (`partner_person`), giấy tờ mã hóa, các bước duyệt, nhắc giấy hết hạn | be-nestjs | 21/1–27/1 | 4.1 | TC-20 |
@@ -58,9 +58,10 @@ Người làm mã nào thì làm luôn phần của mã đó. Chi tiết và cá
 |---|---|
 | 4.0 | Khung quyền cho tạo mới, danh sách, bản ghi không thuộc đối tác hay tỉnh, và làm hộ (`access.ts` hiện chỉ mở được một bản ghi có đối tác). Đối tác xem được giá trần tỉnh mình: `decide` đang luôn từ chối vì đối tác không có `province_id`. Tải ảnh lên, trả ảnh về trong hợp đồng. Mã lỗi trùng (409). Hộp thư đi cho email, SMS, thông báo, ghi cùng giao dịch. Hàm tạo UUIDv7. Hàm đổi trạng thái luôn ghi `status_history`. Một chỗ đọc `province_rule`, `price_cap`, `app_setting`. Cách dùng `request_key` |
 | 4.0b | Khóa thêm mã QR, giấy ủy quyền, loại và chủ của tài khoản nhận tiền đã duyệt (hiện vẫn đổi được). Email duy nhất không phân biệt hoa thường. Chặn hai giá cùng ngày bắt đầu, chặn xóa giá. Giá trong khung xem nhận ngày từ ngoài thay cho `current_date`. Khóa `policy_version` đã áp dụng, `advance` đã duyệt. Trần ứng tiền đọc từ `app_setting`. `cases.json` ghi tên ràng buộc mong đợi, bù ca còn thiếu |
-| 4.1 | Cột buộc đổi mật khẩu lần đầu nếu có dùng mật khẩu. `verification_code` cần giờ tạo để hạn chế gửi dồn. Kiểm thử còn thiếu: tài khoản `soft_deleted` không giữ phiên, đếm lượt gọi theo từng địa chỉ mạng |
+| 4.1 | `verification_code` cần giờ tạo để hạn chế gửi dồn. Kiểm thử còn thiếu: tài khoản `soft_deleted` không giữ phiên, đếm lượt gọi theo từng địa chỉ mạng |
 | 4.4 | Luật chữ chặn câu xin quyền viết trong `app.config.ts`: chốt chỗ để câu này. Thử trên điện thoại thật thì máy không tới được `127.0.0.1`: ghi cách nối vào README. Phông chữ dạng TTF. Luật lint cho React hooks |
 | 4.5 | Next.js: tắt việc tự tạo `AGENTS.md` trong app; lệnh `typecheck` phải tự sinh `next-env.d.ts` trước, vì CI chạy typecheck trước build |
+| 4.0, 4.4, 4.5, 5.5 | Nội dung động: hợp đồng và màn nhập có ô cho cả bảy ngôn ngữ, lấy từ một danh sách chung, đánh dấu tiếng nào còn thiếu. Danh sách tiếng nhập được tách khỏi danh sách tiếng đang mở cho khách. Bài viết chỉ bắt buộc Việt và Anh |
 | 5.3 | Chặn hai hội thoại trùng khách, trùng đối tác khi chưa có chuyến |
 | 5.5, 6.4, 7.7, 8.4 | Vẽ và duyệt màn con còn thiếu (BA mục 12.7) trước: Q2 trước 24/2; V1 (giao việc cho người khác) trước 10/3; V4, V6, V7 trước 29/3; V5, Q4, Q5, Q6 trước 8.4. Chưa có việc nào nhận: lịch trực của Q3 (BA ghi lượt 3); chi tiết một chuyến, hồ sơ khách, khóa và mở tài khoản (BA ghi lượt 2) |
 | 7.0 | `request_key` cho `incident`, `deposit`, `deposit_proof`: máy mất sóng tự gửi lại không được tạo hai vụ SOS |

@@ -12,5 +12,5 @@ Làm các việc có mã: $ARGUMENTS
 4. Đánh dấu `[~]`, rồi giao cho đúng subagent. Lời giao gồm: mã việc, mục tiêu, file trong `docs/ba/` cần đọc, thư mục được sửa, mã BR và TC, lệnh kiểm thử phải chạy.
 5. Khi subagent trả về, tự chạy `pnpm lint`, `pnpm typecheck`, `pnpm test`. Không chỉ tin lời báo.
 6. Giao `soat-loi` đọc phần vừa đổi. Lỗi nặng thì trả lại subagent cũ sửa, tối đa 3 vòng, sau đó hỏi chủ dự án.
-7. Đạt thì đánh dấu `[x]` và commit trên nhánh riêng, tên commit có mã việc. Không push.
+7. Đạt thì đánh dấu `[x]` và commit trên nhánh riêng, tên commit có mã việc. Đẩy nhánh đó, mở PR vào `develop` theo mẫu, chờ kiểm tra tự động xanh. Không tự gộp, không đẩy thẳng vào `develop`, `main`, `production`.
 8. Báo chủ dự án bằng tiếng Việt: xong gì, mở xem ở đâu, còn vướng gì, mã việc nên làm tiếp.

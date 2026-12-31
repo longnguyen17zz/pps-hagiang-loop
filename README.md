@@ -165,6 +165,8 @@ Giai đoạn 3 làm từng việc một. Từ giai đoạn 4 mới chạy song s
 
 Pull request của một việc phải có ô "base" là `develop`. Dấu xanh rồi bấm "Squash and merge", sau đó xóa nhánh. Luật đầy đủ ở `AGENTS.md`.
 
+GitHub báo "This branch is out-of-date with the base branch" thì bấm "Update branch", chờ dấu xanh rồi gộp. Báo xung đột thì nhờ Claude Code xử lý.
+
 ## Ba điều dễ hỏng
 
 - **Không cho agent của Antigravity và Claude Code sửa cùng lúc.** Hai bên sẽ ghi đè nhau. Antigravity đọc `AGENTS.md` nên vẫn theo luật chung, nhưng 8 subagent trong `.claude/agents` là của Claude Code.
