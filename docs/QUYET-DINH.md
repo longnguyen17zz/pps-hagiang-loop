@@ -27,6 +27,7 @@ Mốc: BA bản 3.4, ngày 30/12/2026. Mỗi thay đổi sau mốc này ghi mộ
 | 31/12/2026 | Ngày trên bản tiếng Anh ghi tháng bằng chữ: "Thu 14 Jan", thay "Thu 14/01" trong bản mẫu. Bản tiếng Việt giữ "Thứ 5, 14/1" | Chủ dự án chốt; khách Mỹ đọc ngược ngày và tháng, dễ đặt nhầm ngày |
 | 31/12/2026 | Chuẩn bị cho nhiều ngôn ngữ, không dừng ở Việt và Anh. Lúc mở vẫn là hai ngôn ngữ. Món ăn và cảnh báo đường cũng để được nhiều ngôn ngữ, thay chỗ BA mục 10 ghi "cố định đúng hai ngôn ngữ" | Chủ dự án chốt |
 | 31/12/2026 | Sau Việt và Anh, thêm năm ngôn ngữ theo thứ tự: Trung (giản thể), Hàn, Nga, Pháp, Đức. Dịch khi câu chữ web khách đã ổn định, khoảng giai đoạn 8. Mỗi ngôn ngữ phải có danh sách chữ cấm riêng (BR-22) trước khi mở | Chủ dự án chốt; theo số khách tới Việt Nam 9 tháng đầu năm 2026 và nhóm khách châu Âu ở Hà Giang |
+| 31/12/2026 | Kho GitHub `pps-hagiang-loop` tạm để công khai. Ai cũng đọc được, nên tuyệt đối không đưa khóa, mật khẩu, dữ liệu người thật vào. Xem lại trước khi có người thật dùng thử (14/4/2027) | Chủ dự án chốt, đã biết tài liệu BA và sổ này ai cũng đọc được |
 
 ## Cổng do chủ dự án mở
 
@@ -70,7 +71,7 @@ Agent ghi ở đây: ngày, mã việc, câu hỏi, cách đang tạm làm.
 | 31/12/2026 | 7.2 | Chủ dự án có được mở tệp giấy khám trong đơn báo vắng không? BA mục 10.7 ghi chỉ văn phòng | Chủ dự án mở được, phải chọn lý do và ghi `access_log`. Tài khoản chỉ có vai trò quản trị thì không | 31/12/2026: có |
 | 31/12/2026 | 5.2 | Sau Việt và Anh thì mở ngôn ngữ nào trước, ai dịch và ai kiểm bản dịch? Có ngôn ngữ viết từ phải sang trái không (Do Thái, Ả Rập)? Loại này phải chỉnh bố cục | Chỉ mở Việt và Anh. Thiếu bản dịch thì hiện tiếng Anh, rồi tới tiếng Việt. Riêng tên điểm đến khi xem tiếng Việt thì hiện tên gốc. Nút đổi ngôn ngữ làm theo bản mẫu, có ngôn ngữ thứ ba thì đổi thành danh sách chọn | 31/12/2026: Trung (giản thể), Hàn, Nga, Pháp, Đức. Không có tiếng nào viết từ phải sang trái. Ai dịch, ai kiểm: chưa trả lời |
 | 31/12/2026 | 7.2 | Người phụ giúp có được xem giấy khám của chủ hồ sơ trong đơn báo vắng không? | Không, giống giấy tờ hồ sơ | |
-| 31/12/2026 | 3.soát | Kho GitHub đang công khai, README ghi riêng tư. Để công khai hay chuyển riêng tư? Quyền xem thư mục Drive của BA để thế nào | Chưa đẩy thêm gì lên GitHub | |
+| 31/12/2026 | 3.soát | Kho GitHub đang công khai, README ghi riêng tư. Để công khai hay chuyển riêng tư? Quyền xem thư mục Drive của BA để thế nào | Để công khai | 31/12/2026: tạm để công khai. Thư mục Drive chưa trả lời |
 | 31/12/2026 | 4.1 | Nhân viên và `adminhg` đăng nhập bằng mật khẩu, hay không dùng mật khẩu như BA mục 12.7 (mã gửi email, rồi mã trên điện thoại)? | Theo BA, không dùng mật khẩu | |
 | 31/12/2026 | 4.0b | Lời giới thiệu của xế, nội quy và đường vào chỗ ở, tên phòng, tên phụ phí, tên điểm hỗ trợ có dịch sang các ngôn ngữ khác và lưu bản dịch không? Hiện mỗi thứ một cột chữ | Có, mỗi ngôn ngữ một dòng như điểm đến | |
 | 31/12/2026 | 5.5 | Bài viết phải đủ tiếng Việt và tiếng Anh mới đăng. Có đòi đủ cả năm ngôn ngữ mới không? | Không, chỉ cần Việt và Anh; thiếu thì hiện tiếng Anh | |
