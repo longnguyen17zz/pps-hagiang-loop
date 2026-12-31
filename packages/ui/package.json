@@ -1,0 +1,47 @@
+{
+  "name": "@rider-trip/ui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens": {
+      "@rider-trip/source": "./src/tokens/index.ts",
+      "types": "./dist/tokens/index.d.ts",
+      "default": "./dist/tokens/index.js"
+    },
+    "./i18n": {
+      "@rider-trip/source": "./src/i18n/index.ts",
+      "types": "./dist/i18n/index.d.ts",
+      "default": "./dist/i18n/index.js"
+    },
+    "./web": {
+      "@rider-trip/source": "./src/web/index.tsx",
+      "types": "./dist/web/index.d.ts",
+      "default": "./dist/web/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./styles-office.css": "./dist/styles-office.css"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json && pnpm run styles",
+    "styles": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/styles.mjs",
+    "dev": "pnpm run \"/^dev:/\"",
+    "dev:build": "tsc -b tsconfig.build.json --watch --preserveWatchOutput",
+    "dev:styles": "pnpm run styles --watch",
+    "preview": "pnpm run build && node scripts/preview.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "5.3.1",
+    "@rider-trip/contracts": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

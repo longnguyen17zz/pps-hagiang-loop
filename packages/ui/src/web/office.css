@@ -1,0 +1,20 @@
+/* Chỗ web văn phòng khác web khách, theo prototype/web-van-phong. Đặt sau components.css. */
+h1,h2{text-wrap:wrap}
+.rt-button{border:var(--button-border) solid var(--color-button);font-weight:var(--font-semibold);transition:none}
+.rt-button:hover{background:var(--color-button)}
+.rt-button-outline,.rt-button-outline:hover{background:none;border-color:var(--color-accent);box-shadow:none}
+.rt-button-light,.rt-button-light:hover{background:var(--color-button-light);border-color:var(--color-button-light)}
+.rt-button-danger,.rt-button-danger:hover{background:var(--color-danger);border-color:var(--color-danger)}
+.rt-button-small{font-weight:var(--font-regular)}
+.rt-button-small:hover{border-color:var(--color-line)}
+.rt-button-small[aria-pressed=true]{border-color:var(--color-button);font-weight:var(--font-semibold)}
+.rt-button-plain{color:var(--color-accent);text-decoration:underline;white-space:normal}
+a.rt-button-plain{text-decoration:underline}
+.rt-choice div{display:flex;flex-wrap:wrap}
+.rt-choice button{background:var(--color-card);padding:0 var(--button-small-padding-x);font-weight:var(--font-regular)}
+.rt-choice button:hover{border-color:var(--color-line)}
+.rt-choice [aria-pressed=true],.rt-choice [aria-pressed=true]:hover{background:var(--color-button);border-color:var(--color-button);font-weight:var(--font-semibold)}
+.rt-card{align-content:start}
+.rt-tag{margin:0;white-space:nowrap}
+.rt-field textarea,.rt-field ::placeholder{font-weight:var(--font-semibold)}
+.rt-checkbox input{margin:2px 0 0}

@@ -27,7 +27,9 @@ export class PlaceService {
     const rank = sql<number>`array_position(ARRAY['must', 'worth', 'if_time'], place.priority) - 1`;
     const rows = await this.db.selectFrom('place')
       .leftJoin('place_text as wanted', (join) => join.onRef('wanted.place_id', '=', 'place.id').on('wanted.language', '=', language))
-      .leftJoin('place_text as fallback', (join) => join.onRef('fallback.place_id', '=', 'place.id').on('fallback.language', '=', 'vi'))
+      // Chưa có bản dịch thì lấy tiếng Anh, rồi tới tiếng Việt.
+      .leftJoin('place_text as en', (join) => join.onRef('en.place_id', '=', 'place.id').on('en.language', '=', 'en'))
+      .leftJoin('place_text as vi', (join) => join.onRef('vi.place_id', '=', 'place.id').on('vi.language', '=', 'vi'))
       .leftJoinLateral((eb) => eb.selectFrom('media_link')
         .innerJoin('media', 'media.id', 'media_link.media_id')
         // Nối bắt buộc: ảnh không có dòng media_credit thì cũng coi là chưa rõ quyền.
@@ -41,8 +43,8 @@ export class PlaceService {
         .limit(1).as('photo'), (join) => join.onTrue())
       .select(({ fn }) => [
         'place.id', 'place.kind', 'place.priority', 'place.stay_minutes', 'photo.mediaId', 'photo.creator',
-        fn.coalesce('wanted.name', 'fallback.name', 'place.name').as('name'),
-        fn.coalesce('wanted.description', 'fallback.description').as('description'),
+        fn.coalesce('wanted.name', 'en.name', 'vi.name', 'place.name').as('name'),
+        fn.coalesce('wanted.description', 'en.description', 'vi.description').as('description'),
         rank.as('rank'),
         sql<number>`ST_Y(place.location::geometry)`.as('lat'),
         sql<number>`ST_X(place.location::geometry)`.as('lng'),

@@ -1,0 +1,65 @@
+/* Kiểu chung, theo prototype/web-khach. Chỗ web văn phòng khác nằm ở office.css. Màu và số đo là biến sinh từ src/tokens. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--color-background);color:var(--color-ink);font:var(--text-body-size)/var(--text-body-line-height) var(--font-family);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:var(--font-bold);text-wrap:balance}
+h1{font-size:clamp(var(--text-h1-size-phone),4vw,var(--text-h1-size));line-height:var(--text-h1-line-height);letter-spacing:var(--text-h1-letter-spacing)}
+h2{font-size:var(--text-h2-size);line-height:var(--text-h2-line-height);letter-spacing:var(--text-h2-letter-spacing)}
+h3{font-size:var(--text-h3-size);line-height:var(--text-h3-line-height);font-weight:var(--font-bold)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+/* Chủ dự án chọn màu này thay màu mặc định của trình duyệt, vốn khó đọc ở nền tối. Firefox tự làm mờ nên phải đặt opacity. */
+::placeholder{color:var(--color-muted);opacity:1}
+small{font-size:var(--text-small-size);color:var(--color-muted)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Thẻ <a> mang kiểu nút thì cần canh giữa và bỏ gạch chân; <button> đã có sẵn. */
+a.rt-button,a.rt-button-small,a.rt-button-plain{display:inline-grid;place-items:center;text-decoration:none}
+.rt-button{min-height:var(--button-height);border:0;border-radius:var(--button-radius);background:var(--color-button);color:var(--color-on-button);font-weight:var(--font-bold);padding:var(--button-padding-y) var(--button-padding-x);transition:background .15s}
+.rt-button:hover{background:var(--color-button-hover)}
+.rt-button:disabled{opacity:.4;cursor:not-allowed}
+.rt-button-outline{background:none;color:var(--color-accent);box-shadow:inset 0 0 0 1.5px var(--color-accent)}
+.rt-button-outline:hover{background:var(--color-tint)}
+.rt-button-light{background:var(--color-button-light);color:var(--color-on-button-light)}
+.rt-button-light:hover{background:var(--color-button-light-hover)}
+.rt-button-danger,.rt-button-danger:hover{background:var(--color-danger);border-color:var(--color-danger)}
+.rt-button-small{min-height:var(--button-small-height);border:var(--button-small-border) solid var(--color-line);border-radius:var(--button-small-radius);background:var(--color-card);color:var(--color-ink);padding:var(--button-small-padding-y) var(--button-small-padding-x);font-size:var(--button-small-size);font-weight:var(--font-semibold)}
+.rt-button-small:hover{border-color:var(--color-accent)}
+.rt-button-small[aria-pressed=true]{background:var(--color-button);border-color:var(--color-button);color:var(--color-on-button)}
+.rt-button-small:disabled{opacity:.55;cursor:default}
+.rt-button-plain{min-height:var(--button-plain-height);border:0;border-radius:var(--button-plain-radius);background:none;padding:0 var(--button-plain-padding-x);color:inherit;font-size:var(--button-plain-size);font-weight:var(--font-semibold);white-space:nowrap}
+.rt-full{width:100%}
+
+.rt-choice{border:0;padding:0;margin:0}
+.rt-choice legend{padding:0 0 6px;font-weight:var(--font-semibold)}
+.rt-choice div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--choice-gap)}
+.rt-choice button{min-height:var(--choice-height);border:var(--choice-border) solid var(--color-line);border-radius:var(--choice-radius);background:none;font-weight:var(--font-semibold)}
+.rt-choice button:hover{border-color:var(--color-accent)}
+.rt-choice [aria-pressed=true]{background:var(--color-button);border-color:var(--color-button);color:var(--color-on-button)}
+
+.rt-card{background:var(--color-card);border:var(--card-border) solid var(--color-line);border-radius:var(--card-radius);padding:var(--card-padding);display:grid;gap:var(--card-gap)}
+.rt-card-selected{border-color:var(--color-accent);box-shadow:0 0 0 1.5px var(--color-accent)}
+
+.rt-tag{display:inline-block;padding:var(--tag-padding-y) var(--tag-padding-x);border-radius:var(--tag-radius);font-size:var(--tag-size);font-weight:var(--font-semibold);background:var(--color-tint);color:var(--color-accent);margin:0 6px 4px 0}
+.rt-tag-warning{background:var(--color-warning-background);color:var(--color-warning)}
+.rt-tag-danger{background:var(--color-danger);color:var(--color-on-button)}
+
+.rt-notice{background:var(--color-warning-background);color:var(--color-warning);border-radius:var(--notice-radius);padding:var(--notice-padding-y) var(--notice-padding-x);font-size:var(--notice-size)}
+.rt-notice-success{background:var(--color-tint);color:var(--color-accent)}
+.rt-notice-danger{background:var(--color-danger-background);color:var(--color-on-danger-background)}
+
+.rt-field{display:grid;gap:6px;align-content:start}
+.rt-field label{font-weight:var(--font-semibold)}
+.rt-field input,.rt-field select,.rt-field textarea{width:100%;min-height:var(--input-height);border:var(--input-border) solid var(--color-line);border-radius:var(--input-radius);background:var(--color-card);padding:var(--input-padding-y) var(--input-padding-x)}
+.rt-field input,.rt-field select{font-weight:var(--font-semibold)}
+.rt-field ::placeholder{font-weight:var(--font-regular)}
+.rt-field [aria-invalid=true]{border-color:var(--color-warning)}
+.rt-field-error{font-size:var(--text-small-size);font-weight:var(--font-semibold);color:var(--color-warning)}
+.rt-checkbox{display:flex;gap:var(--checkbox-gap);align-items:flex-start;min-height:var(--checkbox-height)}
+.rt-checkbox input{width:var(--checkbox-size);height:var(--checkbox-size);accent-color:var(--color-button);background:var(--color-card);flex:none;margin:1px 0 0}
+
+.rt-logo{display:inline-flex;align-items:center;gap:var(--logo-gap);color:var(--color-logo);font-size:var(--logo-size);font-weight:var(--font-bold);letter-spacing:var(--logo-letter-spacing);white-space:nowrap}
+.rt-logo svg{display:block;height:var(--logo-height);width:auto;flex:none}
+.rt-logo circle{fill:var(--color-logo-sun)}
+.rt-logo-on-photo{color:var(--color-on-button)}

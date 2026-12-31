@@ -23,6 +23,10 @@ Mốc: BA bản 3.4, ngày 30/12/2026. Mỗi thay đổi sau mốc này ghi mộ
 | 31/12/2026 | Giá trần xế xe máy ở Hà Giang tạm đặt 750.000đ một ngày, mùa cao điểm 900.000đ. Để trong `price_cap`, không viết cứng trong code | Chủ dự án chốt tạm; chỉnh lại sau khảo sát thực tế |
 | 31/12/2026 | Ảnh và video trong bản mẫu được dùng để dựng và thử màn hình ở bản thử nội bộ, kể cả `hero.mp4` chưa rõ nguồn. Bản mở cho khách vẫn theo luật quyền ảnh trong `AGENTS.md` | Chủ dự án chốt; hiện chỉ chạy thử trên máy, chưa có khách xem |
 | 31/12/2026 | Ba nhánh chính: `develop` để gộp các việc và chạy trên máy, `main` để lên staging, `production` để lên bản thật. Mọi thay đổi đi qua pull request, theo mục "Nhánh và pull request" trong `AGENTS.md`. Áp dụng từ việc 3.3 | Chủ dự án chốt, lấy theo quy tắc của dự án khác; gộp thẳng vào `main` rủi ro |
+| 31/12/2026 | Chữ gợi ý mờ trong ô nhập dùng màu chữ phụ (`muted`) cho dễ đọc, khác bản mẫu ở nền tối | Chủ dự án đồng ý; màu mặc định của trình duyệt trên nền tối khó đọc |
+| 31/12/2026 | Ngày trên bản tiếng Anh ghi tháng bằng chữ: "Thu 14 Jan", thay "Thu 14/01" trong bản mẫu. Bản tiếng Việt giữ "Thứ 5, 14/1" | Chủ dự án chốt; khách Mỹ đọc ngược ngày và tháng, dễ đặt nhầm ngày |
+| 31/12/2026 | Chuẩn bị cho nhiều ngôn ngữ, không dừng ở Việt và Anh. Lúc mở vẫn là hai ngôn ngữ. Món ăn và cảnh báo đường cũng để được nhiều ngôn ngữ, thay chỗ BA mục 10 ghi "cố định đúng hai ngôn ngữ" | Chủ dự án chốt |
+| 31/12/2026 | Sau Việt và Anh, thêm năm ngôn ngữ theo thứ tự: Trung (giản thể), Hàn, Nga, Pháp, Đức. Dịch khi câu chữ web khách đã ổn định, khoảng giai đoạn 8. Mỗi ngôn ngữ phải có danh sách chữ cấm riêng (BR-22) trước khi mở | Chủ dự án chốt; theo số khách tới Việt Nam 9 tháng đầu năm 2026 và nhóm khách châu Âu ở Hà Giang |
 
 ## Cổng do chủ dự án mở
 
@@ -64,4 +68,5 @@ Agent ghi ở đây: ngày, mã việc, câu hỏi, cách đang tạm làm.
 | 31/12/2026 | 7.2 | Báo vắng: ai kết luận? Quản trị có được mở giấy khám không (BA mục 10.7 ghi chỉ văn phòng)? Chủ dự án có được xem không (BR-32 cần xem từ lần 3)? | Văn phòng kết luận trong tỉnh mình. Chủ dự án xem được. Quản trị xem đơn nhưng không mở giấy khám | 31/12/2026: theo cách đang làm |
 | 31/12/2026 | 7.2 | Khiếu nại được chuyển tới chủ dự án thì ghi ở đâu? Bảng `complaint` chưa có cột cho biết | Chủ dự án chưa mở được giấy tờ theo khiếu nại, chỉ mở khi kiểm tra định kỳ | |
 | 31/12/2026 | 7.2 | Chủ dự án có được mở tệp giấy khám trong đơn báo vắng không? BA mục 10.7 ghi chỉ văn phòng | Chủ dự án mở được, phải chọn lý do và ghi `access_log`. Tài khoản chỉ có vai trò quản trị thì không | 31/12/2026: có |
+| 31/12/2026 | 5.2 | Sau Việt và Anh thì mở ngôn ngữ nào trước, ai dịch và ai kiểm bản dịch? Có ngôn ngữ viết từ phải sang trái không (Do Thái, Ả Rập)? Loại này phải chỉnh bố cục | Chỉ mở Việt và Anh. Thiếu bản dịch thì hiện tiếng Anh, rồi tới tiếng Việt. Nút đổi ngôn ngữ làm theo bản mẫu, có ngôn ngữ thứ ba thì đổi thành danh sách chọn | 31/12/2026: Trung (giản thể), Hàn, Nga, Pháp, Đức. Không có tiếng nào viết từ phải sang trái. Ai dịch, ai kiểm: chưa trả lời |
 | 31/12/2026 | 7.2 | Người phụ giúp có được xem giấy khám của chủ hồ sơ trong đơn báo vắng không? | Không, giống giấy tờ hồ sơ | |

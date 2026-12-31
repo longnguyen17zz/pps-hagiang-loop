@@ -15,7 +15,11 @@ export const dateTime = z.iso.datetime({ offset: true });
 /** Số tiền, đơn vị đồng, luôn là số nguyên. */
 export const money = z.int().nonnegative();
 
-export const language = z.enum(['vi', 'en']);
+/** Các ngôn ngữ đang mở cho khách. Thêm một mã ở đây thì typecheck chỉ ra mọi chỗ còn thiếu bản dịch. */
+export const languages = ['vi', 'en'] as const;
+
+export const language = z.enum(languages);
+export type Language = z.infer<typeof language>;
 
 /** Tham số trang: máy chủ trả `nextCursor`, gửi lại nguyên văn vào `cursor` để lấy trang sau. */
 export const pageQuery = z.object({
